@@ -1,0 +1,44 @@
+# --- Licensed / third-party data (never published) ---
+data/
+**/data/raw/
+**/data/processed/
+xauusd-dukascopy-downloader/data/
+.github/modernize/data/
+fx_data_*.zip
+*.zip
+
+# --- Copyrighted material we do not own ---
+books/
+video_transcripts/
+video-trascripts-2/
+video-for-avatar/
+reports/_*_extracted.txt
+
+# --- Caches and large derived binaries ---
+reports/_intraday_cache/
+reports/_mbo_cache/
+*.pkl
+*.parquet
+*.feather
+*.h5
+reports/ml/models/
+reports/ml/out/
+
+# --- Python / tooling junk ---
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.stackdump
+**/logs/
+*.log
+
+# --- Local settings and secrets ---
+.env
+.env.*
+*.key
+
+# --- too large for GitHub / logs ---
+reports/xauusd_variant_budget_log.jsonl
+*.err
+reports/options/opt1_candidates*.csv

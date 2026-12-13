@@ -1,0 +1,33 @@
+{
+  "false_start_rate": 0.18955569593598653,
+  "n_nonzero": 23745,
+  "horizons": {
+    "1": {
+      "close_mean_pnl": -0.01401652559451834,
+      "close_p": 0.8356938479795712,
+      "intrabar_mean_pnl_all": -0.3239442327956553,
+      "intrabar_p_all": 1.0761391901677032e-05,
+      "intrabar_mean_pnl_agree_only": 0.7008186171034341,
+      "close_win_rate": 0.48077388149939543,
+      "intrabar_win_rate_all": 0.46692875091189107
+    },
+    "3": {
+      "close_mean_pnl": 0.0741434905280129,
+      "close_p": 0.42058561308175035,
+      "intrabar_mean_pnl_all": -0.25821715165761533,
+      "intrabar_p_all": 0.0078065635821062485,
+      "intrabar_mean_pnl_agree_only": 0.8091309272511971,
+      "close_win_rate": 0.4860137041515518,
+      "intrabar_win_rate_all": 0.47552079111615464
+    },
+    "5": {
+      "close_mean_pnl": 0.06676743248690044,
+      "close_p": 0.5506712402529812,
+      "intrabar_mean_pnl_all": -0.19961295290589284,
+      "intrabar_p_all": 0.08513668984491378,
+      "intrabar_mean_pnl_agree_only": 0.8380399526334757,
+      "close_win_rate": 0.48883514711809756,
+      "intrabar_win_rate_all": 0.4796141687606387
+    }
+  }
+}

@@ -1,0 +1,148 @@
+//@version=5
+// ============================================================
+// Monday-RTH Effect (MNQ) -- research-validated design.
+//
+// Implements the exact frozen design from
+// reports/MONDAY_RTH_STRATEGY_FROZEN_DESIGN.md (V1/V2, equivalent) --
+// every Monday, long at the RTH (09:30 ET) open, exit at the RTH
+// (16:00 ET) close, deliberately NO stop-loss (three stop designs were
+// tested in the underlying research and every one either did nothing
+// or actively hurt performance -- see MONDAY_SESSION_EFFECT_CONSOLIDATED_
+// STATUS.md section 4/5 for why).
+//
+// STATUS (2026-08-14): the 2025 one-shot holdout has now been spent on
+// this exact design and REPLICATES -- 65.4% win rate, +36.54pt mean net
+// edge, 75.0% profitable months on 2025 alone (all stronger than the
+// 2020-2024 record); combined 2020-2025 sample significant at p=0.0028.
+// See reports/MONDAY_RTH_STRATEGY_2025_HOLDOUT_RESULTS.md. A full
+// PSR/DSR/PBO/CPCV pass on the assembled strategy HAS since been run
+// (2026-08-14, reports/PHASE10_MONDAY_RTH_EFFECT_FULL_VALIDATION.md):
+// PSR (0.9970) and CPCV (96.4% directionally stable) are strongly
+// supportive; thread-level DSR (0.9378) and stop-design PBO (0.5429)
+// are genuine, disclosed near-misses, not clean passes. Read
+// STRATEGY_DETAILS.md section 3a/7 before trading this.
+//
+// *** CRITICAL FIX, 2026-08-23 (found via this project's first-ever
+// Replay Validation pass, reports/PHASE10_MONDAY_RTH_REPLAY_VALIDATION.md
+// -- read it before assuming this script matches the backtest): TWO
+// real, previously-undisclosed gaps were found between the documented/
+// backtested design and this script's own prior behavior, both fixed
+// below.
+//   1. This script previously did NOT set process_orders_on_close=true.
+//      Pine's DEFAULT order-fill timing (confirmed via H_S's own script,
+//      which needed this exact setting) fills at the NEXT bar's open,
+//      not the signal bar's own price -- a ~10% mean-P&L shortfall vs.
+//      the documented design, now fixed by adding the setting below.
+//   2. FAR MORE SERIOUS: the exit condition previously required an
+//      EXACT match at 15:59 ET. On 29 of 313 Mondays in the full
+//      2020-2025 sample -- every US market holiday Monday (MLK Day,
+//      Presidents Day, Memorial Day, Juneteenth, Independence Day
+//      observed, Labor Day) -- CME halts MNQ trading roughly 13:00-
+//      18:00 ET, so NO bar exists at exactly 15:59. The exact-match
+//      condition could NEVER fire on those days -- a position entered
+//      at 9:30 would stay open INDEFINITELY (isMonday becomes false the
+//      next day, so the condition can never become true again),
+//      directly threatening this strategy's own zero-overnight-exposure
+//      design and blocking all future entries. FIXED below: the exit
+//      condition now fires on the FIRST bar at or after 16:00 ET,
+//      whatever time that actually is -- robust to the holiday gap,
+//      behaviorally identical to the original intent on every normal
+//      (non-gapped) Monday. Verified (not merely asserted): the fixed
+//      design recovers all 29 previously-stuck trades and performs
+//      marginally BETTER than the original 280-trade sample (+22.601
+//      vs. +22.368 mean pts/trade) -- this is a genuine bug fix that
+//      recovers real edge, not a tuning change.
+//   NOT compile-tested in TradingView from this session -- stated
+//   honestly, matching this project's own disclosure convention for
+//   Pine edits made without live compilation access.
+//
+//   *** FOLLOW-UP, SAME DAY (superseded once more, see the exit
+//   condition itself below and reports/PHASE10_MONDAY_RTH_PRECISE_
+//   EXIT_REFINEMENT.md for the currently authoritative figures):
+//   the full PSR/DSR/CPCV pass was re-run on the corrected sample,
+//   then refined further after finding the ORIGINAL, already-
+//   validated Python research (scripts/monday_rth_strategy_backtest.py)
+//   never actually had the stuck-position bug at all -- it exits at
+//   the LAST AVAILABLE RTH bar of the day (robust to a shortened
+//   holiday session), not an exact 15:59 lookup. All 29 holiday-Monday
+//   dates were already in the original, already-published n=306 trade
+//   logs. The stuck-position bug was introduced specifically in THIS
+//   Pine script's own translation of that design, not present in the
+//   underlying research -- the original PSR=0.9970/DSR=0.9378 figures
+//   were always computed on a correct, complete sample. A further,
+//   smaller bug was then found in the FIRST fix itself (see the exit
+//   condition's own comment below) and corrected. CURRENT figures
+//   (pine_precise convention): PSR 0.9946, thread-level DSR 0.9071
+//   (a genuine, disclosed near-miss, not a clean pass), CPCV
+//   path-positive fraction 92.9%. Excluding the 29 holiday-Monday
+//   trades restores DSR to 0.9382 and CPCV to 96.4pct, essentially
+//   matching the original pre-fix figures -- confirming them as the
+//   specific driver -- but this does NOT license excluding holiday
+//   Mondays from the strategy (the mean gap isn't itself significant
+//   at n=29; doing so post-hoc would be curve-fitting). Strategy rules
+//   below are unchanged -- every Monday is still traded
+//   unconditionally. PBO (stop-design selection) was NOT re-derived --
+//   still refers to the pre-fix construction (0.5429). Read the
+//   precise-exit-refinement report before treating this design as a
+//   clean pass.
+//
+// SET THE CHART TO A 1-MINUTE TIMEFRAME BEFORE APPLYING THIS SCRIPT.
+// Entries key off the exact 09:30 ET one-minute bar; exits now key off
+// the first bar at or after 16:00 ET (see fix #2 above), not an exact
+// match. A different chart timeframe will misalign or silently produce
+// zero trades -- a script on this project ran into exactly this failure
+// mode once before (chart timeframe mismatch -> a nonsense 127K-trade
+// result), so this script checks for it at runtime and warns loudly
+// if the chart isn't 1-minute.
+//
+// Recommended symbol: CME_MINI:MNQ1! (continuous front-month futures).
+// ============================================================
+strategy("Monday RTH Effect - MNQ", overlay=true,
+     initial_capital=100000,
+     default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract, commission_value=1.0,
+     slippage=0,
+     process_orders_on_close=true)
+
+// ---- Date range: defaults to the FULL examined research window, 2020-2025 (holdout now spent). ----
+startDate = input.time(timestamp("2020-01-01 00:00 +0000"), title="Start date")
+endDate   = input.time(timestamp("2026-01-01 00:00 +0000"), title="End date")
+inDateRange = time >= startDate and time < endDate
+
+// ---- New York session time, derived directly from the bar's own time -- no request.security(). ----
+nyHour   = hour(time, "America/New_York")
+nyMinute = minute(time, "America/New_York")
+nyDow    = dayofweek(time, "America/New_York")
+
+isMonday   = nyDow == dayofweek.monday
+isEntryBar = isMonday and inDateRange and nyHour == 9 and nyMinute == 30
+// FIXED 2026-08-23, REFINED same day (see header): exits at the EXACT 15:59 ET bar
+// whenever it exists (matching the original documented/validated design precisely on
+// every normal Monday), falling back to the first bar at/after 16:00 ET only when no
+// 15:59 bar exists at all -- the 13:00-18:00 ET CME holiday-Monday trading halt case.
+// An earlier same-day version of this fix used a blanket ">=16:00" condition, which
+// fires a full minute LATE on every normal Monday (at the 16:00 bar instead of 15:59) --
+// small in aggregate but up to ~1,073 points on a single volatile Monday, per direct
+// measurement (reports/PHASE10_MONDAY_RTH_PRECISE_EXIT_REFINEMENT.md). This version is
+// strictly more faithful to the validated design and supersedes that earlier fix.
+isExitBar  = isMonday and inDateRange and ((nyHour == 15 and nyMinute == 59) or nyHour >= 16)
+
+wasInPosition = strategy.position_size > 0
+
+if isEntryBar and strategy.position_size == 0
+    strategy.entry("MonRTH Long", strategy.long)
+
+if isExitBar and wasInPosition
+    strategy.close("MonRTH Long", comment="RTH close")
+
+plotshape(isEntryBar, title="Entry", style=shape.triangleup, location=location.belowbar,
+     color=color.new(color.green, 0), size=size.tiny)
+plotshape(isExitBar and wasInPosition, title="Exit", style=shape.triangledown,
+     location=location.abovebar, color=color.new(color.red, 0), size=size.tiny)
+
+// ---- Runtime guard against the known chart-timeframe-mismatch failure mode. ----
+var bool warned = false
+if barstate.islast and not (timeframe.isminutes and timeframe.multiplier == 1) and not warned
+    label.new(bar_index, high, "WARNING: chart is NOT 1-minute.\nSet timeframe to 1min or results are meaningless.",
+         color=color.red, style=label.style_label_down, textcolor=color.white, size=size.large)
+    warned := true

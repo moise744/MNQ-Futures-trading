@@ -1,0 +1,9 @@
+  T = T.join(O[['fear', 'gz', 'jz']], on='day'); T['fear'] = T.fear.fillna(False).astype(bool)
+boundary OK: 444 trades 2020-25, mean +0.1355R
+T1 FOMC: n 15 event R -0.202 vs other +0.147 | p 0.0622 Holm 0.1344 | event-minus-other by half {'2020-22': np.float64(-0.254), '2023-25': np.float64(-0.485)} -> FAIL
+      skip these days: total R/yr 10.5 vs all 10.0; 2026 descriptive event n 1 R -1.003 vs other +0.115
+T2 Chair in trade: n 9 event R -0.330 vs other +0.145 | p 0.0448 Holm 0.1344 | event-minus-other by half {'2020-22': np.float64(-0.801), '2023-25': np.float64(-0.445)} -> FAIL
+      skip these days: total R/yr 10.5 vs all 10.0; 2026 descriptive event n 0 R +nan vs other +0.087
+T3 fear night: n 66 event R +0.249 vs other +0.116 | p 0.4875 Holm 0.4875 | event-minus-other by half {'2020-22': np.float64(0.198), '2023-25': np.float64(0.05)} -> FAIL
+      skip these days: total R/yr 7.3 vs all 10.0; 2026 descriptive event n 0 R +nan vs other +0.087
+overnight-state coverage: 444 of 444; fear share 15%

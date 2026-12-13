@@ -1,0 +1,36 @@
+ODM1 done
+NQES1 done
+CAA1 done
+OER1 done
+boundaries: ODM1 era A/B no-stop {'sel': 9.26, 'val': 7.98} (exp +9.26/+7.98) | ODM1-T {'sel': 4.55, 'val': 4.59} (exp +4.55/+4.59) | NQES1 no-stop {'sel': 3.27, 'val': 2.79} (exp +3.27/+2.79) | OER1 +7.59 (exp +7.59)
+
+=== ODM1 (bp) | selected on selection set: s0.5_b0.5_t1.0 (sel Sharpe 0.179) ===
+  VAL BASE_nostop        n 444 | mean +7.98 | Sharpe 0.060 | win 53% | avg win +97.2 / avg loss -94.2 | worst -382.9 | longest losing run 5 | ~breakeven exits 6%
+  VAL BASE_ODM1T         n 444 | mean +4.59 | Sharpe 0.091 | win 41% | avg win +50.4 / avg loss -26.6 | worst -75.3 | longest losing run 9 | ~breakeven exits 12%
+  VAL s0.5_b0.5_t1.0     n 444 | mean +3.47 | Sharpe 0.085 | win 28% | avg win +51.2 / avg loss -15.2 | worst -40.5 | longest losing run 19 | ~breakeven exits 24%
+  cells beating every baseline Sharpe on BOTH sets: 2 of 12
+
+=== NQES1 (bp) | selected on selection set: s0.25_b1.0_t1.0 (sel Sharpe 0.022) ===
+  VAL BASE_nostop        n 442 | mean +2.79 | Sharpe 0.065 | win 52% | avg win +34.2 / avg loss -31.0 | worst -166.3 | longest losing run 9 | ~breakeven exits 8%
+  VAL s0.25_b1.0_t1.0    n 442 | mean -0.97 | Sharpe -0.059 | win 26% | avg win +20.1 / avg loss -8.3 | worst -38.6 | longest losing run 18 | ~breakeven exits 11%
+  cells beating every baseline Sharpe on BOTH sets: 0 of 12
+
+=== CAA1 (pt) | selected on selection set: s1.0_b1.0_t0.5 (sel Sharpe 0.025) ===
+  VAL BASE_15min         n 233 | mean +6.26 | Sharpe 0.158 | win 54% | avg win +32.2 / avg loss -24.2 | worst -178.5 | longest losing run 5 | ~breakeven exits 12%
+  VAL s1.0_b1.0_t0.5     n 233 | mean -1.82 | Sharpe -0.109 | win 40% | avg win +15.6 / avg loss -13.6 | worst -26.7 | longest losing run 12 | ~breakeven exits 3%
+  cells beating every baseline Sharpe on BOTH sets: 0 of 12
+
+=== CAA1_90 (pt) | selected on selection set: s1.0_b1.0_t0.5 (sel Sharpe 0.030) ===
+  VAL BASE_15min         n 233 | mean +6.26 | Sharpe 0.158 | win 54% | avg win +32.2 / avg loss -24.2 | worst -178.5 | longest losing run 5 | ~breakeven exits 12%
+  VAL s1.0_b1.0_t0.5     n 233 | mean -1.99 | Sharpe -0.117 | win 40% | avg win +16.0 / avg loss -13.9 | worst -26.7 | longest losing run 11 | ~breakeven exits 2%
+  cells beating every baseline Sharpe on BOTH sets: 0 of 12
+
+=== OER1 (pt) | selected on selection set: s1.0_b0.5_t0.5 (sel Sharpe 0.052) ===
+  VAL BASE_nostop        n 458 | mean +8.99 | Sharpe 0.057 | win 51% | avg win +116.5 / avg loss -102.3 | worst -610.5 | longest losing run 7 | ~breakeven exits 7%
+  VAL s1.0_b0.5_t0.5     n 458 | mean -3.46 | Sharpe -0.054 | win 57% | avg win +39.9 / avg loss -61.4 | worst -240.5 | longest losing run 7 | ~breakeven exits 19%
+  cells beating every baseline Sharpe on BOTH sets: 0 of 12
+ODM1: pick s0.5_b0.5_t1.0 | val one-sided p 0.0377, Holm 0.189 | PASS False
+NQES1: pick s0.25_b1.0_t1.0 | val one-sided p 0.8937, Holm 1.000 | PASS False
+CAA1: pick s1.0_b1.0_t0.5 | val one-sided p 0.9510, Holm 1.000 | PASS False
+CAA1_90: pick s1.0_b1.0_t0.5 | val one-sided p 0.9629, Holm 1.000 | PASS False
+OER1: pick s1.0_b0.5_t0.5 | val one-sided p 0.8758, Holm 1.000 | PASS False

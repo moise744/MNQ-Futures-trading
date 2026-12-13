@@ -1,0 +1,32 @@
+# Downloaded market data (large, and regenerable by re-running the tool)
+data/raw/**/*.bi5
+data/raw/**/*.part
+data/raw/**/*.empty
+data/processed/*.csv
+data/processed/*.parquet
+!data/**/.gitkeep
+
+# Logs
+logs/*.log
+!logs/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# OS cruft
+.DS_Store
+Thumbs.db

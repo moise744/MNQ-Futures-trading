@@ -1,0 +1,295 @@
+//@version=5
+// ============================================================
+// !!! CRITICAL CORRECTION, 2026-08-27 -- DO NOT TRADE THIS STRATEGY AS SPECIFIED !!!
+// A Replay Validation found that 96.7% of this strategy's own reported profit comes
+// from the 40.8% of trades whose own "touch" was actually an OVERNIGHT GAP (price
+// already beyond yesterday's level before the 9:30 ET open), not a genuine intraday
+// first-test of the level. This script correctly never pre-arms an order overnight,
+// so it CANNOT realistically achieve the entry price that profit assumes. Once
+// overnight gaps are excluded -- the only population this script can actually
+// trade -- the remaining edge is NOT statistically significant (p=0.19, n=709).
+// See reports/PHASE10_FFFFFF_REPLAY_VALIDATION_AND_OVERNIGHT_GAP_CORRECTION.md and
+// strategies/FFFFFF_prior_day_level_continuation_mnq/STRATEGY_DETAILS.md (top banner
+// and section 7b) for the full finding. This strategy is WITHDRAWN from active
+// deployment consideration. Kept here for reference only.
+// ============================================================
+// H_FFFFFF -- Prior-Day-Level Continuation (MNQ)
+//
+// Research: reports/PHASE5_HYPOTHESIS_FFFFFF_PREREGISTRATION.md /
+// _RESULTS.md (the frozen hypothesis itself); selected as the single
+// recommended candidate for deployment out of the entire H_CCCCCC signal
+// family (H_CCCCCC/H_DDDDDD/H_EEEEEE/H_FFFFFF/H_GGGGGG/H_HHHHHH/H_IIIIII)
+// via a comprehensive, budget-free 22-section decision characterization --
+// see reports/PHASE6_CCCCCC_FAMILY_DECISION_RECOMMENDATION.md (the primary
+// decision document) and reports/PHASE6_CCCCCC_FAMILY_CHARACTERIZATION_
+// FULL_EVIDENCE.md (full evidence tables) for the complete reasoning.
+//
+// WHY THIS CANDIDATE, NOT ONE OF ITS SIBLINGS -- stated explicitly so this
+// choice is never mistaken for an arbitrary pick:
+//   - H_DDDDDD/H_EEEEEE (identical signal, wider 30-minute hold) carry the
+//     same ~+30-31pt/trade average edge as this script's own design, but
+//     with roughly DOUBLE the maximum historical drawdown (~715-718pt vs.
+//     this design's own 391.5pt) and a materially worse profit factor
+//     (~2.9-2.95 vs. this design's own 4.26) -- cutting the hold to 10
+//     minutes gives up essentially none of the edge while cutting the
+//     downside risk by more than half.
+//   - H_HHHHHH/H_IIIIII (filtered to "confirmed"/"top-tercile overshoot"
+//     touches) show far larger THEORETICAL per-trade edges (+47.43pt and
+//     +88.22pt) -- but the decision characterization's own Section 9 found
+//     this is almost ENTIRELY an execution-realism artifact: both
+//     candidates' own signal is defined by a quantity (how far the
+//     triggering bar's own CLOSE ends up beyond the level) that is only
+//     knowable once that bar closes, meaning the trade decision cannot
+//     actually be made until AFTER the price move their own reported P&L
+//     assumes as the entry price has already happened. Modeled at a
+//     realistically obtainable entry price instead, both collapse to
+//     roughly breakeven (-$1.12 and -$3.94/contract per trade, ~52-53% win
+//     rate). This script's own signal (H_CCCCCC's unconditioned touch of
+//     yesterday's own RTH high/low) requires NO such confirmation delay --
+//     a resting stop order at the level fires the instant price crosses
+//     it, exactly as this script implements it below.
+//
+// MECHANISM (RESEARCH_RULES.md 0.6): yesterday's own RTH high/low is a level where
+// a concentration of resting orders naturally accumulates (stop-losses
+// from traders who faded it yesterday, profit-taking from traders who rode
+// a move toward it, fresh breakout orders watching it today). The FIRST
+// test of this level in a new session tends to see genuine follow-through
+// (continuation), not rejection, once that resting-order concentration is
+// triggered. Named loser: a trader fading the first touch of yesterday's
+// high/low, expecting a rejection that this mechanism argues is actually
+// less likely on the level's own first test of the day.
+//
+// FROZEN RULES (reproduced exactly from the pre-registration -- nothing
+// below may be adjusted; every stop/hold/entry parameter is a hard-coded
+// research constant, not a user input, per RESEARCH_RULES.md 0.7):
+//   - Levels: the PRIOR completed RTH session's (09:30-16:00 ET) own high
+//     and low. Updated once per day, fully known before today's own
+//     session opens.
+//   - Signal: the FIRST 1-minute RTH bar of the day whose own high reaches
+//     the prior day's high (a "resistance touch") -> LONG; separately, the
+//     first bar whose own low reaches the prior day's low (a "support
+//     touch") -> SHORT. Only the first touch of EACH level type per day is
+//     tradeable -- once a level is reached (whether or not a trade was
+//     actually taken, e.g. because a position from the OTHER level was
+//     already open), it is permanently forfeited for the rest of that day.
+//   - Entry price: the exact level itself (a resting stop order), not the
+//     touch bar's own high/low.
+//   - Stop-loss: 0.5 x ATR(20), where ATR(20) is the 20-session rolling
+//     average True Range computed from RTH-session-ONLY daily OHLC (never
+//     the full 24-hour range), lagged by one full session so the value
+//     used for any day's own trades reflects only the 20 sessions
+//     STRICTLY BEFORE that day.
+//   - Exit: 10 minutes after entry (10 one-minute bars), at that bar's own
+//     close, OR the stop, whichever comes first.
+//   - Only one position at a time (pyramiding=0); a touch occurring while
+//     a position from the OTHER level type is already open is skipped
+//     entirely (matching the "permanently forfeited" rule above).
+//
+// ALREADY-PUBLISHED RESULTS THIS SCRIPT IS REPRODUCING (2020-2024, n=1,198
+// trades): mean +30.52pt/trade (net of MEDIUM-tier costs ~+29.52pt), win
+// rate 64.0%, profit factor 4.26, max drawdown 391.50pt ($783/contract),
+// ~0.93 trades/day (~20/month), zero losing years, 59/60 profitable
+// months. CPCV/leave-one-month-out: 100% of combinatorial paths AND all 60
+// individual-month exclusions stay correctly signed and independently
+// significant (reports/PHASE10_HYPOTHESIS_FFFFFF_CPCV_ROBUSTNESS.md) --
+// among the most robust results this project has produced.
+//
+// KNOWN, DISCLOSED PINE-SPECIFIC EXECUTION NUANCES (read before trusting a
+// live/paper result against the Python research figures above):
+//   1. A stop order newly submitted during a bar's own script execution
+//      can only fill starting the FOLLOWING bar in Pine's standard
+//      historical-backtesting order model -- it cannot retroactively fire
+//      against the SAME bar's own already-elapsed price range. Since this
+//      script (correctly) restricts order submission to RTH bars only
+//      (never pre-arming overnight, which would incorrectly allow an
+//      overnight touch to fill a trade the underlying research explicitly
+//      excludes), a touch occurring on the very FIRST RTH bar of the day
+//      (09:30 ET itself) may be filled one minute late (09:31) rather than
+//      exactly at 09:30. This is rare (requires an overnight gap or an
+//      extremely fast opening move to already reach yesterday's level
+//      within the first minute) and is an inherent property of Pine's own
+//      order-processing model, not a discretionary design choice.
+//   2. The protective stop-loss order is submitted reactively, on the same
+//      bar the entry itself fills -- by the rule above, it too can only
+//      begin firing from the FOLLOWING bar onward. The underlying Python
+//      research checks for a stop-hit starting on the entry bar itself
+//      (a same-bar stop is possible there). A single 1-minute bar large
+//      enough to both trigger the entry AND independently trigger the
+//      stop within that identical bar is an extremely rare event; this is
+//      a disclosed, minor, Pine-engine-inherent limitation.
+//   3. On a genuine overnight gap through a level (today's session opens
+//      already beyond yesterday's high/low), Pine's own stop-order
+//      emulator fills at that bar's OPEN (a realistic, if unfavorable,
+//      gap fill) rather than at the exact level price the Python research
+//      idealizes every touch as achieving. This is a MORE conservative,
+//      arguably more realistic assumption than the original research's
+//      own idealized fill -- not a bug.
+//   4. NOT compile-tested in TradingView from this session (no local Pine
+//      compiler available) -- built by mirroring the already-verified
+//      Python reference (scripts/phase5_hypothesis_ffffff_eeeeee_short_
+//      10min_hold.py's own build_trades) as closely as Pine syntax
+//      allows, matching this project's own established disclosure
+//      convention for untested Pine translations (see H_S's and
+//      Monday-RTH's own script headers for precedent). If TradingView
+//      reports a compile error on load, report the exact error for an
+//      immediate fix -- that is expected risk of an untested rewrite, not
+//      a reason to distrust the underlying research.
+//
+// SET THE CHART TO A 1-MINUTE TIMEFRAME BEFORE APPLYING THIS SCRIPT.
+// A different chart timeframe will misalign the session/level logic or
+// silently produce a meaningless result -- a script on this project ran
+// into exactly this failure mode once before (chart timeframe mismatch ->
+// a nonsense 127K-trade result), so this script checks for it at runtime
+// and warns loudly if the chart isn't 1-minute (see the bottom of the
+// script).
+//
+// Recommended symbol: CME_MINI:MNQ1! (continuous front-month futures).
+// ============================================================
+strategy("H_FFFFFF: Prior-Day-Level Continuation (MNQ)", overlay=true,
+     initial_capital=50000,
+     default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract, commission_value=1.0,
+     slippage=0,
+     pyramiding=0,
+     process_orders_on_close=true,
+     calc_on_every_tick=false)
+
+// ---- Inputs: backtest date range only. Every signal/stop/hold parameter below is a frozen
+// research constant, not user-adjustable -- reproducing the validated design exactly, per the
+// owner's own explicit instruction not to add discretionary filters or "improvements". ----
+startDate = input.time(timestamp("2020-01-01 00:00 +0000"), title="Start date")
+endDate   = input.time(timestamp("2026-01-01 00:00 +0000"), title="End date")
+inDateRange = time >= startDate and time < endDate
+
+// ---- Frozen research constants (reports/PHASE5_HYPOTHESIS_FFFFFF_PREREGISTRATION.md) ----
+ATR_WINDOW   = 20
+ATR_MULT     = 0.5
+HOLD_MINUTES = 10
+
+// ---- New York session time, derived directly from the bar's own time -- no request.security(),
+// matching this project's own already-established, repainting-free convention. ----
+nyHour   = hour(time, "America/New_York")
+nyMinute = minute(time, "America/New_York")
+minutesSinceMidnight = nyHour * 60 + nyMinute
+isRTH = inDateRange and minutesSinceMidnight >= 9 * 60 + 30 and minutesSinceMidnight < 16 * 60
+newRTHDay = isRTH and not isRTH[1]
+
+// ---- Session-level bookkeeping: prior-day RTH high/low, and a causal, RTH-session-only ATR(20).
+// Finalizes YESTERDAY's own session stats (levels + True Range) at the START of TODAY's own first
+// RTH bar -- this is what makes the levels and the stop distance fully known before any of today's
+// own bars are evaluated for a touch, with no lookahead. ----
+var float sessionHigh        = na
+var float sessionLow         = na
+var float sessionClose       = na
+var float priorSessionClose  = na
+var float priorHigh          = na
+var float priorLow           = na
+var trHistory = array.new_float(0)
+var float atr20              = na
+var bool  resTouchedToday    = false
+var bool  supTouchedToday    = false
+
+if newRTHDay
+    // sessionHigh/sessionLow/sessionClose still hold YESTERDAY's own finalized session values here.
+    haveYesterday = not na(sessionHigh) and not na(sessionLow) and not na(sessionClose) and not na(priorSessionClose)
+    if haveYesterday
+        rangeLeg = sessionHigh - sessionLow
+        upLeg = math.abs(sessionHigh - priorSessionClose)
+        downLeg = math.abs(sessionLow - priorSessionClose)
+        trueRange = math.max(rangeLeg, math.max(upLeg, downLeg))
+        array.push(trHistory, trueRange)
+        if array.size(trHistory) > ATR_WINDOW
+            array.shift(trHistory)
+    if array.size(trHistory) >= ATR_WINDOW
+        atr20 := array.avg(trHistory)
+    else
+        atr20 := na
+    priorHigh := sessionHigh
+    priorLow  := sessionLow
+    priorSessionClose := sessionClose
+    resTouchedToday := false
+    supTouchedToday := false
+    // Reset today's own accumulator, seeded with this (first) bar's own OHLC.
+    sessionHigh := high
+    sessionLow  := low
+    sessionClose := close
+else if isRTH
+    sessionHigh := math.max(sessionHigh, high)
+    sessionLow  := math.min(sessionLow, low)
+    sessionClose := close
+
+// ---- Entry: a resting stop order at the exact level, resubmitted every eligible RTH bar so it
+// fires on the FIRST bar (from tomorrow onward -- see disclosed nuance #1 above) that crosses it.
+// Only submitted while flat and while that level type has not already been touched today (whether
+// or not a trade was taken on that earlier touch -- see the watcher update below, which runs AFTER
+// this block and so does not affect today's own submission decision). ----
+canTradeRes = isRTH and strategy.position_size == 0 and not resTouchedToday and not na(priorHigh) and not na(atr20) and atr20 > 0
+canTradeSup = isRTH and strategy.position_size == 0 and not supTouchedToday and not na(priorLow)  and not na(atr20) and atr20 > 0
+
+if canTradeRes
+    strategy.entry("Long", strategy.long, stop=priorHigh)
+if canTradeSup
+    strategy.entry("Short", strategy.short, stop=priorLow)
+
+// ---- Watcher: marks a level as touched-and-forfeited for the rest of the day the instant price
+// reaches it, REGARDLESS of whether a trade was actually opened (e.g. because a position from the
+// other level was already active) -- reproduces the Python research's own "touch_bar <= last_exit_
+// bar: skip, and never revisit" rule exactly. Runs AFTER the entry-submission block above so it
+// never affects THIS bar's own submission decision, only future bars'. ----
+if isRTH and not na(priorHigh) and high >= priorHigh
+    resTouchedToday := true
+if isRTH and not na(priorLow) and low <= priorLow
+    supTouchedToday := true
+
+// ---- Fill detection and protective stop placement. Captured directly from strategy.position_size
+// / strategy.position_avg_price at the moment of the fill, not inferred from the signal condition,
+// since a stop order's own fill can happen on any later bar, not necessarily the bar it was first
+// submitted on. ----
+var int   entryBarIndex = na
+justEnteredLong  = strategy.position_size > 0 and strategy.position_size[1] <= 0
+justEnteredShort = strategy.position_size < 0 and strategy.position_size[1] >= 0
+
+if justEnteredLong
+    entryBarIndex := bar_index
+    longStopLevel = strategy.position_avg_price - ATR_MULT * atr20
+    strategy.exit("StopExitLong", from_entry="Long", stop=longStopLevel)
+if justEnteredShort
+    entryBarIndex := bar_index
+    shortStopLevel = strategy.position_avg_price + ATR_MULT * atr20
+    strategy.exit("StopExitShort", from_entry="Short", stop=shortStopLevel)
+
+// ---- Time-based exit: exactly HOLD_MINUTES bars after entry, at that bar's own close (achieved via
+// process_orders_on_close=true in the strategy() declaration above -- without it, Pine's default
+// order timing fills at the FOLLOWING bar's open instead, a ~10%-scale timing shortfall matching a
+// bug already found and fixed once before on this project's own Monday-RTH script). ----
+if strategy.position_size != 0
+    barsInTrade = bar_index - entryBarIndex
+    if barsInTrade >= HOLD_MINUTES
+        if strategy.position_size > 0
+            strategy.close("Long", comment="TimeExit")
+        else
+            strategy.close("Short", comment="TimeExit")
+
+// ---- Plots ----
+plotHigh = isRTH ? priorHigh : na
+plotLow = isRTH ? priorLow : na
+plot(plotHigh, title="Prior-day RTH high", color=color.new(color.red, 30), style=plot.style_circles)
+plot(plotLow, title="Prior-day RTH low", color=color.new(color.green, 30), style=plot.style_circles)
+plotshape(justEnteredLong, title="Long entry (resistance touch)",
+     style=shape.triangleup, location=location.belowbar, color=color.new(color.green, 0), size=size.tiny)
+plotshape(justEnteredShort, title="Short entry (support touch)",
+     style=shape.triangledown, location=location.abovebar, color=color.new(color.red, 0), size=size.tiny)
+
+// ---- Runtime guard against the known chart-timeframe-mismatch failure mode. ----
+var bool warned = false
+if barstate.islast and not (timeframe.isminutes and timeframe.multiplier == 1) and not warned
+    label.new(bar_index, high, "WARNING: chart is NOT 1-minute.\nSet timeframe to 1min or results are meaningless.",
+         color=color.red, style=label.style_label_down, textcolor=color.white, size=size.large)
+    warned := true
+
+// ---- Runtime guard: this strategy has been withdrawn (2026-08-27) -- see the header above and
+// reports/PHASE10_FFFFFF_REPLAY_VALIDATION_AND_OVERNIGHT_GAP_CORRECTION.md. Shown on every load so
+// this cannot be missed even if only the .pine file, not the surrounding docs, is ever opened. ----
+if barstate.islast
+    label.new(bar_index, low, "WITHDRAWN STRATEGY -- DO NOT TRADE.\n96.7% of the reported edge is an overnight-gap\nexecution-realism artifact. See STRATEGY_DETAILS.md.",
+         color=color.new(color.red, 0), style=label.style_label_up, textcolor=color.white, size=size.large)

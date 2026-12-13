@@ -1,0 +1,18 @@
+sessions 1367 (2020-07..2025); tiers {'LOW': 472, 'MID': 451, 'TOP': 444}; boundary ODM1-T TOP +0.1355 R
+mean R by tier (ODM1-T stop / tight 0.15 stop): {'RT': {'LOW': -0.038, 'MID': 0.052, 'TOP': 0.135}, 'RK': {'LOW': -0.012, 'MID': 0.038, 'TOP': 0.209}}
+
+A  ODM1-T, big-move days only: 444 trades (81/yr), +0.135 R/trade, win 41%, best +6.1 R
+   at $15 risk: total $+902 ($+164/yr), max drawdown $-162, longest losing run 9, winning months 59% of 63, worst month $-76
+   by year: {2020: -144, 2021: 257, 2022: 142, 2023: -80, 2024: 466, 2025: 262} | 2026 Jan-May: 39 trades +0.087 R ($+51)
+
+B  every day, ODM1-T stop: 1367 trades (249/yr), +0.048 R/trade, win 37%, best +6.1 R
+   at $15 risk: total $+985 ($+179/yr), max drawdown $-530, longest losing run 11, winning months 52% of 66, worst month $-138
+   by year: {2020: -250, 2021: 168, 2022: 256, 2023: 82, 2024: 95, 2025: 634} | 2026 Jan-May: 102 trades -0.000 R ($-1)
+
+C  big-move days, tight stop: 444 trades (81/yr), +0.209 R/trade, win 22%, best +15.5 R
+   at $15 risk: total $+1,393 ($+253/yr), max drawdown $-324, longest losing run 16, winning months 56% of 63, worst month $-126
+   by year: {2020: -160, 2021: 353, 2022: 451, 2023: 120, 2024: 771, 2025: -143} | 2026 Jan-May: 39 trades +0.546 R ($+319)
+
+D  every day, tight stop: 1367 trades (249/yr), +0.076 R/trade, win 21%, best +15.5 R
+   at $15 risk: total $+1,565 ($+285/yr), max drawdown $-642, longest losing run 20, winning months 53% of 66, worst month $-224
+   by year: {2020: -223, 2021: 507, 2022: 491, 2023: -32, 2024: 544, 2025: 278} | 2026 Jan-May: 102 trades -0.064 R ($-98)

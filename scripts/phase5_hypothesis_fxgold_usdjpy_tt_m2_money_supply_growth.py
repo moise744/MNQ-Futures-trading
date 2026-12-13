@@ -1,0 +1,122 @@
+"""FX & XAU/USD track, USD/JPY Phase 5 -- Hypothesis TT: US M2 money
+supply growth (M2SL), quantity-theory/monetary-expansion channel.
+
+Executed EXACTLY as pre-registered in
+`reports/FXGOLD_USDJPY_PHASE5_HYPOTHESIS_TT_PREREGISTRATION.md`. The
+first formal pre-registered hypothesis using M2SL on any track. Predicted
+sign NEGATIVE (a genuinely different mechanism direction from this
+stretch's own discount-rate-channel family).
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+from engine.fx_corpus import load_range, resample
+
+ALPHA = 0.05
+SYMBOL = "usdjpy"
+M2SL_PATH = "data/external_macro/fred_m2sl.csv"
+
+DEV_START, DEV_END = "2008-01-01", "2021-12-31"
+VAL_START, VAL_END = "2022-01-01", "2024-12-31"
+
+
+def load_m2sl() -> pd.DataFrame:
+    df = pd.read_csv(M2SL_PATH)
+    df["month"] = pd.to_datetime(df["observation_date"]).dt.to_period("M").dt.to_timestamp()
+    df["M2SL"] = pd.to_numeric(df["M2SL"], errors="coerce")
+    df = df.dropna(subset=["M2SL"]).sort_values("month").reset_index(drop=True)
+    log_m2 = np.log(df["M2SL"].to_numpy())
+    df["m2_growth"] = np.r_[[np.nan], log_m2[1:] - log_m2[:-1]]
+    return df.dropna(subset=["m2_growth"])[["month", "m2_growth"]]
+
+
+def build_dataset(start: str, end: str) -> pd.DataFrame:
+    minute = load_range(SYMBOL, start, end)
+    monthly = resample(minute, "MS")
+    monthly = monthly.sort_values("timestamp").reset_index(drop=True)
+    monthly = monthly.dropna(subset=["close"])
+    monthly["month"] = pd.to_datetime(monthly["timestamp"]).dt.tz_localize(None).dt.to_period("M").dt.to_timestamp()
+
+    m2 = load_m2sl()
+
+    merged = monthly[["month", "close"]].merge(m2, on="month", how="inner").sort_values("month").reset_index(drop=True)
+    log_close = np.log(merged["close"].to_numpy())
+    merged["fwd_ret"] = np.r_[log_close[1:] - log_close[:-1], [np.nan]]
+    merged = merged[(merged["month"] >= pd.Timestamp(start)) & (merged["month"] <= pd.Timestamp(end))]
+    return merged.dropna(subset=["m2_growth", "fwd_ret"]).reset_index(drop=True)
+
+
+def run_gate(df: pd.DataFrame, label: str):
+    x = df["m2_growth"].to_numpy()
+    y = df["fwd_ret"].to_numpy()
+    r, p = stats.pearsonr(x, y)
+    print(f"\n--- {label} ---")
+    print(f"  n={len(x)} calendar months")
+    print(f"  Pearson r={r:+.4f}, p={p:.4f}")
+    return r, p, len(x)
+
+
+def main():
+    print("Loading USD/JPY monthly closes (resampled from M1) + monthly M2SL money supply growth for quantity-theory test...")
+
+    print("\n" + "=" * 78)
+    print("GATE 1 -- Development block (2008-2021)")
+    print("=" * 78)
+    dev_df = build_dataset(DEV_START, DEV_END)
+    r1, p1, n1 = run_gate(dev_df, "Development 2008-2021")
+
+    gate1_significant = p1 < ALPHA
+    gate1_correctly_signed = r1 < 0  # predicted NEGATIVE
+    gate1_pass = gate1_significant and gate1_correctly_signed
+    print(f"\nGate 1: significant={gate1_significant}, correctly_signed(negative)={gate1_correctly_signed}")
+    print(f"Gate 1: {'PASS' if gate1_pass else 'FAIL'}")
+
+    print("\n" + "=" * 78)
+    print("GATE 2 -- Validation block (2022-2024), reported regardless of Gate 1 for transparency")
+    print("=" * 78)
+    val_df = build_dataset(VAL_START, VAL_END)
+    r2, p2, n2 = run_gate(val_df, "Validation 2022-2024")
+
+    gate2_significant = p2 < ALPHA
+    gate2_correctly_signed = r2 < 0
+    gate2_pass = gate2_significant and gate2_correctly_signed
+    print(f"\nGate 2: significant={gate2_significant}, correctly_signed(negative)={gate2_correctly_signed}")
+    print(f"Gate 2: {'PASS' if gate2_pass else 'FAIL'}")
+
+    supported = gate1_pass and gate2_pass
+
+    print("\n" + "=" * 78)
+    print("HYPOTHESIS FXGOLD_USDJPY_TT RESULT: M2SL money-supply growth vs forward monthly USD/JPY return")
+    print("=" * 78)
+    print(f"Dev:  r={r1:+.4f}, p={p1:.4f}, n={n1}")
+    print(f"Val:  r={r2:+.4f}, p={p2:.4f}, n={n2}")
+    print(f"=== DECISION: FXGOLD_USDJPY_TT {'SUPPORTED' if supported else 'NOT SUPPORTED'} ===")
+
+    from engine.fxgold_usdjpy_variant_budget import log_trial
+
+    trial = log_trial(
+        hypothesis_id="FXGOLD_USDJPY_TT_m2_money_supply_growth",
+        description="US M2 money supply (M2SL) month-over-month log growth vs forward monthly USD/JPY log "
+                    "return -- the first formal pre-registered hypothesis using this predictor on any track, "
+                    "quantity-theory/monetary-expansion channel, genuinely distinct mechanism direction from "
+                    "this stretch's own discount-rate-channel family (OO/PP/QQ/RR/SS)",
+        parameters={
+            "alpha": ALPHA, "predicted_sign": "negative",
+            "dev_block": f"{DEV_START}..{DEV_END}", "val_block": f"{VAL_START}..{VAL_END}",
+            "gate1_pass": bool(gate1_pass), "gate2_pass": bool(gate2_pass),
+        },
+        fold_or_split="2008-2021 development block",
+        phase="5",
+        n_bets=n1,
+        sharpe_ratio=None,
+        return_series=dev_df["fwd_ret"].tolist(),
+        return_series_horizon="1mo",
+    )
+    print(f"\nLogged as trial_id={trial.trial_id}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,9 @@
+boundary: valid sessions 4068 | median |M| 6.4 bp | median spread at 08:25 $ 0.331
+PRIMARY: trades 1277 | gross $+0.607/oz | net $+0.143/oz (+0.33 bp), win 50%, one-sided p 0.3164 | placebo95 $+0.030
+  net $/oz by sub-period: {'08-11': -0.629, '12-15': 0.389, '16-19': -0.251, '20-23': 0.932}
+  net $/oz by year: {2008: -0.5, 2009: -2.2, 2010: -0.12, 2011: -0.34, 2012: -1.21, 2013: 1.44, 2014: -0.42, 2015: 0.99, 2016: -0.21, 2017: 0.24, 2018: -0.09, 2019: -0.67, 2020: 1.93, 2021: 1.04, 2022: -0.01, 2023: 0.32}
+  fade direction net $-1.063/oz
+  08:30-release days net $+0.571/oz (n 338) vs other days $-0.011/oz (n 939)
+  PASS False
+  descriptive ODM1-T-style trail: net $-0.300/oz, by sub-period {'08-11': -0.407, '12-15': -0.059, '16-19': -0.35, '20-23': -0.38}
+FALSIFICATION 11:00-11:04 -> 11:05-13:29: trades 1303, net $-0.495/oz, by sub-period {'08-11': 0.071, '12-15': -0.563, '16-19': -0.556, '20-23': -0.878}

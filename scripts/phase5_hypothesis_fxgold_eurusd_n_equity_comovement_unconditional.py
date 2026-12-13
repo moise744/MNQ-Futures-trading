@@ -1,0 +1,134 @@
+"""FX & XAU/USD track, EUR/USD Phase 5 -- Hypothesis N: equity-index
+co-movement, unconditional lead-lag correlation.
+
+Executed EXACTLY as pre-registered in
+`reports/FXGOLD_EURUSD_PHASE5_HYPOTHESIS_N_PREREGISTRATION.md`. Direct
+cross-pair replication of USD/JPY-U.
+"""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+from engine.corpus import load_continuous_front_month
+from engine.features.significance import block_bootstrap_correlation
+from engine.fx_corpus import load_range, resample
+from engine.fxgold_eurusd_variant_budget import log_trial
+
+ALPHA = 0.05
+SYMBOL = "eurusd"
+BLOCK_SIZE = 5
+
+DEV_START, DEV_END = "2020-01-01", "2023-12-31"
+VAL_START, VAL_END = "2024-01-01", "2024-12-31"
+
+
+def build_mnq_daily_returns(start: str, end: str) -> pd.DataFrame:
+    mnq = load_continuous_front_month(start=start, end=end, roll_adjust=True)
+    mnq = mnq.reset_index().rename(columns={"ts_event": "timestamp"})
+    daily = mnq.set_index("timestamp")["close"].resample("1D").last().dropna()
+    daily = daily.to_frame("close")
+    daily["date_only"] = pd.to_datetime(daily.index).tz_localize(None)
+    daily = daily.reset_index(drop=True).sort_values("date_only").reset_index(drop=True)
+    log_close = np.log(daily["close"].to_numpy())
+    daily["mnq_ret"] = np.r_[[np.nan], log_close[1:] - log_close[:-1]]
+    daily = daily.dropna(subset=["mnq_ret"]).reset_index(drop=True)
+    return daily[["date_only", "mnq_ret"]]
+
+
+def build_fx_daily_returns(start: str, end: str) -> pd.DataFrame:
+    minute = load_range(SYMBOL, start, end)
+    daily = resample(minute, "1D")
+    daily["date_only"] = pd.to_datetime(daily["timestamp"]).dt.tz_localize(None)
+    daily = daily.sort_values("date_only").reset_index(drop=True)
+    daily = daily.dropna(subset=["close"])
+    close_arr = daily["close"].to_numpy()
+    log_close = np.log(close_arr)
+    daily["fx_ret"] = np.r_[[np.nan], log_close[1:] - log_close[:-1]]
+    daily = daily.dropna(subset=["fx_ret"]).reset_index(drop=True)
+    return daily[["date_only", "fx_ret"]]
+
+
+def build_merged(start: str, end: str):
+    mnq = build_mnq_daily_returns(start, end)
+    fx = build_fx_daily_returns(start, end)
+    fx = fx.sort_values("date_only").reset_index(drop=True)
+    mnq = mnq.sort_values("date_only").reset_index(drop=True)
+
+    merged = pd.merge_asof(
+        mnq, fx.rename(columns={"date_only": "fx_date", "fx_ret": "fwd_fx_ret"}),
+        left_on="date_only", right_on="fx_date", direction="forward", allow_exact_matches=False,
+    )
+    merged = merged.dropna(subset=["fwd_fx_ret"]).reset_index(drop=True)
+    return merged
+
+
+def run_gate(merged: pd.DataFrame, label: str):
+    res = block_bootstrap_correlation(
+        merged["mnq_ret"].tolist(), merged["fwd_fx_ret"].tolist(), block_size=BLOCK_SIZE, seed=0,
+    )
+    print(f"\n--- {label} ---")
+    print(f"  n={len(merged)}")
+    print(f"  Correlation (MNQ ret, fwd EUR/USD ret): r={res.point_estimate:+.4f}, p={res.p_value:.4f}, "
+          f"CI=[{res.ci_low:+.4f},{res.ci_high:+.4f}]")
+    return res
+
+
+def main():
+    print("Loading MNQ (equity-index proxy) and EUR/USD daily returns for equity co-movement test...")
+
+    print("\n" + "=" * 78)
+    print("GATE 1 -- Development block (2020-2023)")
+    print("=" * 78)
+    dev_merged = build_merged(DEV_START, DEV_END)
+    dev_res = run_gate(dev_merged, "Development 2020-2023")
+
+    gate1_significant = dev_res.p_value < ALPHA
+    gate1_correctly_signed = dev_res.point_estimate > 0
+    gate1_pass = gate1_significant and gate1_correctly_signed
+    print(f"\nGate 1: significant={gate1_significant}, correctly_signed(positive)={gate1_correctly_signed}")
+    print(f"Gate 1: {'PASS' if gate1_pass else 'FAIL'}")
+
+    print("\n" + "=" * 78)
+    print("GATE 2 -- Validation block (2024), reported regardless of Gate 1 for transparency")
+    print("=" * 78)
+    val_merged = build_merged(VAL_START, VAL_END)
+    val_res = run_gate(val_merged, "Validation 2024")
+
+    gate2_significant = val_res.p_value < ALPHA
+    gate2_correctly_signed = val_res.point_estimate > 0
+    gate2_pass = gate2_significant and gate2_correctly_signed
+    print(f"\nGate 2: significant={gate2_significant}, correctly_signed(positive)={gate2_correctly_signed}")
+    print(f"Gate 2: {'PASS' if gate2_pass else 'FAIL'}")
+
+    supported = gate1_pass and gate2_pass
+
+    print("\n" + "=" * 78)
+    print("HYPOTHESIS FXGOLD_EURUSD_N RESULT: equity co-movement (unconditional)")
+    print("=" * 78)
+    print(f"Dev:  r={dev_res.point_estimate:+.4f}, p={dev_res.p_value:.4f}, n={len(dev_merged)}")
+    print(f"Val:  r={val_res.point_estimate:+.4f}, p={val_res.p_value:.4f}, n={len(val_merged)}")
+    print(f"=== DECISION: FXGOLD_EURUSD_N {'SUPPORTED' if supported else 'NOT SUPPORTED'} ===")
+
+    trial = log_trial(
+        hypothesis_id="FXGOLD_EURUSD_N_equity_comovement_unconditional",
+        description="MNQ (equity-index proxy) daily return -> EUR/USD forward 1-day return, "
+                    "block_bootstrap_correlation, unconditional -- direct cross-pair replication of USDJPY-U, "
+                    "raw-edge test",
+        parameters={
+            "alpha": ALPHA, "predicted_sign": "positive", "block_size": BLOCK_SIZE,
+            "dev_block": f"{DEV_START}..{DEV_END}", "val_block": f"{VAL_START}..{VAL_END}",
+            "gate1_pass": bool(gate1_pass), "gate2_pass": bool(gate2_pass),
+        },
+        fold_or_split="2020-2023 development block (MNQ-data-availability-driven, disclosed departure)",
+        phase="5",
+        n_bets=len(dev_merged),
+        sharpe_ratio=None,
+        return_series=dev_merged["fwd_fx_ret"].tolist(),
+        return_series_horizon="1d",
+    )
+    print(f"\nLogged as trial_id={trial.trial_id}")
+
+
+if __name__ == "__main__":
+    main()

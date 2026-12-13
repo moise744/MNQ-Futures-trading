@@ -1,0 +1,181 @@
+//@version=5
+// H47 -- Breakeven-Inflation Effect (XAU/USD spot gold)
+//
+// *** CRITICAL, 2026-08-14: THE PYTHON RESEARCH BEHIND THIS SCRIPT OVERSTATED PERFORMANCE, NOT THIS CODE. ***
+// The research reports originally claimed a mean edge of +3.47pt/trade (validation block), clearing costs
+// by 1.86x. That figure summed every qualifying day's return independently, which silently assumes
+// overlapping positions a real account can't hold (this signal fires on ~33% of days, dense enough for
+// real overlap -- 31% of signal days are literally the next trading day from the prior one).
+// THIS SCRIPT'S OWN TRADING LOGIC BELOW WAS ALREADY CORRECT -- its "one position at a time" behavior (a
+// new entry only once the prior one has closed) is exactly right. A corrected, genuinely sequential
+// Python backtest matching this script's own logic shows the achievable mean edge (+0.60pt/trade) is well
+// BELOW the realistic cost floor (1.8629pt) -- this design does NOT clear costs, though it does not
+// reverse sign the way the analogous MNQ finding (Hypothesis JJJ) did. See
+// reports/XAUUSD_HYPOTHESIS_H47_CRITICAL_SEQUENTIAL_BACKTEST_CORRECTION.md for the full correction.
+// DO NOT TRADE THIS DESIGN, live or paper -- it is not currently known to be cost-viable.
+//
+// Research (superseded on cost-viability, kept for reference): reports/XAUUSD_H47_BREAKEVEN_INFLATION_FINAL_REPORT.md
+// Full evidentiary trail: reports/XAUUSD_BREAKEVEN_INFLATION_CONSOLIDATED_STATUS.md
+//
+// MECHANISM: gold's classic inflation-hedge relationship. When the market's breakeven inflation
+// expectation (10-Year Treasury yield minus 10-Year TIPS yield, DGS10-DFII10) rises by a large
+// amount in a day, gold tends to rise that same day; when breakeven falls by a large amount,
+// gold tends to fall. This script trades that relationship directly.
+//
+// ENTRY:  at today's daily close, if |breakeven_change| >= threshold (default 0.0300 -- this
+//         project's own frozen, non-re-derived value, the 75th percentile of |breakeven_change|
+//         measured on 2008-2018 gold/Treasury data). Direction = sign(breakeven_change):
+//         rising breakeven -> LONG gold, falling breakeven -> SHORT gold.
+// HOLD:   1 trading day (confirmed, in research, to be the best exit horizon of 1/2/3/5 days --
+//         the effect is front-loaded, not slow-diffusing).
+// EXIT:   next daily close, OR an optional stop (see below), whichever comes first.
+// STOP:   OPTIONAL. 2.0x the trailing-20-day realized volatility of gold's own daily returns,
+//         measured from the entry price. Research found this gives a SMALL Sharpe improvement
+//         (0.142 -> 0.147) but this specific choice is only WEAKLY evidenced -- a
+//         Probability-of-Backtest-Overfitting check on the stop-design choice itself came back
+//         at 20% (right at the conventional comfort boundary, not decisively low like every other
+//         check on this candidate). Treat the stop as optional risk management, not as a
+//         research-mandated requirement. Tighter stops (1.0x, 1.5x) were tested and found to
+//         actively HURT -- do not tighten this stop below the default multiple.
+//
+// *** IMPORTANT CAVEATS -- READ BEFORE TRUSTING ANY RESULT HERE ***
+//
+// 1. RUN THIS ON THE DAILY CHART. The entry/exit/hold logic is defined entirely in terms of
+//    daily bars -- running it on any other timeframe will silently produce a different, untested,
+//    likely meaningless signal set (this project has been burned by exactly this kind of
+//    chart-timeframe mismatch before). A runtime warning below will fire if a non-daily
+//    resolution is detected.
+//
+// 2. FRED TICKER AVAILABILITY. This script requests "FRED:DGS10" and "FRED:DFII10" via
+//    request.security(). These are the standard TradingView symbols for the US 10-Year Treasury
+//    par yield and 10-Year TIPS yield as of this writing -- VERIFY they resolve correctly on
+//    your own TradingView plan/data access before trusting any backtest or live signal (search
+//    "DGS10" and "DFII10" in TradingView's own symbol search if the plotted breakeven series
+//    looks wrong or is entirely flat/NA). If your plan doesn't carry FRED data, this script
+//    cannot function -- there is no substitute data source built in.
+//
+// 3. DATA-TIMING / CAUSALITY CAVEAT -- genuinely important, read the full discussion in
+//    reports/XAUUSD_H47_BREAKEVEN_INFLATION_FINAL_REPORT.md section 5.6. The historical research
+//    paired each date's breakeven change with that SAME date's gold return (both close-to-close),
+//    with no shift. US Treasury yield data typically publishes mid-afternoon US Eastern time,
+//    while this project's gold "daily close" (UTC calendar boundary) falls several hours later --
+//    meaning by the time the day's breakeven reading is knowable, MOST of that day's gold move
+//    has already happened. The measured correlation may partly reflect same-day contemporaneous
+//    co-movement (both series reacting to the same news) rather than a cleanly tradeable
+//    "observe signal, then capture the full next return" effect. This script replicates the
+//    research's own daily-bar-close convention as faithfully as Pine Script allows -- it does
+//    NOT resolve this open question. Actual live/paper returns may be smaller than the backtest
+//    above suggests. This is exactly why paper testing before any live capital is recommended.
+//
+// 4. This is Phase 5-9 research output: a strong, multiply-cross-checked candidate, but NOT
+//    unanimously "Category C validated" by this project's own standards -- DSR on the full
+//    assembled sample is moderate (0.4064), not strong, and the stop-design choice is only
+//    weakly preferred (PBO=20%). See the final report for the complete, honest picture.
+//
+// 5. Position sizing here is fixed at 1 unit for visibility -- NOT a claim that 1 unit is
+//    appropriately sized for any specific account. Capital/lot-value conversion depends entirely
+//    on whatever broker/vehicle you use; this research reports risk in raw price points only.
+
+strategy("H47: Breakeven-Inflation Effect (XAU/USD)", overlay=false,
+     initial_capital=10000,
+     default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract, commission_value=0.0,
+     slippage=0,
+     pyramiding=0,
+     process_orders_on_close=true,
+     calc_on_every_tick=false)
+
+// ---- Inputs ----
+threshold   = input.float(0.0300, "Breakeven-change threshold (|DGS10-DFII10 daily change|)", minval=0.0001, step=0.005, group="Entry")
+useStop     = input.bool(true, "Use stop-loss (2.0x realized vol -- WEAKLY evidenced, PBO=20%, optional risk control, not a required design element)", group="Exit")
+volWindow   = input.int(20, "Realized-vol lookback (trading days)", minval=5, group="Exit")
+stopMult    = input.float(2.0, "Stop multiple (of trailing realized vol) -- do NOT reduce below 2.0, tighter stops were tested and found to HURT", minval=0.5, step=0.5, group="Exit")
+dgs10Ticker = input.symbol("FRED:DGS10", "10-Year Treasury yield ticker", group="Data")
+dfii10Ticker= input.symbol("FRED:DFII10", "10-Year TIPS yield ticker", group="Data")
+
+// ---- Timeframe guard ----
+isDaily = timeframe.isdaily and timeframe.multiplier == 1
+if barstate.islast and not isDaily
+    label.new(bar_index, high, "WARNING: this script is designed for the DAILY (1D) chart only.\nCurrent chart timeframe does not match -- entry/hold/exit logic\nwill NOT reflect the underlying research. Switch to 1D.",
+         color=color.red, style=label.style_label_down, textcolor=color.white, size=size.large)
+
+// ---- Breakeven inflation rate: DGS10 - DFII10, from FRED, daily resolution ----
+dgs10  = request.security(dgs10Ticker, "D", close)
+dfii10 = request.security(dfii10Ticker, "D", close)
+breakeven = dgs10 - dfii10
+breakevenChange = breakeven - breakeven[1]
+
+// ---- Realized volatility of gold's own daily returns, computed CAUSALLY (as of the bar
+//      BEFORE the signal bar -- never includes the signal bar's own not-yet-closed return) ----
+goldDailyReturn = close - close[1]
+realizedVol = ta.stdev(goldDailyReturn[1], volWindow)
+
+// ---- Signal ----
+longSignal  = not na(breakevenChange) and breakevenChange >= threshold
+shortSignal = not na(breakevenChange) and breakevenChange <= -threshold
+
+// ---- DIAGNOSTIC COUNTERS -- use these to tell a data-feed problem apart from a real result.
+//      If naBarCount is a large fraction of totalBarCount, the FRED feed is NOT resolving
+//      correctly against this chart's own symbol/session -- any backtest result here is
+//      meaningless until that's fixed. If naBarCount is near zero but signalCount is also
+//      near zero, the feed works but this instrument/date range simply had few qualifying days.
+var int totalBarCount = 0
+var int naBarCount = 0
+var int signalCount = 0
+totalBarCount += 1
+if na(breakevenChange)
+    naBarCount += 1
+if longSignal or shortSignal
+    signalCount += 1
+
+if barstate.islast
+    label.new(bar_index, low, "DIAGNOSTIC\ntotal bars: " + str.tostring(totalBarCount) +
+         "\nNA breakeven bars: " + str.tostring(naBarCount) + " (" + str.tostring(math.round(100*naBarCount/totalBarCount)) + "%)" +
+         "\nsignal bars: " + str.tostring(signalCount) +
+         "\nlatest DGS10=" + str.tostring(dgs10, "#.###") + "  DFII10=" + str.tostring(dfii10, "#.###"),
+         color=color.new(color.blue, 20), style=label.style_label_up, textcolor=color.white, size=size.normal)
+
+// ---- Entry / exit management ----
+var float entryPrice = na
+var int   entryBarIndex = na
+var float stopLevel = na
+
+if (longSignal or shortSignal) and strategy.position_size == 0 and not na(realizedVol)
+    entryPrice := close
+    entryBarIndex := bar_index
+    stopDist = stopMult * realizedVol
+    if longSignal
+        strategy.entry("Long", strategy.long)
+        stopLevel := close - stopDist
+    else
+        strategy.entry("Short", strategy.short)
+        stopLevel := close + stopDist
+
+if strategy.position_size != 0
+    barsInTrade = bar_index - entryBarIndex
+    stopHitLong  = strategy.position_size > 0 and low  <= stopLevel
+    stopHitShort = strategy.position_size < 0 and high >= stopLevel
+    timeExit = barsInTrade >= 1
+    if useStop and (stopHitLong or stopHitShort)
+        strategy.close_all(comment="Stop")
+    else if timeExit
+        strategy.close_all(comment="TimeExit")
+
+// ---- Plots ----
+plot(breakevenChange, "Breakeven change (DGS10-DFII10, daily)", color=color.new(color.orange, 0))
+hline(threshold, "Long threshold", color=color.new(color.green, 50))
+hline(-threshold, "Short threshold", color=color.new(color.red, 50))
+plotshape(longSignal, title="Long signal", style=shape.triangleup, location=location.bottom, color=color.green, size=size.tiny)
+plotshape(shortSignal, title="Short signal", style=shape.triangledown, location=location.bottom, color=color.red, size=size.tiny)
+
+// ---- Runtime info label: current breakeven reading + data-timing caveat reminder ----
+if barstate.islast
+    label.new(bar_index, breakevenChange, "breakeven_change=" + str.tostring(breakevenChange, "#.####") +
+         "\n(threshold=" + str.tostring(threshold, "#.####") + ")\nSee script header: data-timing caveat applies.",
+         color=color.new(color.gray, 20), style=label.style_label_left, textcolor=color.white, size=size.small)
+    label.new(bar_index, high, "CRITICAL: original research overstated performance (Python bug\n" +
+         "assumed overlapping positions a real account can't hold). Corrected\n" +
+         "backtest matching THIS SCRIPT'S own logic shows the achievable edge\n" +
+         "does NOT clear realistic costs. See XAUUSD_HYPOTHESIS_H47_CRITICAL_\n" +
+         "SEQUENTIAL_BACKTEST_CORRECTION.md. DO NOT TRADE, live or paper.",
+         color=color.new(color.red, 0), style=label.style_label_down, textcolor=color.white, size=size.large)

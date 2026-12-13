@@ -1,0 +1,13 @@
+C1: trades 440, total 2500 pt | top 5% = 82%, top 10% = 136% of total | mean +5.68, without best 5 +4.29, without best 10 +3.23 | win 56%, avg win +30.9 vs avg loss -26.3 | longest under water 58 trades (~252 days)
+events: all 1458, filtered 490 | 2020 185 (51 filtered) | 2026 96 (31 filtered)
+
+C2 boundary: bar close vs panel last trade at the decision second, deviation from the same-day offset: median 0.00 pt, 90th pct 0.00 (alignment OK if ~0)
+C2 2020: signals 44 | ideal (enter at signal close, no cost) +3.64 pt | market net by delay: 1s +2.24, 2s +2.59, 5s +3.37, 10s +3.14, 20s +2.44, 30s +1.04, 60s -0.16 | limit 1 tick better: fill 91%, net per fill +1.11, per signal +1.01
+C2 2026: signals 30 | ideal (enter at signal close, no cost) +4.94 pt | market net by delay: 1s +0.75, 2s -0.33, 5s -1.67, 10s -2.87, 20s -4.12, 30s -5.44, 60s -3.85 | limit 1 tick better: fill 73%, net per fill -3.60, per signal -2.64
+Traceback (most recent call last):
+  File "C:\Users\USER\Desktop\MNQ-Futures-trading\scripts\caa1_deep_study.py", line 93, in <module>
+    print(f"C2 reading: \u0394=1 s net {base} | edge-carrying latency (\u2265 50% of the 1 s value in both years): {max(keep) if keep else 'none'} s"
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python312\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u0394' in position 12: character maps to <undefined>

@@ -1,0 +1,165 @@
+//@version=5
+// H_S CALIBRATED HYBRID (MNQ) -- Value Area Breakdown Reversion with the risk design recommended at
+// RESEARCH_RULES.md v22.423-426 and implemented/parity-tested in Python at engine/live_hs_hybrid.py (v22.431).
+//
+// *** NOT COMPILE-TESTED in TradingView (no local Pine compiler). Built by mirroring the parity-verified Python
+// *** engine; expect possible syntax fixes on first load. The Python engine, not this file, is the reference.
+// *** USE THE DAILY CHART TIMEFRAME. 1-minute intrabar data (request.security_lower_tf) is required for the value
+// *** area profile; free TradingView plans cap that history, so this will not reproduce 2020-2025 on a free account.
+//
+// SAME as base H_S: long at the close of a daily bar that closes below the PRIOR day's Value Area Low, >=5 days
+// after the previous raw signal; initial stop = entry close - 2.0*ATR(14); time exit at the close of day 5.
+// ADDED (hybrid):
+//   1. Trailing stop: once running favorable excursion >= 1.0*ATR (ATR frozen at entry), stop = max(stop, entry close,
+//      running peak high - 1.0*ATR); never loosens.  Stop order is updated at each bar's close and applies from the next bar.
+//   2. Skip the signal if causal_vol >= 227.2644 (frozen 90th percentile of 2020's own signals).  causal_vol = sample std
+//      (ddof=1) of the last 20 daily close changes, ending YESTERDAY.  Needs >=141 daily bars of history (research warm-up).
+//   3. Size = round(baseContracts * 200.0024 / causal_vol) contracts (continuous inverse-vol).  200.0024 only rescales size.
+//
+// KNOWN DIFFERENCES vs the Python engine (untested here): TradingView's daily-bar/session and holiday handling vs the
+// research's CME trading-date construction; commission/slippage inputs below are the base script's assumptions; if a
+// same-bar exit+entry ordering issue appears (previous position closing at the same close as a new signal) verify in Replay.
+// The hybrid is recommended, not owner-adopted, and has no cost-net or live evidence (see reports/HS_HYBRID_LIVE_ENGINE_AND_PARITY.md).
+
+strategy("H_S: Calibrated Hybrid (MNQ, daily chart)", overlay=true,
+     initial_capital=50000,
+     default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract, commission_value=0.50,
+     slippage=1,
+     pyramiding=0,
+     process_orders_on_close=true,
+     calc_on_every_tick=false)
+
+// ---- Inputs ----
+bucketSize       = input.float(5.0, "Value Area bucket size (points)", minval=0.25, group="Value Area")
+vaPercent        = input.float(0.70, "Value Area percent", minval=0.5, maxval=0.95, group="Value Area")
+holdBars         = input.int(5, "Holding period (trading days)", minval=1, group="Exit")
+minGap           = input.int(5, "Min trading days between raw signals", minval=1, group="Entry")
+atrLen           = input.int(14, "ATR length", group="Exit")
+atrMult          = input.float(2.0, "Initial stop ATR multiple", group="Exit")
+armMult          = input.float(1.0, "Trail arms at favorable excursion (x ATR)", group="Hybrid")
+trailMult        = input.float(1.0, "Trail distance behind peak high (x ATR)", group="Hybrid")
+extremeThreshold = input.float(227.2644471663717, "Frozen extreme causal_vol threshold (skip >=)", group="Hybrid")
+meanVol          = input.float(200.0024199371005, "Frozen mean causal_vol (size normalizer)", group="Hybrid")
+baseContracts    = input.int(10, "Base contracts (size = base * meanVol / causal_vol)", minval=1, group="Hybrid")
+warmupBars       = input.int(141, "Warm-up bars required (research value)", group="Hybrid")
+
+// ---- Build TODAY's own intraday volume-at-price profile from 1-minute data (verbatim from the base script) ----
+var map<float, float> bucketVol = map.new<float, float>()
+
+[m1close, m1volume] = request.security_lower_tf(syminfo.tickerid, "1", [close, volume])
+
+if barstate.isnew
+    map.clear(bucketVol)
+
+if array.size(m1close) > 0
+    for i = 0 to array.size(m1close) - 1
+        p = array.get(m1close, i)
+        v = array.get(m1volume, i)
+        bucketKey = math.floor(p / bucketSize) * bucketSize
+        map.put(bucketVol, bucketKey, (map.contains(bucketVol, bucketKey) ? map.get(bucketVol, bucketKey) : 0.0) + v)
+
+// ---- Compute this bar's own POC / VAH / VAL from the accumulated profile ----
+// Mirrors the Python reference exactly: sort all populated bucket keys ascending, find the POC (max-volume)
+// bucket's own position in that sorted list, then expand outward by POSITION (not by key arithmetic), using
+// the identical tie-break rule (favor the upper neighbor). `val` = the lowest included bucket's own key;
+// `vah` = the highest included bucket's key plus one bucket width (top of that bucket) -- same convention as
+// the Python `bucket_list[lo_idx]` / `bucket_list[hi_idx] + bucket_size`.
+computeValueArea() =>
+    keys = array.copy(map.keys(bucketVol))
+    array.sort(keys, order.ascending)
+    nBuckets = array.size(keys)
+    float val = na
+    float vah = na
+    if nBuckets > 0
+        maxVol = -1.0
+        pocIdx = 0
+        for i = 0 to nBuckets - 1
+            v = map.get(bucketVol, array.get(keys, i))
+            if v > maxVol
+                maxVol := v
+                pocIdx := i
+        totalVol = 0.0
+        for i = 0 to nBuckets - 1
+            totalVol += map.get(bucketVol, array.get(keys, i))
+        target = totalVol * vaPercent
+        loIdx = pocIdx
+        hiIdx = pocIdx
+        accVol = map.get(bucketVol, array.get(keys, pocIdx))
+        while accVol < target and (loIdx > 0 or hiIdx < nBuckets - 1)
+            volBelow = loIdx > 0 ? map.get(bucketVol, array.get(keys, loIdx - 1)) : -1.0
+            volAbove = hiIdx < nBuckets - 1 ? map.get(bucketVol, array.get(keys, hiIdx + 1)) : -1.0
+            if volAbove >= volBelow
+                hiIdx += 1
+                accVol += map.get(bucketVol, array.get(keys, hiIdx))
+            else
+                loIdx -= 1
+                accVol += map.get(bucketVol, array.get(keys, loIdx))
+        val := array.get(keys, loIdx)
+        vah := array.get(keys, hiIdx) + bucketSize
+    [val, vah]
+
+// ---- Causal storage: "prevVAL" is YESTERDAY's Value Area Low, fixed before today's update ----
+var float storedVAL = na
+var float storedVAH = na
+
+prevVAL = storedVAL
+
+[todayVAL, todayVAH] = computeValueArea()
+storedVAL := todayVAL
+storedVAH := todayVAH
+
+// ---- Causal realized volatility: sample std of last 20 daily close changes ending YESTERDAY ----
+dchg = close - close[1]
+realizedVol = ta.stdev(dchg, 20, false) * math.sqrt(20.0 / 19.0)   // ta.stdev is population std; research uses ddof=1
+causalVol = realizedVol[1]
+
+// ---- Signal: today's close below the PRIOR day's Value Area Low ----
+breakoutDown = not na(prevVAL) and close < prevVAL
+
+// Raw-signal spacing: every raw signal consumes the gap (exactly as the research selection does), even if later skipped.
+var int lastRaw = -1000000
+rawSignal = breakoutDown and (bar_index - lastRaw >= minGap)
+if rawSignal
+    lastRaw := bar_index
+
+atrVal = ta.atr(atrLen)
+warmed = bar_index >= warmupBars and not na(atrVal) and not na(causalVol) and causalVol > 0
+qty = warmed ? math.round(baseContracts * meanVol / causalVol) : 0
+canEnter = rawSignal and warmed and causalVol < extremeThreshold and qty > 0
+
+// ---- Trade state ----
+var float entryClose = na
+var float entryAtr = na
+var float stopLevel = na
+var float peakHigh = na
+var bool armed = false
+var int entryBarIndex = na
+
+// Manage an open position FIRST (research order: stop check uses the stop fixed on the prior bar; update applies next bar)
+if strategy.position_size != 0 and not na(entryBarIndex) and bar_index > entryBarIndex
+    peakHigh := math.max(peakHigh, high)
+    if not armed and (peakHigh - entryClose) >= armMult * entryAtr
+        armed := true
+    if armed
+        stopLevel := math.max(stopLevel, entryClose, peakHigh - trailMult * entryAtr)
+    strategy.exit("StopExit", from_entry="Long", stop=stopLevel)
+    if bar_index - entryBarIndex >= holdBars
+        strategy.close("Long", comment="TimeExit")
+
+// Entry at this bar's close
+if canEnter
+    strategy.entry("Long", strategy.long, qty=qty)
+    entryBarIndex := bar_index
+    entryClose := close
+    entryAtr := atrVal
+    stopLevel := close - atrMult * atrVal
+    peakHigh := close
+    armed := false
+    strategy.exit("StopExit", from_entry="Long", stop=stopLevel)
+
+plot(storedVAL, "This bar's own Value Area Low", color=color.new(color.red, 40), style=plot.style_circles)
+plot(storedVAH, "This bar's own Value Area High", color=color.new(color.green, 40), style=plot.style_circles)
+plot(strategy.position_size != 0 ? stopLevel : na, "Live stop", color=color.orange, style=plot.style_linebr)
+plotshape(canEnter, title="Hybrid entry", style=shape.triangleup, location=location.belowbar, color=color.blue, size=size.small)
+plotshape(rawSignal and not canEnter, title="Signal skipped (warm-up / extreme vol)", style=shape.xcross, location=location.belowbar, color=color.gray, size=size.tiny)

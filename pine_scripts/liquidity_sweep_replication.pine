@@ -1,0 +1,47 @@
+//@version=5
+strategy("Liquidity Sweep Replication (MNQ)", overlay=true, initial_capital=5000, default_qty_type=strategy.fixed, default_qty_value=1, commission_type=strategy.commission.cash_per_contract, commission_value=0.50, slippage=1, calc_on_every_tick=false)
+
+// Replication of an already-tested result (reports/ICT_LIQUIDITY_SWEEP_EVIDENCE_GATHERING.md), not a new
+// strategy search. Original Python test on 4 years of real MNQ 1-minute data found the 5-minute reversal
+// after a sweep is statistically real (p=0.001/0.005 at two independent lookback widths) but averages only
+// about +0.09 points before costs -- roughly a third of one tick. Watch Net Profit AFTER commission/slippage
+// (already on below) to see whether that real effect survives actual trading costs.
+// Do not repeatedly tweak lookback/holdBars while watching the equity curve for a setting that "looks good" --
+// that's the exact cherry-picking trap this replication exists to check honestly, not encourage.
+//
+// KNOWN CAVEATS: this only tests ONE market/timeframe by default, no purged cross-validation or
+// out-of-sample split -- that rigor lives in the Python research (reports/), not here. commission_value and
+// slippage above are realistic starting points for an MNQ micro contract -- adjust to your actual broker's
+// real costs before drawing any conclusion.
+
+lookback = input.int(10, "Swept range lookback (bars)", minval=1, tooltip="10 and 20 were both tested independently in the original research; both showed the same pattern.")
+holdBars = input.int(5, "Holding period after entry (bars)", minval=1, tooltip="5 minutes was the ONLY horizon where the original research found a significant effect. 15/30/60 minutes were not significant and trended negative.")
+
+// Rolling N-bar high/low, EXCLUDING the current bar (no lookahead, matches the Python test)
+priorHigh = ta.highest(high, lookback)[1]
+priorLow  = ta.lowest(low, lookback)[1]
+
+// Sweep + rejection signal, exactly as tested: a new extreme is made, then price closes back inside
+bearishSweep = high > priorHigh and close < priorHigh   // sweeps a high, rejects -> short
+bullishSweep = low  < priorLow  and close > priorLow     // sweeps a low, rejects -> long
+
+// Entries: one position at a time (a simplification vs. the Python test's independent-markout design,
+// disclosed here rather than silently -- the standard, honest way to turn a markout-style research signal
+// into an actually tradeable, non-overlapping strategy)
+var int entryBar = na
+
+if strategy.position_size == 0 and bearishSweep
+    strategy.entry("Short Sweep", strategy.short)
+    entryBar := bar_index
+
+if strategy.position_size == 0 and bullishSweep
+    strategy.entry("Long Sweep", strategy.long)
+    entryBar := bar_index
+
+// Fixed 5-bar exit, matching the ONLY horizon the original research found significant
+if strategy.position_size != 0 and bar_index >= entryBar + holdBars
+    strategy.close_all()
+
+// Visual markers, so you can see each real signal fire on the chart
+plotshape(bearishSweep, title="Bearish Sweep", style=shape.triangledown, location=location.abovebar, color=color.red, size=size.tiny)
+plotshape(bullishSweep, title="Bullish Sweep", style=shape.triangleup, location=location.belowbar, color=color.green, size=size.tiny)

@@ -1,0 +1,8 @@
+FOMC decisions loaded: 148 (2008-01-30 .. 2026-07-29)
+sanity: Fed speeches per business day, blackout 0.054 vs other 0.394
+counts {'OTHER': 309, 'BLACKOUT': 104, 'excl': 31}
+T1: BLACKOUT +0.032 R (n 104) vs OTHER +0.146 (n 309); one-sided p 0.7914; halves diff -0.067 / -0.182 -> FAIL
+by year BLACKOUT: {2020: -0.338, 2021: 0.298, 2022: -0.141, 2023: -0.43, 2024: 0.082, 2025: 0.32}
+by year OTHER   : {2020: -0.241, 2021: 0.219, 2022: 0.056, 2023: -0.055, 2024: 0.54, 2025: 0.161}
+R/yr all 10.9 | blackout only 0.6 | skip blackout 10.3 | $ at $15: blackout-only +9/yr
+2026 Jan-May: {'count': {'BLACKOUT': 4, 'OTHER': 32, 'excl': 3}, 'mean': {'BLACKOUT': -0.364, 'OTHER': 0.212, 'excl': -0.648}}

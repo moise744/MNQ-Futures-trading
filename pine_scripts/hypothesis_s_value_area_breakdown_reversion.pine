@@ -1,0 +1,194 @@
+//@version=5
+// Hypothesis S -- Market Profile Value Area Breakdown Rejection (MNQ)
+// Research: reports/HYPOTHESIS_S_CONSOLIDATED_STATUS.md (MNQ-Futures-trading project)
+//
+// Mechanism: a session's Value Area (~70% of that session's traded volume,
+// built around its Point of Control) represents where genuine two-sided
+// participation agreed on fair value. Closing BELOW the prior session's
+// Value Area Low is an unconfirmed probe -- the thesis is that price tends
+// to revert back toward value over the next several sessions.
+//
+// Entry: long, at the close of any daily bar whose close is below the
+// PRIOR daily bar's Value Area Low (computed from that prior day's own
+// 1-minute volume-at-price distribution -- no lookahead, prior day's
+// profile is fully formed before today's entry decision).
+// Exit: 5 trading days later at that bar's close, OR a stop, whichever
+// comes first. Two stop designs are available (toggle below) -- research
+// found the ATR stop clearly better risk-adjusted, at the cost of needing
+// meaningfully more capital per contract; the naive stop needs less
+// capital but performs worse. Neither is "the" final answer -- both were
+// tested head-to-head, per this project's own trade-management discipline.
+//
+// IMPORTANT CAVEATS BEFORE TRUSTING ANY RESULT HERE:
+// 1. This needs 1-minute intrabar data (via request.security_lower_tf) to
+//    build each day's volume-at-price profile. TradingView's free tier
+//    caps 1-minute historical data at roughly the last 2.5 weeks -- this
+//    will NOT replicate the original 2020-2023 research window on a free
+//    account. Results here are only meaningful over whatever recent window
+//    your plan's intraday data actually covers.
+// 2. The original research entry fill was "at the classifying bar's own
+//    close" -- this script uses process_orders_on_close=true to match that
+//    assumption as closely as Pine allows. Real fills will differ.
+// 3. Position sizing here is fixed at 1 contract for visibility -- this is
+//    NOT a claim that 1 contract is appropriately sized for any specific
+//    account; see the position-sizing table in the consolidated status doc.
+// 4. This is Phase 5-8 research output (SUPPORTED on its own pre-registered
+//    terms, DSR just short of the strictest project-wide bar, out-of-sample
+//    2024 check inconclusive) -- not a validated, deployable strategy.
+//
+// *** CRITICAL, 2026-08-14 (found while re-auditing strategies/ at the
+// owner's own request -- this warning was previously described as already
+// added but was never actually present in this file): the NAIVE stop
+// (useATRStop unchecked) is NET LOSING on the corrected 2020-2023 sample
+// -- total -469.75pts / -$939.50, 15.6% win rate, a 22-trade losing streak
+// (STRATEGY_DETAILS.md section 3a). It is documented here for the record,
+// NOT as a usable alternative for a smaller account. THE ATR STOP IS THE
+// ONLY VIABLE DESIGN. This script now warns on-chart at runtime if the
+// naive stop is selected (see the label.new block below) -- do not rely on
+// this comment alone if you skip straight to loading the script.
+//
+// 5. FIXED, 2026-08-14 (was a KNOWN LIMITATION as of the earlier same-day
+//    audit): this script's Value Area buckets previously anchored to EACH
+//    DAY'S OWN LOW (a shifting grid), while the Python research that
+//    produced every number in STRATEGY_DETAILS.md buckets on a fixed
+//    ABSOLUTE price grid -- the two conventions' actual entry signal
+//    agreed only 97.3% of the time (roughly 2-4 different trades out of
+//    ~141). The bucket accumulator below now uses Pine v5's `map` type,
+//    keyed on the same absolute price grid the Python research uses --
+//    a structural, not cosmetic, fix. STATED HONESTLY: this specific
+//    change could not be compile-tested in TradingView from this session
+//    (no local Pine compiler) -- it was built by mirroring the
+//    already-proven-correct Python function as closely as Pine syntax
+//    allows, not by running it. If TradingView reports a compile error on
+//    load, that is expected risk of an untested rewrite, not a reason to
+//    distrust the underlying research -- report the exact error and it
+//    can be fixed immediately. See STRATEGY_DETAILS.md section 7a.
+
+strategy("H_S: Value Area Breakdown Reversion (MNQ)", overlay=true,
+     initial_capital=50000,
+     default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract, commission_value=0.50,
+     slippage=1,
+     pyramiding=0,
+     process_orders_on_close=true,
+     calc_on_every_tick=false)
+
+// ---- Inputs ----
+bucketSize   = input.float(5.0, "Value Area bucket size (points)", minval=0.25, group="Value Area")
+vaPercent    = input.float(0.70, "Value Area percent", minval=0.5, maxval=0.95, group="Value Area")
+holdBars     = input.int(5, "Holding period (trading days)", minval=1, group="Exit")
+useATRStop   = input.bool(true, "Use ATR stop (unchecked = naive stop -- NET LOSING, see warning below, not a viable design)", group="Exit")
+atrLen       = input.int(14, "ATR length", group="Exit")
+atrMult      = input.float(2.0, "ATR multiple", group="Exit")
+stopBuffer   = input.float(5.0, "Naive stop buffer (points, used only if ATR stop is off)", group="Exit")
+
+// ---- Build TODAY's own intraday volume-at-price profile from 1-minute data ----
+// FIXED 2026-08-14 (was the "day-relative bucket grid" limitation disclosed in caveat 5 above): buckets are
+// now keyed on an ABSOLUTE price grid (floor(price/bucketSize)*bucketSize), byte-for-byte matching
+// `scripts/market_profile_value_area_evidence_gathering.py`'s own `compute_value_area()` -- the same function
+// that produced every number in STRATEGY_DETAILS.md -- instead of the prior day-relative grid that was only
+// 97.3% concordant with the actual research. Uses Pine v5's `map` type (a fixed-size relative array cannot
+// represent an absolute, day-independent grid). Tie-break logic (favor the upper neighbor on a volume tie) is
+// unchanged and was already verified identical to the Python version.
+var map<float, float> bucketVol = map.new<float, float>()
+
+[m1close, m1volume] = request.security_lower_tf(syminfo.tickerid, "1", [close, volume])
+
+if barstate.isnew
+    map.clear(bucketVol)
+
+if array.size(m1close) > 0
+    for i = 0 to array.size(m1close) - 1
+        p = array.get(m1close, i)
+        v = array.get(m1volume, i)
+        bucketKey = math.floor(p / bucketSize) * bucketSize
+        map.put(bucketVol, bucketKey, (map.contains(bucketVol, bucketKey) ? map.get(bucketVol, bucketKey) : 0.0) + v)
+
+// ---- Compute this bar's own POC / VAH / VAL from the accumulated profile ----
+// Mirrors the Python reference exactly: sort all populated bucket keys ascending, find the POC (max-volume)
+// bucket's own position in that sorted list, then expand outward by POSITION (not by key arithmetic), using
+// the identical tie-break rule (favor the upper neighbor). `val` = the lowest included bucket's own key;
+// `vah` = the highest included bucket's key plus one bucket width (top of that bucket) -- same convention as
+// the Python `bucket_list[lo_idx]` / `bucket_list[hi_idx] + bucket_size`.
+computeValueArea() =>
+    keys = array.copy(map.keys(bucketVol))
+    array.sort(keys, order.ascending)
+    nBuckets = array.size(keys)
+    float val = na
+    float vah = na
+    if nBuckets > 0
+        maxVol = -1.0
+        pocIdx = 0
+        for i = 0 to nBuckets - 1
+            v = map.get(bucketVol, array.get(keys, i))
+            if v > maxVol
+                maxVol := v
+                pocIdx := i
+        totalVol = 0.0
+        for i = 0 to nBuckets - 1
+            totalVol += map.get(bucketVol, array.get(keys, i))
+        target = totalVol * vaPercent
+        loIdx = pocIdx
+        hiIdx = pocIdx
+        accVol = map.get(bucketVol, array.get(keys, pocIdx))
+        while accVol < target and (loIdx > 0 or hiIdx < nBuckets - 1)
+            volBelow = loIdx > 0 ? map.get(bucketVol, array.get(keys, loIdx - 1)) : -1.0
+            volAbove = hiIdx < nBuckets - 1 ? map.get(bucketVol, array.get(keys, hiIdx + 1)) : -1.0
+            if volAbove >= volBelow
+                hiIdx += 1
+                accVol += map.get(bucketVol, array.get(keys, hiIdx))
+            else
+                loIdx -= 1
+                accVol += map.get(bucketVol, array.get(keys, loIdx))
+        val := array.get(keys, loIdx)
+        vah := array.get(keys, hiIdx) + bucketSize
+    [val, vah]
+
+// ---- Causal storage: "prevVAL" is YESTERDAY's Value Area Low, fixed before today's update ----
+var float storedVAL = na
+var float storedVAH = na
+
+prevVAL = storedVAL
+
+[todayVAL, todayVAH] = computeValueArea()
+storedVAL := todayVAL
+storedVAH := todayVAH
+
+// ---- Signal: today's close below the PRIOR day's Value Area Low ----
+breakoutDown = not na(prevVAL) and close < prevVAL
+
+// ---- Entry ----
+// Stop level and entry-bar index are captured HERE, at signal time, using this bar's own
+// close/low/ATR -- not inferred later from a position_size transition (which is ambiguous
+// with process_orders_on_close=true, since position_size may not reflect the same-bar fill
+// within this same script execution). This matches the Python research exactly: the entry
+// day's own close (for the ATR stop) and own low (for the naive stop).
+var float entryStopLevel = na
+var int entryBarIndex = na
+
+if breakoutDown and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+    entryBarIndex := bar_index
+    atrVal = ta.atr(atrLen)
+    entryStopLevel := useATRStop ? close - atrMult * atrVal : low - stopBuffer
+
+if strategy.position_size != 0
+    barsInTrade = bar_index - entryBarIndex
+    stopHit = low <= entryStopLevel
+    timeExit = barsInTrade >= holdBars
+    if stopHit
+        strategy.close("Long", comment="Stop")
+    else if timeExit
+        strategy.close("Long", comment="TimeExit")
+
+plot(storedVAL, "This bar's own Value Area Low", color=color.new(color.red, 40), style=plot.style_circles)
+plot(storedVAH, "This bar's own Value Area High", color=color.new(color.green, 40), style=plot.style_circles)
+plotshape(breakoutDown, title="Breakdown signal", style=shape.triangleup, location=location.belowbar,
+     color=color.blue, size=size.tiny)
+
+// ---- Runtime warning if the naive stop is selected -- NET LOSING on the corrected research sample. ----
+if barstate.islast and not useATRStop
+    label.new(bar_index, high, "WARNING: naive stop is NET LOSING on the corrected research sample\n"
+         + "(-469.75pts / -$939.50, 15.6% win rate, 22-trade losing streak).\n"
+         + "This is NOT a viable design. Check 'Use ATR stop' above.",
+         color=color.new(color.red, 0), style=label.style_label_down, textcolor=color.white, size=size.large)

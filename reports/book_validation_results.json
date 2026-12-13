@@ -1,0 +1,529 @@
+[
+  {
+    "file": "glbx-mdp3-mnq-mbo-2020-01-02.dbn.zst",
+    "events_applied": 500000,
+    "mutations_applied": 540622,
+    "fills_checked": 18896,
+    "fifo_violations": 227,
+    "fifo_violation_examples": [
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403323177,
+        "queue_position": 4,
+        "ts_event": 1577924965782619603,
+        "sequence": 31527021
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403330428,
+        "queue_position": 6,
+        "ts_event": 1577925120152254477,
+        "sequence": 31531719
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403331000,
+        "queue_position": 7,
+        "ts_event": 1577925158500634045,
+        "sequence": 31532662
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403338828,
+        "queue_position": 1,
+        "ts_event": 1577925615896189011,
+        "sequence": 31545889
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403338835,
+        "queue_position": 1,
+        "ts_event": 1577925615896189011,
+        "sequence": 31545889
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403339899,
+        "queue_position": 1,
+        "ts_event": 1577925615896189011,
+        "sequence": 31545889
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403339978,
+        "queue_position": 1,
+        "ts_event": 1577925615896189011,
+        "sequence": 31545889
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403339994,
+        "queue_position": 1,
+        "ts_event": 1577925615896189011,
+        "sequence": 31545889
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403354619,
+        "queue_position": 2,
+        "ts_event": 1577926318727289497,
+        "sequence": 31566929
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403359771,
+        "queue_position": 2,
+        "ts_event": 1577926550826166711,
+        "sequence": 31573857
+      }
+    ],
+    "trades_paired_with_fill": 18895,
+    "trade_price_mismatches": 112,
+    "trade_price_mismatch_examples": [
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403323177,
+        "trade_price": 8778.0,
+        "resting_order_price": 8777.75,
+        "ts_event": 1577924965782619603
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403330428,
+        "trade_price": 8778.75,
+        "resting_order_price": 8778.5,
+        "ts_event": 1577925120152254477
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403331000,
+        "trade_price": 8779.25,
+        "resting_order_price": 8779.0,
+        "ts_event": 1577925158500634045
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403350082,
+        "trade_price": 8781.0,
+        "resting_order_price": 8781.25,
+        "ts_event": 1577926066679563717
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403354619,
+        "trade_price": 8782.5,
+        "resting_order_price": 8782.75,
+        "ts_event": 1577926318727289497
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403358536,
+        "trade_price": 8781.5,
+        "resting_order_price": 8782.0,
+        "ts_event": 1577926517133503295
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403359771,
+        "trade_price": 8780.5,
+        "resting_order_price": 8780.75,
+        "ts_event": 1577926550826166711
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403389815,
+        "trade_price": 8784.0,
+        "resting_order_price": 8786.0,
+        "ts_event": 1577927294639151209
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403432670,
+        "trade_price": 8776.5,
+        "resting_order_price": 8775.75,
+        "ts_event": 1577927943227835811
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6811403456374,
+        "trade_price": 8773.0,
+        "resting_order_price": 8772.5,
+        "ts_event": 1577928084053550937
+      }
+    ],
+    "integrity_violations": 1,
+    "integrity_violation_examples": [
+      {
+        "action": "FILL",
+        "order_id": 6811404518169,
+        "instrument_id": 8196,
+        "error": "FILL references unknown order_id=6811404518169 on instrument=8196"
+      }
+    ]
+  },
+  {
+    "file": "glbx-mdp3-mnq-mbo-2020-03-13.dbn.zst",
+    "events_applied": 500000,
+    "mutations_applied": 628012,
+    "fills_checked": 56604,
+    "fifo_violations": 358,
+    "fifo_violation_examples": [
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "queue_position": 1,
+        "ts_event": 1584057621188359671,
+        "sequence": 267544199
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "queue_position": 1,
+        "ts_event": 1584057621188359671,
+        "sequence": 267544199
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "queue_position": 1,
+        "ts_event": 1584057621188359671,
+        "sequence": 267544199
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "queue_position": 1,
+        "ts_event": 1584057621188359671,
+        "sequence": 267544199
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781323073,
+        "queue_position": 1,
+        "ts_event": 1584057647275074169,
+        "sequence": 267568496
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781323210,
+        "queue_position": 1,
+        "ts_event": 1584057647795998983,
+        "sequence": 267568630
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6812781322295,
+        "queue_position": 1,
+        "ts_event": 1584057663018579007,
+        "sequence": 267576756
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781331221,
+        "queue_position": 1,
+        "ts_event": 1584057681391799263,
+        "sequence": 267582694
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781314034,
+        "queue_position": 2,
+        "ts_event": 1584057785163101889,
+        "sequence": 267630391
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781314034,
+        "queue_position": 2,
+        "ts_event": 1584057785163101889,
+        "sequence": 267630391
+      }
+    ],
+    "trades_paired_with_fill": 56595,
+    "trade_price_mismatches": 287,
+    "trade_price_mismatch_examples": [
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "trade_price": 7103.5,
+        "resting_order_price": 7109.0,
+        "ts_event": 1584057621188359671
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "trade_price": 7103.25,
+        "resting_order_price": 7109.0,
+        "ts_event": 1584057621188359671
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "trade_price": 7103.0,
+        "resting_order_price": 7109.0,
+        "ts_event": 1584057621188359671
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781181630,
+        "trade_price": 7102.75,
+        "resting_order_price": 7109.0,
+        "ts_event": 1584057621188359671
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6812781298555,
+        "trade_price": 7131.75,
+        "resting_order_price": 7180.25,
+        "ts_event": 1584057631607092007
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781314034,
+        "trade_price": 7117.25,
+        "resting_order_price": 7123.0,
+        "ts_event": 1584057641931215875
+      },
+      {
+        "instrument_id": 8204,
+        "order_id": 6812781314034,
+        "trade_price": 7117.0,
+        "resting_order_price": 7123.0,
+        "ts_event": 1584057641931215875
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6812781322295,
+        "trade_price": 7141.75,
+        "resting_order_price": 7133.0,
+        "ts_event": 1584057663018579007
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6812781323644,
+        "trade_price": 7140.75,
+        "resting_order_price": 7131.5,
+        "ts_event": 1584057699328960679
+      },
+      {
+        "instrument_id": 8196,
+        "order_id": 6812781095415,
+        "trade_price": 7141.25,
+        "resting_order_price": 7133.0,
+        "ts_event": 1584057705705260127
+      }
+    ],
+    "integrity_violations": 9,
+    "integrity_violation_examples": [
+      {
+        "action": "FILL",
+        "order_id": 6812781446743,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812781446743 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812781459969,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812781459969 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812781505104,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812781505104 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812782062013,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812782062013 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812782426570,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812782426570 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812782569639,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812782569639 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812782884690,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812782884690 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812783338033,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812783338033 on instrument=8204"
+      },
+      {
+        "action": "FILL",
+        "order_id": 6812784219556,
+        "instrument_id": 8204,
+        "error": "FILL references unknown order_id=6812784219556 on instrument=8204"
+      }
+    ]
+  },
+  {
+    "file": "glbx-mdp3-mnq-mbo-2026-01-02.dbn.zst",
+    "events_applied": 500000,
+    "mutations_applied": 554542,
+    "fills_checked": 22713,
+    "fifo_violations": 415,
+    "fifo_violation_examples": [
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738698245,
+        "queue_position": 1,
+        "ts_event": 1767312000305391691,
+        "sequence": 142405940
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738383496,
+        "queue_position": 1,
+        "ts_event": 1767312032143768177,
+        "sequence": 142414389
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738705717,
+        "queue_position": 1,
+        "ts_event": 1767312053653699535,
+        "sequence": 142420641
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738705759,
+        "queue_position": 1,
+        "ts_event": 1767312053653699535,
+        "sequence": 142420641
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738706570,
+        "queue_position": 1,
+        "ts_event": 1767312059956921303,
+        "sequence": 142422418
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738706579,
+        "queue_position": 1,
+        "ts_event": 1767312059956921303,
+        "sequence": 142422418
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738707576,
+        "queue_position": 1,
+        "ts_event": 1767312061739861093,
+        "sequence": 142423415
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738545916,
+        "queue_position": 4,
+        "ts_event": 1767312088458713083,
+        "sequence": 142428902
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738684554,
+        "queue_position": 3,
+        "ts_event": 1767312119617624497,
+        "sequence": 142434331
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738684555,
+        "queue_position": 3,
+        "ts_event": 1767312119702019483,
+        "sequence": 142434442
+      }
+    ],
+    "trades_paired_with_fill": 22713,
+    "trade_price_mismatches": 113,
+    "trade_price_mismatch_examples": [
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738383496,
+        "trade_price": 25497.25,
+        "resting_order_price": 25499.0,
+        "ts_event": 1767312032143768177
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738701694,
+        "trade_price": 25495.0,
+        "resting_order_price": 25499.0,
+        "ts_event": 1767312044614642529
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738705231,
+        "trade_price": 25492.75,
+        "resting_order_price": 25493.25,
+        "ts_event": 1767312051097790877
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738545916,
+        "trade_price": 25490.5,
+        "resting_order_price": 25509.25,
+        "ts_event": 1767312088458713083
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738684554,
+        "trade_price": 25487.25,
+        "resting_order_price": 25482.25,
+        "ts_event": 1767312119617624497
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738684555,
+        "trade_price": 25487.5,
+        "resting_order_price": 25482.25,
+        "ts_event": 1767312119702019483
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738713671,
+        "trade_price": 25488.75,
+        "resting_order_price": 25485.75,
+        "ts_event": 1767312137088968473
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738713671,
+        "trade_price": 25489.0,
+        "resting_order_price": 25485.75,
+        "ts_event": 1767312137088968473
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738713678,
+        "trade_price": 25488.75,
+        "resting_order_price": 25485.75,
+        "ts_event": 1767312137092717005
+      },
+      {
+        "instrument_id": 42004946,
+        "order_id": 6870738713678,
+        "trade_price": 25489.0,
+        "resting_order_price": 25485.75,
+        "ts_event": 1767312137092717005
+      }
+    ],
+    "integrity_violations": 0,
+    "integrity_violation_examples": []
+  }
+]

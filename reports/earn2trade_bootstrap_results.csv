@@ -1,0 +1,73 @@
+strategy,account,micros,p_pass,p_fail,p_open_3y,med_days_pass,fee_per_pass
+CAA1 (backtest edge),TCP25,1,79.5,1.8,18.7,422.0,4498.0
+CAA1 (backtest edge),TCP25,2,57.4,42.6,0.0,179.0,2296.0
+CAA1 (backtest edge),TCP25,3,27.2,72.8,0.0,90.0,2112.0
+CAA1 (backtest edge),TCP25,4,17.8,82.2,0.0,59.0,2145.0
+CAA1 (backtest edge),TCP25,5,10.8,89.2,0.0,46.0,2686.0
+CAA1 (backtest edge),TCP25,6,7.2,92.8,0.0,37.0,3182.0
+CAA1 (backtest edge),TCP25,8,2.7,97.3,0.0,30.0,7129.0
+CAA1 (backtest edge),TCP25,10,1.9,98.1,0.0,25.0,9382.0
+CAA1 (backtest edge),GAU50 / TCP50,1,37.1,0.4,62.5,590.0,15094.0
+CAA1 (backtest edge),GAU50 / TCP50,2,81.6,11.2,7.2,355.0,4054.0
+CAA1 (backtest edge),GAU50 / TCP50,3,72.7,26.9,0.4,210.0,2663.0
+CAA1 (backtest edge),GAU50 / TCP50,4,49.4,50.6,0.0,136.0,2294.0
+CAA1 (backtest edge),GAU50 / TCP50,5,36.4,63.6,0.0,97.0,2127.0
+CAA1 (backtest edge),GAU50 / TCP50,6,26.6,73.4,0.0,79.0,2144.0
+CAA1 (backtest edge),GAU50 / TCP50,8,17.6,82.4,0.0,53.0,2290.0
+CAA1 (backtest edge),GAU50 / TCP50,10,12.0,88.0,0.0,41.0,2576.0
+CAA1 (backtest edge),TCP100,1,0.2,0.0,99.8,709.5,3599125.0
+CAA1 (backtest edge),TCP100,2,37.3,0.5,62.1,593.0,22018.0
+CAA1 (backtest edge),TCP100,3,70.0,7.0,23.0,461.0,9103.0
+CAA1 (backtest edge),TCP100,4,76.8,17.5,5.7,350.5,6026.0
+CAA1 (backtest edge),TCP100,5,70.8,28.6,0.6,259.0,4748.0
+CAA1 (backtest edge),TCP100,6,64.1,35.8,0.0,199.0,3969.0
+CAA1 (backtest edge),TCP100,8,44.8,55.2,0.0,125.0,3356.0
+CAA1 (backtest edge),TCP100,10,34.2,65.8,0.0,95.0,3194.0
+CAA1 (realistic edge),TCP25,1,45.3,9.3,45.4,480.0,9608.0
+CAA1 (realistic edge),TCP25,2,42.4,57.4,0.2,207.0,3397.0
+CAA1 (realistic edge),TCP25,3,17.3,82.7,0.0,86.0,3257.0
+CAA1 (realistic edge),TCP25,4,12.0,88.0,0.0,63.0,3210.0
+CAA1 (realistic edge),TCP25,5,8.6,91.4,0.0,46.0,3384.0
+CAA1 (realistic edge),TCP25,6,5.0,95.0,0.0,33.5,4591.0
+CAA1 (realistic edge),TCP25,8,2.3,97.7,0.0,24.0,8388.0
+CAA1 (realistic edge),TCP25,10,1.5,98.5,0.0,24.0,11783.0
+CAA1 (realistic edge),GAU50 / TCP50,1,10.7,2.5,86.8,633.0,55590.0
+CAA1 (realistic edge),GAU50 / TCP50,2,50.3,32.8,16.9,406.0,7505.0
+CAA1 (realistic edge),GAU50 / TCP50,3,47.2,52.2,0.6,240.0,4271.0
+CAA1 (realistic edge),GAU50 / TCP50,4,34.0,66.0,0.0,151.0,3415.0
+CAA1 (realistic edge),GAU50 / TCP50,5,27.0,73.0,0.0,110.0,2977.0
+CAA1 (realistic edge),GAU50 / TCP50,6,17.1,82.9,0.0,80.0,3335.0
+CAA1 (realistic edge),GAU50 / TCP50,8,11.8,88.2,0.0,55.0,3405.0
+CAA1 (realistic edge),GAU50 / TCP50,10,8.6,91.4,0.0,41.0,3628.0
+CAA1 (realistic edge),TCP100,1,0.0,0.0,100.0,,
+CAA1 (realistic edge),TCP100,2,10.2,5.0,84.8,623.0,84960.0
+CAA1 (realistic edge),TCP100,3,33.5,25.4,41.1,515.5,21026.0
+CAA1 (realistic edge),TCP100,4,47.3,42.8,9.9,402.0,10496.0
+CAA1 (realistic edge),TCP100,5,45.5,53.2,1.3,297.0,7604.0
+CAA1 (realistic edge),TCP100,6,41.9,58.0,0.1,215.0,6006.0
+CAA1 (realistic edge),TCP100,8,29.3,70.7,0.0,135.0,5096.0
+CAA1 (realistic edge),TCP100,10,23.3,76.7,0.0,93.0,4523.0
+CAA1 realistic + D2N,TCP25,1,39.4,60.6,0.0,124.0,2032.0
+CAA1 realistic + D2N,TCP25,2,7.1,92.9,0.0,49.0,3796.0
+CAA1 realistic + D2N,TCP25,3,1.2,98.8,0.0,32.0,15447.0
+CAA1 realistic + D2N,TCP25,4,0.8,99.2,0.0,22.0,20377.0
+CAA1 realistic + D2N,TCP25,5,0.7,99.3,0.0,19.0,23121.0
+CAA1 realistic + D2N,TCP25,6,0.7,99.3,0.0,15.0,23133.0
+CAA1 realistic + D2N,TCP25,8,0.3,99.7,0.0,12.0,46927.0
+CAA1 realistic + D2N,TCP25,10,0.2,99.8,0.0,13.0,60735.0
+CAA1 realistic + D2N,GAU50 / TCP50,1,81.2,18.2,0.6,253.0,2814.0
+CAA1 realistic + D2N,GAU50 / TCP50,2,36.4,63.6,0.0,100.0,2071.0
+CAA1 realistic + D2N,GAU50 / TCP50,3,13.9,86.1,0.0,61.0,2809.0
+CAA1 realistic + D2N,GAU50 / TCP50,4,6.7,93.3,0.0,44.5,4340.0
+CAA1 realistic + D2N,GAU50 / TCP50,5,3.6,96.4,0.0,36.0,7025.0
+CAA1 realistic + D2N,GAU50 / TCP50,6,1.6,98.4,0.0,26.5,12814.0
+CAA1 realistic + D2N,GAU50 / TCP50,8,0.9,99.1,0.0,20.0,20331.0
+CAA1 realistic + D2N,GAU50 / TCP50,10,0.8,99.2,0.0,17.5,21395.0
+CAA1 realistic + D2N,TCP100,1,71.6,2.7,25.8,485.0,9401.0
+CAA1 realistic + D2N,TCP100,2,74.2,25.4,0.4,238.0,4100.0
+CAA1 realistic + D2N,TCP100,3,47.7,52.3,0.0,145.0,3421.0
+CAA1 realistic + D2N,TCP100,4,34.4,65.6,0.0,98.5,3132.0
+CAA1 realistic + D2N,TCP100,5,19.3,80.7,0.0,72.0,3684.0
+CAA1 realistic + D2N,TCP100,6,12.2,87.8,0.0,54.0,4515.0
+CAA1 realistic + D2N,TCP100,8,6.0,94.0,0.0,43.0,6904.0
+CAA1 realistic + D2N,TCP100,10,4.0,96.0,0.0,40.5,8815.0

@@ -1,0 +1,1849 @@
+{
+  "schedule": {
+    "2020-01-01": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-02": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-03": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-05": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-06": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-07": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-08": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-09": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-10": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-12": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-13": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-14": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-15": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-16": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-17": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-19": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-20": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-21": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-22": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-23": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-24": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-26": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-27": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-28": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-29": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-30": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-01-31": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-02": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-03": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-04": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-05": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-06": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-07": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-09": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-10": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-11": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-12": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-13": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-14": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-16": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-17": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-18": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-19": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-20": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-21": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-23": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-24": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-25": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-26": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-27": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-02-28": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-01": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-02": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-03": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-04": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-05": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-06": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-08": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-09": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-10": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-11": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-12": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-13": {
+      "instrument_id": 8196,
+      "symbol": "MNQH0"
+    },
+    "2020-03-15": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-16": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-17": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-18": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-19": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-20": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-22": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-23": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-24": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-25": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-26": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-27": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-29": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-30": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-03-31": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-01": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-02": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-03": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-05": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-06": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-07": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-08": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-09": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-10": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-12": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-04-13": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-14": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-15": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-16": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-17": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-19": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-20": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-21": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-22": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-23": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-24": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-26": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-27": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-28": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-29": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-04-30": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-01": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-03": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-04": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-05": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-06": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-07": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-08": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-10": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-11": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-12": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-13": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-14": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-15": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-17": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-18": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-19": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-20": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-21": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-22": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-24": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-25": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-26": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-27": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-28": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-29": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-05-31": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-01": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-02": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-03": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-04": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-05": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-07": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-08": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-09": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-10": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-11": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-12": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-14": {
+      "instrument_id": 8204,
+      "symbol": "MNQM0"
+    },
+    "2020-06-15": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-16": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-17": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-18": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-19": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-21": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-22": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-23": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-24": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-25": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-26": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-28": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-29": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-06-30": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-01": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-02": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-03": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-05": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-06": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-07": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-08": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-09": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-10": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-12": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-13": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-14": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-15": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-16": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-17": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-19": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-20": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-21": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-22": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-23": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-24": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-26": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-27": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-28": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-29": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-30": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-07-31": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-02": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-03": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-04": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-05": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-06": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-07": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-09": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-10": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-11": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-12": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-13": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-14": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-16": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-17": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-18": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-19": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-20": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-21": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-23": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-24": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-25": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-26": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-27": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-28": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-30": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-08-31": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-01": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-02": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-03": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-04": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-06": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-07": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-08": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-09": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-10": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-11": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-13": {
+      "instrument_id": 13081,
+      "symbol": "MNQU0"
+    },
+    "2020-09-14": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-15": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-16": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-17": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-18": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-20": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-21": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-22": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-23": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-24": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-25": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-27": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-28": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-29": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-09-30": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-01": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-02": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-04": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-05": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-06": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-07": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-08": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-09": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-11": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-12": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-13": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-14": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-15": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-16": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-18": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-19": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-20": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-21": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-22": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-23": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-25": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-26": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-27": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-28": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-29": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-10-30": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-01": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-02": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-03": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-04": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-05": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-06": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-08": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-09": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-10": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-11": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-12": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-13": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-15": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-16": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-17": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-18": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-19": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-20": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-22": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-23": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-24": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-25": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-26": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-27": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-29": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-11-30": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-01": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-02": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-03": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-04": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-06": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-07": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-08": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-09": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-10": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-11": {
+      "instrument_id": 17706,
+      "symbol": "MNQZ0"
+    },
+    "2020-12-13": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-14": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-15": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-16": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-17": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-18": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-20": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-21": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-22": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-23": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-24": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-25": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-27": {
+      "instrument_id": 1447,
+      "symbol": "MNQZ1"
+    },
+    "2020-12-28": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-29": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-30": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2020-12-31": {
+      "instrument_id": 6227,
+      "symbol": "MNQH1"
+    },
+    "2026-01-01": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-02": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-04": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-05": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-06": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-07": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-08": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-09": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-11": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-12": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-13": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-14": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-15": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-16": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-18": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-19": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-20": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-21": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-22": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-23": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-25": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-26": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-27": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-28": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-29": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-01-30": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-01": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-02": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-03": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-04": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-05": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-06": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-08": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-09": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-10": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-11": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-12": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-13": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-15": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-16": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-17": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-18": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-19": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-20": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-22": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-23": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-24": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-25": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-26": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-02-27": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-01": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-02": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-03": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-04": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-05": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-06": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-08": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-09": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-10": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-11": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-12": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-13": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-15": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-16": {
+      "instrument_id": 42004946,
+      "symbol": "MNQH6"
+    },
+    "2026-03-17": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-18": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-19": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-20": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-22": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-23": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-24": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-25": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-26": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-27": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-29": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-30": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-03-31": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-01": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-02": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-03": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-05": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-06": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-07": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-08": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-09": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-10": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-12": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-13": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-14": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-15": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-16": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-17": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-19": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-20": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-21": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-22": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-23": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-24": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-26": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-27": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-28": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-29": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-04-30": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-01": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-03": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-04": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-05": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-06": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-07": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-08": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-10": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-11": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-12": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-13": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-14": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-15": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-17": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-18": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-19": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-20": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-21": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-22": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-24": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-25": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-26": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-27": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-28": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-29": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    },
+    "2026-05-31": {
+      "instrument_id": 42004936,
+      "symbol": "MNQM6"
+    }
+  },
+  "transitions": [
+    {
+      "date": "2020-03-15",
+      "from_instrument_id": 8196,
+      "from_symbol": "MNQH0",
+      "to_instrument_id": 8204,
+      "to_symbol": "MNQM0"
+    },
+    {
+      "date": "2020-04-12",
+      "from_instrument_id": 8204,
+      "from_symbol": "MNQM0",
+      "to_instrument_id": 17706,
+      "to_symbol": "MNQZ0"
+    },
+    {
+      "date": "2020-04-13",
+      "from_instrument_id": 17706,
+      "from_symbol": "MNQZ0",
+      "to_instrument_id": 8204,
+      "to_symbol": "MNQM0"
+    },
+    {
+      "date": "2020-06-15",
+      "from_instrument_id": 8204,
+      "from_symbol": "MNQM0",
+      "to_instrument_id": 13081,
+      "to_symbol": "MNQU0"
+    },
+    {
+      "date": "2020-09-14",
+      "from_instrument_id": 13081,
+      "from_symbol": "MNQU0",
+      "to_instrument_id": 17706,
+      "to_symbol": "MNQZ0"
+    },
+    {
+      "date": "2020-12-13",
+      "from_instrument_id": 17706,
+      "from_symbol": "MNQZ0",
+      "to_instrument_id": 6227,
+      "to_symbol": "MNQH1"
+    },
+    {
+      "date": "2020-12-27",
+      "from_instrument_id": 6227,
+      "from_symbol": "MNQH1",
+      "to_instrument_id": 1447,
+      "to_symbol": "MNQZ1"
+    },
+    {
+      "date": "2020-12-28",
+      "from_instrument_id": 1447,
+      "from_symbol": "MNQZ1",
+      "to_instrument_id": 6227,
+      "to_symbol": "MNQH1"
+    },
+    {
+      "date": "2026-01-01",
+      "from_instrument_id": 6227,
+      "from_symbol": "MNQH1",
+      "to_instrument_id": 42004946,
+      "to_symbol": "MNQH6"
+    },
+    {
+      "date": "2026-03-17",
+      "from_instrument_id": 42004946,
+      "from_symbol": "MNQH6",
+      "to_instrument_id": 42004936,
+      "to_symbol": "MNQM6"
+    }
+  ],
+  "_correction_note": "Patched 2026-07-29 (post-hoc, targeted fix, not a full re-run): the original resolve_front_month_schedule had no gap detection, so 2026-01-01 (the true first day of the 2026 corpus block) incorrectly inherited 2020-12-31 as its \"prior day\" across the corpus's ~5-year gap, producing a stale/invalid instrument_id. Fixed in engine/instruments.py (max_gap_days parameter) and here by recomputing 2026-01-01's own volume directly (single file, ~2s) and re-deriving transitions from the corrected schedule -- not by re-running the full ~6 hour corpus scan."
+}

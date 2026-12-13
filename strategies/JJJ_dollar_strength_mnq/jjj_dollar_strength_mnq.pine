@@ -1,0 +1,157 @@
+//@version=5
+// JJJ -- Dollar Strength Effect (MNQ / Micro E-mini Nasdaq-100 futures)
+//
+// *** CRITICAL, 2026-08-14: THE PYTHON RESEARCH BEHIND THIS SCRIPT WAS WRONG, NOT THIS CODE. ***
+// The research reports originally claimed this design was strongly profitable (+66,744pt over 2020-2025).
+// That figure was computed with a bug: it summed every qualifying day's return independently, which
+// silently assumes overlapping positions a real account can't hold (this signal fires on ~80% of days).
+// THIS SCRIPT'S OWN TRADING LOGIC BELOW WAS ALREADY CORRECT -- its "one position at a time" behavior
+// (a new entry only once the prior one has closed) is exactly right, and a corrected, genuinely
+// sequential Python backtest matching this script's own logic shows the strategy is net NEGATIVE
+// (-5,362pt / Sharpe -0.032 over 2020-2025), not positive. See
+// reports/MNQ_HYPOTHESIS_JJJ_CRITICAL_SEQUENTIAL_BACKTEST_CORRECTION.md for the full correction.
+// DO NOT TRADE THIS DESIGN, live or paper -- it is not currently known to be profitable.
+//
+// Research (superseded, kept for reference only): reports/MNQ_JJJ_DOLLAR_STRENGTH_FINAL_REPORT.md
+// Full evidentiary trail: reports/MNQ_HYPOTHESIS_JJJ_CONSOLIDATED_STATUS.md
+//
+// MECHANISM: the Nasdaq-100 is unusually concentrated in large multinational tech companies with
+// substantial overseas revenue. A strengthening US dollar mechanically reduces the dollar value of
+// that revenue on translation and can pressure export competitiveness. This script trades that
+// relationship directly using the Federal Reserve's own Broad Trade-Weighted Dollar Index (DTWEXBGS).
+//
+// ENTRY:  at today's daily close, using today's own dollar-index change (no threshold -- every
+//         qualifying day trades). Direction = -sign(dollar_change): dollar UP -> SHORT MNQ,
+//         dollar DOWN -> LONG MNQ.
+// HOLD:   1 trading day (confirmed, in research, to be the best exit horizon of 1/2/3/5 days).
+// EXIT:   next daily close. NO STOP -- confirmed best in research; every tested stop (1.0x/1.5x/2.0x
+//         realized vol) slightly WORSENED performance here (unlike the analogous XAU/USD H47 script,
+//         where a wide stop helped). Do not add one without re-testing.
+//
+// *** IMPORTANT CAVEATS -- READ BEFORE TRUSTING ANY RESULT HERE ***
+//
+// 1. RUN THIS ON THE DAILY CHART, ON AN MNQ FUTURES SYMBOL (e.g. MNQ1! continuous, or a specific
+//    contract month). This script has nothing to do with gold/XAU-USD -- do not run it on a gold
+//    chart, and do not run XAU/USD scripts (H47, H_S) on an MNQ chart either. A runtime warning below
+//    fires if a non-daily resolution is detected.
+//
+// 2. FRED TICKER AVAILABILITY. This script requests "FRED:DTWEXBGS" via request.security() -- the
+//    standard TradingView symbol for the Federal Reserve's Broad Trade-Weighted Dollar Index as of
+//    this writing. VERIFY it resolves correctly on your own plan (search "DTWEXBGS" in TradingView's
+//    symbol search if the diagnostic label below shows a high NA percentage). If unavailable, this
+//    script cannot function -- there is no substitute source built in.
+//
+// 3. THIS IS NOT CURRENTLY ELIGIBLE FOR FINAL MNQ DEPLOYMENT under this project's own standing rule
+//    (RESEARCH_RULES.md 0.23), which requires the MNQ track's final strategy to be intraday-only (flat every
+//    day, no overnight exposure). This design REQUIRES overnight exposure by construction (enters at
+//    one day's close, exits the next), and an intraday-only translation was directly tested and found
+//    NOT to work -- the effect is concentrated overnight, not during the RTH session (see the final
+//    report section 5). This script is provided for paper-testing/research/monitoring purposes, same
+//    as H_S's own not-yet-intraday-deployable script -- it is NOT a claim this is ready to trade live.
+//
+// 4. THE MANDATORY DSR (DEFLATED SHARPE RATIO) CHECK FAILS DECISIVELY for this candidate, even after
+//    correcting a real benchmark bug found in this project's own trial ledger -- see the final report
+//    section 3. This is disclosed as a genuine, unresolved gap, not a technicality.
+//
+// 5. SAME-DAY CONTEMPORANEOUS CONSTRUCTION -- the dollar-index reading and the captured MNQ return use
+//    the same trading day. Part of the measured relationship could reflect both series reacting to the
+//    same macro news on the same day, rather than one genuinely anticipating the other. This is exactly
+//    why the intraday-translation attempt (caveat 3) is informative, not just a formality.
+//
+// 6. This is Phase 5-7 research output: an exceptionally statistically stable candidate (CPCV: 28/28
+//    combinatorial sub-periods correctly signed and significant, the strongest result this project has
+//    produced), but NOT unanimously "Category C validated" -- DSR fails and the effect is not
+//    RTH-native. See the final report for the complete, honest picture.
+//
+// 7. Position sizing here is fixed at 1 unit for visibility -- NOT a claim that 1 unit is appropriately
+//    sized for any specific account. See the final report's own capital/drawdown figures.
+
+strategy("JJJ: Dollar Strength Effect (MNQ)", overlay=false,
+     initial_capital=10000,
+     default_qty_type=strategy.fixed, default_qty_value=1,
+     commission_type=strategy.commission.cash_per_contract, commission_value=0.50,
+     slippage=1,
+     pyramiding=0,
+     process_orders_on_close=true,
+     calc_on_every_tick=false)
+
+// ---- Inputs ----
+useStop      = input.bool(false, "Use stop-loss (NOT recommended -- research found every tested stop WORSENED performance for this candidate)", group="Exit")
+volWindow    = input.int(20, "Realized-vol lookback (trading days, only used if stop is enabled)", minval=5, group="Exit")
+stopMult     = input.float(2.0, "Stop multiple (of trailing realized vol, only used if stop is enabled)", minval=0.5, step=0.5, group="Exit")
+dollarTicker = input.symbol("FRED:DTWEXBGS", "Broad dollar index ticker", group="Data")
+
+// ---- Timeframe guard ----
+isDaily = timeframe.isdaily and timeframe.multiplier == 1
+if barstate.islast and not isDaily
+    label.new(bar_index, high, "WARNING: this script is designed for the DAILY (1D) chart only.\nCurrent chart timeframe does not match -- entry/hold/exit logic\nwill NOT reflect the underlying research. Switch to 1D.",
+         color=color.red, style=label.style_label_down, textcolor=color.white, size=size.large)
+
+// ---- Dollar index change, from FRED, daily resolution ----
+dollarIndex = request.security(dollarTicker, "D", close)
+dollarChange = dollarIndex - dollarIndex[1]
+
+// ---- Realized volatility of MNQ's own daily returns, computed CAUSALLY (only used if stop enabled) ----
+mnqDailyReturn = close - close[1]
+realizedVol = ta.stdev(mnqDailyReturn[1], volWindow)
+
+// ---- Signal (no threshold -- every qualifying day trades) ----
+longSignal  = not na(dollarChange) and dollarChange < 0
+shortSignal = not na(dollarChange) and dollarChange > 0
+
+// ---- Entry / exit management ----
+var float entryPrice = na
+var int   entryBarIndex = na
+var float stopLevel = na
+
+if (longSignal or shortSignal) and strategy.position_size == 0
+    entryPrice := close
+    entryBarIndex := bar_index
+    stopDist = stopMult * realizedVol
+    if longSignal
+        strategy.entry("Long", strategy.long)
+        stopLevel := close - stopDist
+    else
+        strategy.entry("Short", strategy.short)
+        stopLevel := close + stopDist
+
+if strategy.position_size != 0
+    barsInTrade = bar_index - entryBarIndex
+    stopHitLong  = strategy.position_size > 0 and low  <= stopLevel
+    stopHitShort = strategy.position_size < 0 and high >= stopLevel
+    timeExit = barsInTrade >= 1
+    if useStop and (stopHitLong or stopHitShort)
+        strategy.close_all(comment="Stop")
+    else if timeExit
+        strategy.close_all(comment="TimeExit")
+
+// ---- Plots ----
+plot(dollarChange, "Dollar index change (DTWEXBGS, daily)", color=color.new(color.blue, 0))
+hline(0, "Zero", color=color.new(color.gray, 50))
+plotshape(longSignal, title="Long signal", style=shape.triangleup, location=location.bottom, color=color.green, size=size.tiny)
+plotshape(shortSignal, title="Short signal", style=shape.triangledown, location=location.bottom, color=color.red, size=size.tiny)
+
+// ---- DIAGNOSTIC COUNTERS -- use these to tell a data-feed problem apart from a real result ----
+var int totalBarCount = 0
+var int naBarCount = 0
+var int signalCount = 0
+totalBarCount += 1
+if na(dollarChange)
+    naBarCount += 1
+if longSignal or shortSignal
+    signalCount += 1
+
+if barstate.islast
+    label.new(bar_index, low, "DIAGNOSTIC\ntotal bars: " + str.tostring(totalBarCount) +
+         "\nNA dollar-index bars: " + str.tostring(naBarCount) + " (" + str.tostring(math.round(100*naBarCount/totalBarCount)) + "%)" +
+         "\nsignal bars: " + str.tostring(signalCount) +
+         "\nlatest DTWEXBGS=" + str.tostring(dollarIndex, "#.####") +
+         "\n\nNOT YET INTRADAY-DEPLOYABLE (see script header caveat 3).\nDSR check fails (caveat 4). Paper-test only.",
+         color=color.new(color.blue, 20), style=label.style_label_up, textcolor=color.white, size=size.normal)
+    label.new(bar_index, high, "CRITICAL: original research figures for this design were WRONG\n" +
+         "(a Python computation bug assumed overlapping positions a real\n" +
+         "account can't hold). A corrected backtest matching THIS SCRIPT'S\n" +
+         "own logic shows this design is NET NEGATIVE, not profitable.\n" +
+         "See MNQ_HYPOTHESIS_JJJ_CRITICAL_SEQUENTIAL_BACKTEST_CORRECTION.md\n" +
+         "DO NOT TRADE, live or paper.",
+         color=color.new(color.red, 0), style=label.style_label_down, textcolor=color.white, size=size.large)

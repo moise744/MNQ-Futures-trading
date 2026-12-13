@@ -1,0 +1,6 @@
+k2: n 192 (10.1/yr), mean +0.137 R, win 67%, avg win +0.86, avg loss -1.31, worst -3.27, losing run 4, avg hold 2.6 d, $/yr at $15 +21 | p 0.0518
+k3: n 175 (9.2/yr), mean +0.102 R, win 70%, avg win +0.55, avg loss -0.93, worst -2.85, losing run 3, avg hold 2.9 d, $/yr at $15 +14 | p 0.0513
+k4: n 166 (8.7/yr), mean +0.102 R, win 71%, avg win +0.40, avg loss -0.62, worst -2.14, losing run 3, avg hold 3.1 d, $/yr at $15 +13 | p 0.0164
+T1 k3: mean +0.102 R, p 0.0513, random-uptrend 95th +0.074, years+ 13/17, k2/k4 same True -> FAIL
+dose: RSI<5 +0.084 (n 46) vs 5-10 +0.109 (n 129)
+   by year: {1987: 0.06, 1988: -0.29, 1989: 0.06, 1990: -0.71, 1991: 0.21, 1992: -0.08, 1993: 0.27, 1994: -0.07, 1995: 0.49, 1996: 0.09, 1997: 0.06, 1998: 0.05, 1999: 0.2, 2000: 0.13, 2003: 0.49, 2004: 0.34, 2005: 0.09}

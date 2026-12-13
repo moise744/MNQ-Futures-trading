@@ -1,0 +1,2972 @@
+[
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-01.dbn.zst",
+    "year": 2020,
+    "month": 1,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 31073,
+    "distinct_symbols": 5,
+    "outright_rows": 31064,
+    "spread_rows": 9,
+    "outright_symbols": [
+      "MNQH0",
+      "MNQM0",
+      "MNQU0",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQH0-MNQM0"
+    ],
+    "outright_volume": {
+      "MNQH0": 5810508,
+      "MNQM0": 2721,
+      "MNQU0": 38,
+      "MNQZ0": 2
+    },
+    "dominant_outright": "MNQH0",
+    "min_ts_event": "2020-01-01 23:00:00+00:00",
+    "max_ts_event": "2020-01-31 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 28,
+    "n_other_gaps_gt_10min": 26,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-02.dbn.zst",
+    "year": 2020,
+    "month": 2,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 30740,
+    "distinct_symbols": 6,
+    "outright_rows": 30713,
+    "spread_rows": 27,
+    "outright_symbols": [
+      "MNQH0",
+      "MNQH1",
+      "MNQM0",
+      "MNQU0",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQH0-MNQM0"
+    ],
+    "outright_volume": {
+      "MNQH0": 8590340,
+      "MNQH1": 4,
+      "MNQM0": 11885,
+      "MNQU0": 218,
+      "MNQZ0": 16
+    },
+    "dominant_outright": "MNQH0",
+    "min_ts_event": "2020-02-02 23:00:00+00:00",
+    "max_ts_event": "2020-02-28 15:58:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 22,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-03.dbn.zst",
+    "year": 2020,
+    "month": 3,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 41332,
+    "distinct_symbols": 8,
+    "outright_rows": 40883,
+    "spread_rows": 449,
+    "outright_symbols": [
+      "MNQH0",
+      "MNQH1",
+      "MNQM0",
+      "MNQU0",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQH0-MNQM0",
+      "MNQH0-MNQU0",
+      "MNQM0-MNQU0"
+    ],
+    "outright_volume": {
+      "MNQH0": 8647530,
+      "MNQH1": 4,
+      "MNQM0": 10044111,
+      "MNQU0": 2096,
+      "MNQZ0": 127
+    },
+    "dominant_outright": "MNQM0",
+    "min_ts_event": "2020-03-01 23:00:00+00:00",
+    "max_ts_event": "2020-03-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 21,
+    "n_intraday_gaps_le_10min": 2201,
+    "n_other_gaps_gt_10min": 182,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-04.dbn.zst",
+    "year": 2020,
+    "month": 4,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 30866,
+    "distinct_symbols": 6,
+    "outright_rows": 30827,
+    "spread_rows": 39,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM0",
+      "MNQM1",
+      "MNQU0",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQM0-MNQU0"
+    ],
+    "outright_volume": {
+      "MNQH1": 1,
+      "MNQM0": 11892061,
+      "MNQM1": 4,
+      "MNQU0": 4863,
+      "MNQZ0": 249
+    },
+    "dominant_outright": "MNQM0",
+    "min_ts_event": "2020-04-01 00:00:00+00:00",
+    "max_ts_event": "2020-04-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 25,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-05.dbn.zst",
+    "year": 2020,
+    "month": 5,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 33177,
+    "distinct_symbols": 5,
+    "outright_rows": 33093,
+    "spread_rows": 84,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM0",
+      "MNQU0",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQM0-MNQU0"
+    ],
+    "outright_volume": {
+      "MNQH1": 5,
+      "MNQM0": 13112405,
+      "MNQU0": 12673,
+      "MNQZ0": 82
+    },
+    "dominant_outright": "MNQM0",
+    "min_ts_event": "2020-05-01 00:00:00+00:00",
+    "max_ts_event": "2020-05-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 26,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-06.dbn.zst",
+    "year": 2020,
+    "month": 6,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 44179,
+    "distinct_symbols": 6,
+    "outright_rows": 43409,
+    "spread_rows": 770,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM0",
+      "MNQU0",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQM0-MNQU0",
+      "MNQU0-MNQZ0"
+    ],
+    "outright_volume": {
+      "MNQH1": 22,
+      "MNQM0": 6455747,
+      "MNQU0": 6765330,
+      "MNQZ0": 2988
+    },
+    "dominant_outright": "MNQU0",
+    "min_ts_event": "2020-06-01 00:00:00+00:00",
+    "max_ts_event": "2020-06-30 14:10:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 1821,
+    "n_other_gaps_gt_10min": 177,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-07.dbn.zst",
+    "year": 2020,
+    "month": 7,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 36293,
+    "distinct_symbols": 7,
+    "outright_rows": 36219,
+    "spread_rows": 74,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU0",
+      "MNQU1",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQU0-MNQH1",
+      "MNQU0-MNQZ0"
+    ],
+    "outright_volume": {
+      "MNQH1": 88,
+      "MNQM1": 23,
+      "MNQU0": 15348744,
+      "MNQU1": 2,
+      "MNQZ0": 16151
+    },
+    "dominant_outright": "MNQU0",
+    "min_ts_event": "2020-07-01 00:00:00+00:00",
+    "max_ts_event": "2020-07-31 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 26,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-08.dbn.zst",
+    "year": 2020,
+    "month": 8,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 35636,
+    "distinct_symbols": 7,
+    "outright_rows": 35550,
+    "spread_rows": 86,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU0",
+      "MNQU1",
+      "MNQZ0"
+    ],
+    "spread_symbols": [
+      "MNQU0-MNQH1",
+      "MNQU0-MNQZ0"
+    ],
+    "outright_volume": {
+      "MNQH1": 183,
+      "MNQM1": 5,
+      "MNQU0": 12785496,
+      "MNQU1": 9,
+      "MNQZ0": 24576
+    },
+    "dominant_outright": "MNQU0",
+    "min_ts_event": "2020-08-02 22:00:00+00:00",
+    "max_ts_event": "2020-08-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 25,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-09.dbn.zst",
+    "year": 2020,
+    "month": 9,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 50812,
+    "distinct_symbols": 9,
+    "outright_rows": 49941,
+    "spread_rows": 871,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU0",
+      "MNQU1",
+      "MNQZ0",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQU0-MNQH1",
+      "MNQU0-MNQZ0",
+      "MNQZ0-MNQH1"
+    ],
+    "outright_volume": {
+      "MNQH1": 27237,
+      "MNQM1": 128,
+      "MNQU0": 10668214,
+      "MNQU1": 5,
+      "MNQZ0": 11490205,
+      "MNQZ1": 2
+    },
+    "dominant_outright": "MNQZ0",
+    "min_ts_event": "2020-09-01 00:00:00+00:00",
+    "max_ts_event": "2020-09-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 1555,
+    "n_other_gaps_gt_10min": 54,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-10.dbn.zst",
+    "year": 2020,
+    "month": 10,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 38980,
+    "distinct_symbols": 7,
+    "outright_rows": 38938,
+    "spread_rows": 42,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU1",
+      "MNQZ0",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQZ0-MNQH1",
+      "MNQZ0-MNQM1"
+    ],
+    "outright_volume": {
+      "MNQH1": 36789,
+      "MNQM1": 423,
+      "MNQU1": 8,
+      "MNQZ0": 19322398,
+      "MNQZ1": 3
+    },
+    "dominant_outright": "MNQZ0",
+    "min_ts_event": "2020-10-01 00:00:00+00:00",
+    "max_ts_event": "2020-10-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 26,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-11.dbn.zst",
+    "year": 2020,
+    "month": 11,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 37072,
+    "distinct_symbols": 6,
+    "outright_rows": 36982,
+    "spread_rows": 90,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU1",
+      "MNQZ0",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQZ0-MNQH1"
+    ],
+    "outright_volume": {
+      "MNQH1": 34809,
+      "MNQM1": 453,
+      "MNQU1": 24,
+      "MNQZ0": 20077751,
+      "MNQZ1": 8
+    },
+    "dominant_outright": "MNQZ0",
+    "min_ts_event": "2020-11-01 23:00:00+00:00",
+    "max_ts_event": "2020-11-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 2,
+    "n_other_gaps_gt_10min": 24,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2020-12.dbn.zst",
+    "year": 2020,
+    "month": 12,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 47489,
+    "distinct_symbols": 9,
+    "outright_rows": 46639,
+    "spread_rows": 850,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQH2",
+      "MNQM1",
+      "MNQU1",
+      "MNQZ0",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQH1-MNQM1",
+      "MNQZ0-MNQH1",
+      "MNQZ0-MNQM1"
+    ],
+    "outright_volume": {
+      "MNQH1": 8469307,
+      "MNQH2": 1,
+      "MNQM1": 13669,
+      "MNQU1": 99,
+      "MNQZ0": 7757140,
+      "MNQZ1": 10
+    },
+    "dominant_outright": "MNQH1",
+    "min_ts_event": "2020-12-01 00:00:00+00:00",
+    "max_ts_event": "2020-12-31 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 1518,
+    "n_other_gaps_gt_10min": 144,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-01.dbn.zst",
+    "year": 2021,
+    "month": 1,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 35623,
+    "distinct_symbols": 5,
+    "outright_rows": 35586,
+    "spread_rows": 37,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU1",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQH1-MNQM1"
+    ],
+    "outright_volume": {
+      "MNQH1": 17307112,
+      "MNQM1": 41049,
+      "MNQU1": 317,
+      "MNQZ1": 69
+    },
+    "dominant_outright": "MNQH1",
+    "min_ts_event": "2021-01-03 23:00:00+00:00",
+    "max_ts_event": "2021-01-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 24,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-02.dbn.zst",
+    "year": 2021,
+    "month": 2,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 37462,
+    "distinct_symbols": 6,
+    "outright_rows": 37399,
+    "spread_rows": 63,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQH2",
+      "MNQM1",
+      "MNQU1",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQH1-MNQM1"
+    ],
+    "outright_volume": {
+      "MNQH1": 18833258,
+      "MNQH2": 3,
+      "MNQM1": 53888,
+      "MNQU1": 461,
+      "MNQZ1": 44
+    },
+    "dominant_outright": "MNQH1",
+    "min_ts_event": "2021-02-01 00:00:00+00:00",
+    "max_ts_event": "2021-02-28 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 1,
+    "n_other_gaps_gt_10min": 24,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-03.dbn.zst",
+    "year": 2021,
+    "month": 3,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 53355,
+    "distinct_symbols": 7,
+    "outright_rows": 52498,
+    "spread_rows": 857,
+    "outright_symbols": [
+      "MNQH1",
+      "MNQM1",
+      "MNQU1",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQH1-MNQM1",
+      "MNQH1-MNQU1",
+      "MNQM1-MNQU1"
+    ],
+    "outright_volume": {
+      "MNQH1": 14538487,
+      "MNQM1": 15833900,
+      "MNQU1": 14368,
+      "MNQZ1": 99
+    },
+    "dominant_outright": "MNQM1",
+    "min_ts_event": "2021-03-01 00:00:00+00:00",
+    "max_ts_event": "2021-03-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 19,
+    "n_intraday_gaps_le_10min": 1634,
+    "n_other_gaps_gt_10min": 47,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-04.dbn.zst",
+    "year": 2021,
+    "month": 4,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 36622,
+    "distinct_symbols": 6,
+    "outright_rows": 36581,
+    "spread_rows": 41,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM1",
+      "MNQM2",
+      "MNQU1",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQM1-MNQU1"
+    ],
+    "outright_volume": {
+      "MNQH2": 2,
+      "MNQM1": 18454276,
+      "MNQM2": 3,
+      "MNQU1": 21722,
+      "MNQZ1": 239
+    },
+    "dominant_outright": "MNQM1",
+    "min_ts_event": "2021-04-01 00:00:00+00:00",
+    "max_ts_event": "2021-04-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 25,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-05.dbn.zst",
+    "year": 2021,
+    "month": 5,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 39201,
+    "distinct_symbols": 7,
+    "outright_rows": 39085,
+    "spread_rows": 116,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM1",
+      "MNQM2",
+      "MNQU1",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQM1-MNQU1",
+      "MNQM1-MNQZ1"
+    ],
+    "outright_volume": {
+      "MNQH2": 1,
+      "MNQM1": 20841432,
+      "MNQM2": 3,
+      "MNQU1": 42114,
+      "MNQZ1": 1540
+    },
+    "dominant_outright": "MNQM1",
+    "min_ts_event": "2021-05-02 22:00:00+00:00",
+    "max_ts_event": "2021-05-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 25,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-06.dbn.zst",
+    "year": 2021,
+    "month": 6,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 48688,
+    "distinct_symbols": 9,
+    "outright_rows": 47770,
+    "spread_rows": 918,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM1",
+      "MNQM2",
+      "MNQU1",
+      "MNQU2",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQM1-MNQU1",
+      "MNQM1-MNQZ1",
+      "MNQU1-MNQZ1"
+    ],
+    "outright_volume": {
+      "MNQH2": 29,
+      "MNQM1": 6187074,
+      "MNQM2": 8,
+      "MNQU1": 8601967,
+      "MNQU2": 1,
+      "MNQZ1": 17246
+    },
+    "dominant_outright": "MNQU1",
+    "min_ts_event": "2021-06-01 00:00:00+00:00",
+    "max_ts_event": "2021-06-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 1706,
+    "n_other_gaps_gt_10min": 113,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-07.dbn.zst",
+    "year": 2021,
+    "month": 7,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 38806,
+    "distinct_symbols": 6,
+    "outright_rows": 38757,
+    "spread_rows": 49,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM2",
+      "MNQU1",
+      "MNQU2",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQU1-MNQZ1"
+    ],
+    "outright_volume": {
+      "MNQH2": 371,
+      "MNQM2": 3,
+      "MNQU1": 17509250,
+      "MNQU2": 8,
+      "MNQZ1": 34349
+    },
+    "dominant_outright": "MNQU1",
+    "min_ts_event": "2021-07-01 00:00:00+00:00",
+    "max_ts_event": "2021-07-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 2,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-08.dbn.zst",
+    "year": 2021,
+    "month": 8,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 40315,
+    "distinct_symbols": 6,
+    "outright_rows": 40210,
+    "spread_rows": 105,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQU1",
+      "MNQU2",
+      "MNQZ1"
+    ],
+    "spread_symbols": [
+      "MNQU1-MNQH2",
+      "MNQU1-MNQZ1"
+    ],
+    "outright_volume": {
+      "MNQH2": 503,
+      "MNQU1": 15960921,
+      "MNQU2": 14,
+      "MNQZ1": 43519
+    },
+    "dominant_outright": "MNQU1",
+    "min_ts_event": "2021-08-01 22:00:00+00:00",
+    "max_ts_event": "2021-08-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 1,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-09.dbn.zst",
+    "year": 2021,
+    "month": 9,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 49705,
+    "distinct_symbols": 9,
+    "outright_rows": 48594,
+    "spread_rows": 1111,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM2",
+      "MNQU1",
+      "MNQU2",
+      "MNQZ1",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQU1-MNQH2",
+      "MNQU1-MNQZ1",
+      "MNQZ1-MNQH2"
+    ],
+    "outright_volume": {
+      "MNQH2": 19274,
+      "MNQM2": 71,
+      "MNQU1": 5673633,
+      "MNQU2": 6,
+      "MNQZ1": 13526138,
+      "MNQZ2": 4
+    },
+    "dominant_outright": "MNQZ1",
+    "min_ts_event": "2021-09-01 00:00:00+00:00",
+    "max_ts_event": "2021-09-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 1155,
+    "n_other_gaps_gt_10min": 82,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-10.dbn.zst",
+    "year": 2021,
+    "month": 10,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 37965,
+    "distinct_symbols": 7,
+    "outright_rows": 37904,
+    "spread_rows": 61,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM2",
+      "MNQU2",
+      "MNQZ1",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQZ1-MNQH2",
+      "MNQZ1-MNQM2"
+    ],
+    "outright_volume": {
+      "MNQH2": 29104,
+      "MNQM2": 906,
+      "MNQU2": 12,
+      "MNQZ1": 19563897,
+      "MNQZ2": 10
+    },
+    "dominant_outright": "MNQZ1",
+    "min_ts_event": "2021-10-01 00:00:00+00:00",
+    "max_ts_event": "2021-10-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-11.dbn.zst",
+    "year": 2021,
+    "month": 11,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 41648,
+    "distinct_symbols": 7,
+    "outright_rows": 41541,
+    "spread_rows": 107,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQM2",
+      "MNQU2",
+      "MNQZ1",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQZ1-MNQH2",
+      "MNQZ1-MNQM2"
+    ],
+    "outright_volume": {
+      "MNQH2": 48515,
+      "MNQM2": 1330,
+      "MNQU2": 33,
+      "MNQZ1": 21261136,
+      "MNQZ2": 23
+    },
+    "dominant_outright": "MNQZ1",
+    "min_ts_event": "2021-11-01 00:00:00+00:00",
+    "max_ts_event": "2021-11-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2021-12.dbn.zst",
+    "year": 2021,
+    "month": 12,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 53624,
+    "distinct_symbols": 10,
+    "outright_rows": 52322,
+    "spread_rows": 1302,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQH3",
+      "MNQM2",
+      "MNQU2",
+      "MNQZ1",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQH2-MNQM2",
+      "MNQH2-MNQU2",
+      "MNQZ1-MNQH2",
+      "MNQZ1-MNQM2"
+    ],
+    "outright_volume": {
+      "MNQH2": 14036435,
+      "MNQH3": 4,
+      "MNQM2": 24667,
+      "MNQU2": 51,
+      "MNQZ1": 10507167,
+      "MNQZ2": 23
+    },
+    "dominant_outright": "MNQH2",
+    "min_ts_event": "2021-12-01 00:00:00+00:00",
+    "max_ts_event": "2021-12-31 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 796,
+    "n_other_gaps_gt_10min": 7,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-01.dbn.zst",
+    "year": 2022,
+    "month": 1,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 43892,
+    "distinct_symbols": 7,
+    "outright_rows": 43780,
+    "spread_rows": 112,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQH3",
+      "MNQM2",
+      "MNQU2",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQH2-MNQM2",
+      "MNQH2-MNQU2"
+    ],
+    "outright_volume": {
+      "MNQH2": 35381495,
+      "MNQH3": 24,
+      "MNQM2": 88492,
+      "MNQU2": 638,
+      "MNQZ2": 66
+    },
+    "dominant_outright": "MNQH2",
+    "min_ts_event": "2022-01-02 23:00:00+00:00",
+    "max_ts_event": "2022-01-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-02.dbn.zst",
+    "year": 2022,
+    "month": 2,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 44744,
+    "distinct_symbols": 7,
+    "outright_rows": 44572,
+    "spread_rows": 172,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQH3",
+      "MNQM2",
+      "MNQU2",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQH2-MNQM2",
+      "MNQH2-MNQU2"
+    ],
+    "outright_volume": {
+      "MNQH2": 32640349,
+      "MNQH3": 24,
+      "MNQM2": 105974,
+      "MNQU2": 1475,
+      "MNQZ2": 31
+    },
+    "dominant_outright": "MNQH2",
+    "min_ts_event": "2022-02-01 00:00:00+00:00",
+    "max_ts_event": "2022-02-28 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-03.dbn.zst",
+    "year": 2022,
+    "month": 3,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 56503,
+    "distinct_symbols": 8,
+    "outright_rows": 54830,
+    "spread_rows": 1673,
+    "outright_symbols": [
+      "MNQH2",
+      "MNQH3",
+      "MNQM2",
+      "MNQM3",
+      "MNQU2",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQH2-MNQM2",
+      "MNQM2-MNQU2"
+    ],
+    "outright_volume": {
+      "MNQH2": 14809138,
+      "MNQH3": 21,
+      "MNQM2": 16357389,
+      "MNQM3": 12,
+      "MNQU2": 19726,
+      "MNQZ2": 123
+    },
+    "dominant_outright": "MNQM2",
+    "min_ts_event": "2022-03-01 00:00:00+00:00",
+    "max_ts_event": "2022-03-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 19,
+    "n_intraday_gaps_le_10min": 1053,
+    "n_other_gaps_gt_10min": 9,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-04.dbn.zst",
+    "year": 2022,
+    "month": 4,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 38532,
+    "distinct_symbols": 6,
+    "outright_rows": 38434,
+    "spread_rows": 98,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM2",
+      "MNQM3",
+      "MNQU2",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQM2-MNQU2"
+    ],
+    "outright_volume": {
+      "MNQH3": 30,
+      "MNQM2": 26292837,
+      "MNQM3": 6,
+      "MNQU2": 49905,
+      "MNQZ2": 373
+    },
+    "dominant_outright": "MNQM2",
+    "min_ts_event": "2022-04-01 00:00:00+00:00",
+    "max_ts_event": "2022-04-29 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-05.dbn.zst",
+    "year": 2022,
+    "month": 5,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 47186,
+    "distinct_symbols": 7,
+    "outright_rows": 46882,
+    "spread_rows": 304,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM2",
+      "MNQM3",
+      "MNQU2",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQM2-MNQU2",
+      "MNQU2-MNQZ2"
+    ],
+    "outright_volume": {
+      "MNQH3": 9,
+      "MNQM2": 36810433,
+      "MNQM3": 1,
+      "MNQU2": 101284,
+      "MNQZ2": 707
+    },
+    "dominant_outright": "MNQM2",
+    "min_ts_event": "2022-05-01 22:00:00+00:00",
+    "max_ts_event": "2022-05-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-06.dbn.zst",
+    "year": 2022,
+    "month": 6,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 51763,
+    "distinct_symbols": 7,
+    "outright_rows": 50351,
+    "spread_rows": 1412,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM2",
+      "MNQU2",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQM2-MNQU2",
+      "MNQM2-MNQZ2",
+      "MNQU2-MNQZ2"
+    ],
+    "outright_volume": {
+      "MNQH3": 23,
+      "MNQM2": 12504563,
+      "MNQU2": 20316567,
+      "MNQZ2": 19195
+    },
+    "dominant_outright": "MNQU2",
+    "min_ts_event": "2022-06-01 00:00:00+00:00",
+    "max_ts_event": "2022-06-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 1323,
+    "n_other_gaps_gt_10min": 20,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-07.dbn.zst",
+    "year": 2022,
+    "month": 7,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 38024,
+    "distinct_symbols": 5,
+    "outright_rows": 37946,
+    "spread_rows": 78,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQU2",
+      "MNQU3",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQU2-MNQZ2"
+    ],
+    "outright_volume": {
+      "MNQH3": 194,
+      "MNQU2": 26835305,
+      "MNQU3": 2,
+      "MNQZ2": 31589
+    },
+    "dominant_outright": "MNQU2",
+    "min_ts_event": "2022-07-01 00:00:00+00:00",
+    "max_ts_event": "2022-07-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 6,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-08.dbn.zst",
+    "year": 2022,
+    "month": 8,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 46647,
+    "distinct_symbols": 6,
+    "outright_rows": 46498,
+    "spread_rows": 149,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM3",
+      "MNQU2",
+      "MNQU3",
+      "MNQZ2"
+    ],
+    "spread_symbols": [
+      "MNQU2-MNQZ2"
+    ],
+    "outright_volume": {
+      "MNQH3": 607,
+      "MNQM3": 10,
+      "MNQU2": 28617281,
+      "MNQU3": 4,
+      "MNQZ2": 69173
+    },
+    "dominant_outright": "MNQU2",
+    "min_ts_event": "2022-08-01 00:00:00+00:00",
+    "max_ts_event": "2022-08-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 19,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-09.dbn.zst",
+    "year": 2022,
+    "month": 9,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 53287,
+    "distinct_symbols": 8,
+    "outright_rows": 51737,
+    "spread_rows": 1550,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM3",
+      "MNQU2",
+      "MNQU3",
+      "MNQZ2",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQU2-MNQZ2",
+      "MNQZ2-MNQH3"
+    ],
+    "outright_volume": {
+      "MNQH3": 29626,
+      "MNQM3": 134,
+      "MNQU2": 10373142,
+      "MNQU3": 17,
+      "MNQZ2": 22579577,
+      "MNQZ3": 4
+    },
+    "dominant_outright": "MNQZ2",
+    "min_ts_event": "2022-09-01 00:00:00+00:00",
+    "max_ts_event": "2022-09-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 861,
+    "n_other_gaps_gt_10min": 8,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-10.dbn.zst",
+    "year": 2022,
+    "month": 10,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 42056,
+    "distinct_symbols": 6,
+    "outright_rows": 41973,
+    "spread_rows": 83,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM3",
+      "MNQU3",
+      "MNQZ2",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQZ2-MNQH3"
+    ],
+    "outright_volume": {
+      "MNQH3": 56519,
+      "MNQM3": 239,
+      "MNQU3": 2,
+      "MNQZ2": 31660488,
+      "MNQZ3": 2
+    },
+    "dominant_outright": "MNQZ2",
+    "min_ts_event": "2022-10-02 22:00:00+00:00",
+    "max_ts_event": "2022-10-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-11.dbn.zst",
+    "year": 2022,
+    "month": 11,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 43401,
+    "distinct_symbols": 7,
+    "outright_rows": 43275,
+    "spread_rows": 126,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQM3",
+      "MNQU3",
+      "MNQZ2",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQH3-MNQM3",
+      "MNQZ2-MNQH3"
+    ],
+    "outright_volume": {
+      "MNQH3": 79589,
+      "MNQM3": 461,
+      "MNQU3": 8,
+      "MNQZ2": 25983463,
+      "MNQZ3": 17
+    },
+    "dominant_outright": "MNQZ2",
+    "min_ts_event": "2022-11-01 00:00:00+00:00",
+    "max_ts_event": "2022-11-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2022-12.dbn.zst",
+    "year": 2022,
+    "month": 12,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 49672,
+    "distinct_symbols": 9,
+    "outright_rows": 48122,
+    "spread_rows": 1550,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQH4",
+      "MNQM3",
+      "MNQU3",
+      "MNQZ2",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQH3-MNQM3",
+      "MNQZ2-MNQH3",
+      "MNQZ2-MNQM3"
+    ],
+    "outright_volume": {
+      "MNQH3": 13926711,
+      "MNQH4": 1,
+      "MNQM3": 16374,
+      "MNQU3": 59,
+      "MNQZ2": 9031511,
+      "MNQZ3": 111
+    },
+    "dominant_outright": "MNQH3",
+    "min_ts_event": "2022-12-01 00:00:00+00:00",
+    "max_ts_event": "2022-12-30 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 1000,
+    "n_other_gaps_gt_10min": 23,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-01.dbn.zst",
+    "year": 2023,
+    "month": 1,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 38346,
+    "distinct_symbols": 6,
+    "outright_rows": 38256,
+    "spread_rows": 90,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQH4",
+      "MNQM3",
+      "MNQU3",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQH3-MNQM3"
+    ],
+    "outright_volume": {
+      "MNQH3": 23037977,
+      "MNQH4": 8,
+      "MNQM3": 36669,
+      "MNQU3": 281,
+      "MNQZ3": 187
+    },
+    "dominant_outright": "MNQH3",
+    "min_ts_event": "2023-01-02 23:00:00+00:00",
+    "max_ts_event": "2023-01-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-02.dbn.zst",
+    "year": 2023,
+    "month": 2,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 39578,
+    "distinct_symbols": 6,
+    "outright_rows": 39460,
+    "spread_rows": 118,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQH4",
+      "MNQM3",
+      "MNQU3",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQH3-MNQM3"
+    ],
+    "outright_volume": {
+      "MNQH3": 21484326,
+      "MNQH4": 17,
+      "MNQM3": 54017,
+      "MNQU3": 462,
+      "MNQZ3": 145
+    },
+    "dominant_outright": "MNQH3",
+    "min_ts_event": "2023-02-01 00:00:00+00:00",
+    "max_ts_event": "2023-02-28 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-03.dbn.zst",
+    "year": 2023,
+    "month": 3,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 54571,
+    "distinct_symbols": 9,
+    "outright_rows": 52851,
+    "spread_rows": 1720,
+    "outright_symbols": [
+      "MNQH3",
+      "MNQH4",
+      "MNQM3",
+      "MNQM4",
+      "MNQU3",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQH3-MNQM3",
+      "MNQH3-MNQU3",
+      "MNQM3-MNQU3"
+    ],
+    "outright_volume": {
+      "MNQH3": 10355185,
+      "MNQH4": 25,
+      "MNQM3": 16633550,
+      "MNQM4": 4,
+      "MNQU3": 19059,
+      "MNQZ3": 326
+    },
+    "dominant_outright": "MNQM3",
+    "min_ts_event": "2023-03-01 00:00:00+00:00",
+    "max_ts_event": "2023-03-31 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 1203,
+    "n_other_gaps_gt_10min": 14,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-04.dbn.zst",
+    "year": 2023,
+    "month": 4,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 37199,
+    "distinct_symbols": 6,
+    "outright_rows": 37100,
+    "spread_rows": 99,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM3",
+      "MNQM4",
+      "MNQU3",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQM3-MNQU3"
+    ],
+    "outright_volume": {
+      "MNQH4": 22,
+      "MNQM3": 17494234,
+      "MNQM4": 12,
+      "MNQU3": 35461,
+      "MNQZ3": 339
+    },
+    "dominant_outright": "MNQM3",
+    "min_ts_event": "2023-04-02 22:00:00+00:00",
+    "max_ts_event": "2023-04-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-05.dbn.zst",
+    "year": 2023,
+    "month": 5,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 47560,
+    "distinct_symbols": 6,
+    "outright_rows": 47394,
+    "spread_rows": 166,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM3",
+      "MNQM4",
+      "MNQU3",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQM3-MNQU3"
+    ],
+    "outright_volume": {
+      "MNQH4": 86,
+      "MNQM3": 20038753,
+      "MNQM4": 36,
+      "MNQU3": 94102,
+      "MNQZ3": 1522
+    },
+    "dominant_outright": "MNQM3",
+    "min_ts_event": "2023-05-01 00:00:00+00:00",
+    "max_ts_event": "2023-05-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-06.dbn.zst",
+    "year": 2023,
+    "month": 6,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 53399,
+    "distinct_symbols": 9,
+    "outright_rows": 51478,
+    "spread_rows": 1921,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM3",
+      "MNQM4",
+      "MNQU3",
+      "MNQU4",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQM3-MNQU3",
+      "MNQM3-MNQZ3",
+      "MNQU3-MNQZ3"
+    ],
+    "outright_volume": {
+      "MNQH4": 63,
+      "MNQM3": 7761922,
+      "MNQM4": 18,
+      "MNQU3": 13521234,
+      "MNQU4": 3,
+      "MNQZ3": 28890
+    },
+    "dominant_outright": "MNQU3",
+    "min_ts_event": "2023-06-01 00:00:00+00:00",
+    "max_ts_event": "2023-06-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 1090,
+    "n_other_gaps_gt_10min": 15,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-07.dbn.zst",
+    "year": 2023,
+    "month": 7,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 40206,
+    "distinct_symbols": 6,
+    "outright_rows": 40015,
+    "spread_rows": 191,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM4",
+      "MNQU3",
+      "MNQU4",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQU3-MNQZ3"
+    ],
+    "outright_volume": {
+      "MNQH4": 325,
+      "MNQM4": 30,
+      "MNQU3": 19678920,
+      "MNQU4": 26,
+      "MNQZ3": 53437
+    },
+    "dominant_outright": "MNQU3",
+    "min_ts_event": "2023-07-02 22:00:00+00:00",
+    "max_ts_event": "2023-07-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 1,
+    "n_other_gaps_gt_10min": 6,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-08.dbn.zst",
+    "year": 2023,
+    "month": 8,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 51816,
+    "distinct_symbols": 7,
+    "outright_rows": 51535,
+    "spread_rows": 281,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM4",
+      "MNQU3",
+      "MNQU4",
+      "MNQZ3"
+    ],
+    "spread_symbols": [
+      "MNQU3-MNQH4",
+      "MNQU3-MNQZ3"
+    ],
+    "outright_volume": {
+      "MNQH4": 2208,
+      "MNQM4": 26,
+      "MNQU3": 27248041,
+      "MNQU4": 25,
+      "MNQZ3": 119198
+    },
+    "dominant_outright": "MNQU3",
+    "min_ts_event": "2023-08-01 00:00:00+00:00",
+    "max_ts_event": "2023-08-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 19,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-09.dbn.zst",
+    "year": 2023,
+    "month": 9,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 50028,
+    "distinct_symbols": 9,
+    "outright_rows": 48399,
+    "spread_rows": 1629,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM4",
+      "MNQU3",
+      "MNQU4",
+      "MNQZ3",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQU3-MNQH4",
+      "MNQU3-MNQZ3",
+      "MNQZ3-MNQH4"
+    ],
+    "outright_volume": {
+      "MNQH4": 29039,
+      "MNQM4": 171,
+      "MNQU3": 6572219,
+      "MNQU4": 3,
+      "MNQZ3": 17201542,
+      "MNQZ4": 1
+    },
+    "dominant_outright": "MNQZ3",
+    "min_ts_event": "2023-09-01 00:00:00+00:00",
+    "max_ts_event": "2023-09-29 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 873,
+    "n_other_gaps_gt_10min": 24,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-10.dbn.zst",
+    "year": 2023,
+    "month": 10,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 45475,
+    "distinct_symbols": 6,
+    "outright_rows": 45055,
+    "spread_rows": 420,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM4",
+      "MNQU4",
+      "MNQZ3",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQZ3-MNQH4"
+    ],
+    "outright_volume": {
+      "MNQH4": 67354,
+      "MNQM4": 947,
+      "MNQU4": 30,
+      "MNQZ3": 31194929,
+      "MNQZ4": 11
+    },
+    "dominant_outright": "MNQZ3",
+    "min_ts_event": "2023-10-01 22:00:00+00:00",
+    "max_ts_event": "2023-10-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-11.dbn.zst",
+    "year": 2023,
+    "month": 11,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 44719,
+    "distinct_symbols": 7,
+    "outright_rows": 44203,
+    "spread_rows": 516,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM4",
+      "MNQU4",
+      "MNQZ3",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQH4-MNQM4",
+      "MNQZ3-MNQH4"
+    ],
+    "outright_volume": {
+      "MNQH4": 84405,
+      "MNQM4": 2806,
+      "MNQU4": 53,
+      "MNQZ3": 20919454,
+      "MNQZ4": 9
+    },
+    "dominant_outright": "MNQZ3",
+    "min_ts_event": "2023-11-01 00:00:00+00:00",
+    "max_ts_event": "2023-11-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2023-12.dbn.zst",
+    "year": 2023,
+    "month": 12,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 48621,
+    "distinct_symbols": 8,
+    "outright_rows": 46694,
+    "spread_rows": 1927,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQM4",
+      "MNQU4",
+      "MNQZ3",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQH4-MNQM4",
+      "MNQZ3-MNQH4",
+      "MNQZ3-MNQM4"
+    ],
+    "outright_volume": {
+      "MNQH4": 11329741,
+      "MNQM4": 23682,
+      "MNQU4": 485,
+      "MNQZ3": 7804439,
+      "MNQZ4": 22
+    },
+    "dominant_outright": "MNQH4",
+    "min_ts_event": "2023-12-01 00:00:00+00:00",
+    "max_ts_event": "2023-12-29 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 673,
+    "n_other_gaps_gt_10min": 15,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-01.dbn.zst",
+    "year": 2024,
+    "month": 1,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 43963,
+    "distinct_symbols": 7,
+    "outright_rows": 43733,
+    "spread_rows": 230,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQH5",
+      "MNQM4",
+      "MNQU4",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQH4-MNQM4",
+      "MNQM4-MNQU4"
+    ],
+    "outright_volume": {
+      "MNQH4": 24465845,
+      "MNQH5": 25,
+      "MNQM4": 64386,
+      "MNQU4": 2368,
+      "MNQZ4": 39
+    },
+    "dominant_outright": "MNQH4",
+    "min_ts_event": "2024-01-01 23:00:00+00:00",
+    "max_ts_event": "2024-01-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-02.dbn.zst",
+    "year": 2024,
+    "month": 2,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 45258,
+    "distinct_symbols": 8,
+    "outright_rows": 44710,
+    "spread_rows": 548,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQH5",
+      "MNQM4",
+      "MNQU4",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQH4-MNQM4",
+      "MNQH4-MNQU4",
+      "MNQM4-MNQU4"
+    ],
+    "outright_volume": {
+      "MNQH4": 24421392,
+      "MNQH5": 22,
+      "MNQM4": 109446,
+      "MNQU4": 3071,
+      "MNQZ4": 237
+    },
+    "dominant_outright": "MNQH4",
+    "min_ts_event": "2024-02-01 00:00:00+00:00",
+    "max_ts_event": "2024-02-29 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-03.dbn.zst",
+    "year": 2024,
+    "month": 3,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 51619,
+    "distinct_symbols": 9,
+    "outright_rows": 48698,
+    "spread_rows": 2921,
+    "outright_symbols": [
+      "MNQH4",
+      "MNQH5",
+      "MNQM4",
+      "MNQM5",
+      "MNQU4",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQH4-MNQM4",
+      "MNQH4-MNQU4",
+      "MNQM4-MNQU4"
+    ],
+    "outright_volume": {
+      "MNQH4": 10008265,
+      "MNQH5": 10,
+      "MNQM4": 17883287,
+      "MNQM5": 1,
+      "MNQU4": 26021,
+      "MNQZ4": 260
+    },
+    "dominant_outright": "MNQM4",
+    "min_ts_event": "2024-03-01 00:00:00+00:00",
+    "max_ts_event": "2024-03-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 639,
+    "n_other_gaps_gt_10min": 8,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-04.dbn.zst",
+    "year": 2024,
+    "month": 4,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 47095,
+    "distinct_symbols": 6,
+    "outright_rows": 46662,
+    "spread_rows": 433,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM4",
+      "MNQM5",
+      "MNQU4",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQM4-MNQU4"
+    ],
+    "outright_volume": {
+      "MNQH5": 13,
+      "MNQM4": 33497262,
+      "MNQM5": 15,
+      "MNQU4": 90164,
+      "MNQZ4": 6131
+    },
+    "dominant_outright": "MNQM4",
+    "min_ts_event": "2024-04-01 00:00:00+00:00",
+    "max_ts_event": "2024-04-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-05.dbn.zst",
+    "year": 2024,
+    "month": 5,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 48669,
+    "distinct_symbols": 8,
+    "outright_rows": 47891,
+    "spread_rows": 778,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM4",
+      "MNQM5",
+      "MNQU4",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQM4-MNQU4",
+      "MNQM4-MNQZ4",
+      "MNQU4-MNQZ4"
+    ],
+    "outright_volume": {
+      "MNQH5": 57,
+      "MNQM4": 24430466,
+      "MNQM5": 10,
+      "MNQU4": 98926,
+      "MNQZ4": 3080
+    },
+    "dominant_outright": "MNQM4",
+    "min_ts_event": "2024-05-01 00:00:00+00:00",
+    "max_ts_event": "2024-05-31 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-06.dbn.zst",
+    "year": 2024,
+    "month": 6,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 53816,
+    "distinct_symbols": 8,
+    "outright_rows": 51466,
+    "spread_rows": 2350,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM4",
+      "MNQM5",
+      "MNQU4",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQM4-MNQU4",
+      "MNQM4-MNQZ4",
+      "MNQU4-MNQZ4"
+    ],
+    "outright_volume": {
+      "MNQH5": 70,
+      "MNQM4": 13146424,
+      "MNQM5": 24,
+      "MNQU4": 11775751,
+      "MNQZ4": 32783
+    },
+    "dominant_outright": "MNQM4",
+    "min_ts_event": "2024-06-02 22:00:00+00:00",
+    "max_ts_event": "2024-06-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 11,
+    "n_intraday_gaps_le_10min": 56,
+    "n_other_gaps_gt_10min": 3,
+    "distinct_utc_dates": 18,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-07.dbn.zst",
+    "year": 2024,
+    "month": 7,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 48270,
+    "distinct_symbols": 6,
+    "outright_rows": 47906,
+    "spread_rows": 364,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM5",
+      "MNQU4",
+      "MNQU5",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQU4-MNQZ4"
+    ],
+    "outright_volume": {
+      "MNQH5": 1769,
+      "MNQM5": 19,
+      "MNQU4": 34963750,
+      "MNQU5": 2,
+      "MNQZ4": 109439
+    },
+    "dominant_outright": "MNQU4",
+    "min_ts_event": "2024-07-01 00:00:00+00:00",
+    "max_ts_event": "2024-07-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 6,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-08.dbn.zst",
+    "year": 2024,
+    "month": 8,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 51814,
+    "distinct_symbols": 7,
+    "outright_rows": 51196,
+    "spread_rows": 618,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM5",
+      "MNQU4",
+      "MNQU5",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQU4-MNQH5",
+      "MNQU4-MNQZ4"
+    ],
+    "outright_volume": {
+      "MNQH5": 3308,
+      "MNQM5": 44,
+      "MNQU4": 35365342,
+      "MNQU5": 8,
+      "MNQZ4": 169085
+    },
+    "dominant_outright": "MNQU4",
+    "min_ts_event": "2024-08-01 00:00:00+00:00",
+    "max_ts_event": "2024-08-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-09.dbn.zst",
+    "year": 2024,
+    "month": 9,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 55429,
+    "distinct_symbols": 8,
+    "outright_rows": 53369,
+    "spread_rows": 2060,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM5",
+      "MNQU4",
+      "MNQU5",
+      "MNQZ4"
+    ],
+    "spread_symbols": [
+      "MNQU4-MNQH5",
+      "MNQU4-MNQZ4",
+      "MNQZ4-MNQH5"
+    ],
+    "outright_volume": {
+      "MNQH5": 22863,
+      "MNQM5": 63,
+      "MNQU4": 15172128,
+      "MNQU5": 7,
+      "MNQZ4": 13224469
+    },
+    "dominant_outright": "MNQU4",
+    "min_ts_event": "2024-09-01 22:00:00+00:00",
+    "max_ts_event": "2024-09-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 11,
+    "n_intraday_gaps_le_10min": 19,
+    "n_other_gaps_gt_10min": 3,
+    "distinct_utc_dates": 18,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-10.dbn.zst",
+    "year": 2024,
+    "month": 10,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 45919,
+    "distinct_symbols": 6,
+    "outright_rows": 45670,
+    "spread_rows": 249,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ4",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQZ4-MNQH5"
+    ],
+    "outright_volume": {
+      "MNQH5": 74554,
+      "MNQM5": 107,
+      "MNQU5": 21,
+      "MNQZ4": 28137770,
+      "MNQZ5": 9
+    },
+    "dominant_outright": "MNQZ4",
+    "min_ts_event": "2024-10-01 00:00:00+00:00",
+    "max_ts_event": "2024-10-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 19,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-11.dbn.zst",
+    "year": 2024,
+    "month": 11,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 44148,
+    "distinct_symbols": 6,
+    "outright_rows": 43804,
+    "spread_rows": 344,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ4",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQZ4-MNQH5"
+    ],
+    "outright_volume": {
+      "MNQH5": 83388,
+      "MNQM5": 817,
+      "MNQU5": 12,
+      "MNQZ4": 25330811,
+      "MNQZ5": 11
+    },
+    "dominant_outright": "MNQZ4",
+    "min_ts_event": "2024-11-01 00:00:00+00:00",
+    "max_ts_event": "2024-11-29 18:14:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2024-12.dbn.zst",
+    "year": 2024,
+    "month": 12,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 53823,
+    "distinct_symbols": 8,
+    "outright_rows": 51364,
+    "spread_rows": 2459,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ4",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQH5-MNQM5",
+      "MNQZ4-MNQH5",
+      "MNQZ4-MNQM5"
+    ],
+    "outright_volume": {
+      "MNQH5": 14001200,
+      "MNQM5": 26225,
+      "MNQU5": 85,
+      "MNQZ4": 12500317,
+      "MNQZ5": 13
+    },
+    "dominant_outright": "MNQH5",
+    "min_ts_event": "2024-12-01 23:00:00+00:00",
+    "max_ts_event": "2024-12-31 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 1771,
+    "n_other_gaps_gt_10min": 38,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-01.dbn.zst",
+    "year": 2025,
+    "month": 1,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 47521,
+    "distinct_symbols": 7,
+    "outright_rows": 47078,
+    "spread_rows": 443,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQH6",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQH5-MNQM5",
+      "MNQH5-MNQU5"
+    ],
+    "outright_volume": {
+      "MNQH5": 34954295,
+      "MNQH6": 12,
+      "MNQM5": 95959,
+      "MNQU5": 482,
+      "MNQZ5": 41
+    },
+    "dominant_outright": "MNQH5",
+    "min_ts_event": "2025-01-01 23:00:00+00:00",
+    "max_ts_event": "2025-01-31 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 6,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-02.dbn.zst",
+    "year": 2025,
+    "month": 2,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 46562,
+    "distinct_symbols": 7,
+    "outright_rows": 46136,
+    "spread_rows": 426,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQH6",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQH5-MNQM5",
+      "MNQH5-MNQU5"
+    ],
+    "outright_volume": {
+      "MNQH5": 30250094,
+      "MNQH6": 8,
+      "MNQM5": 131145,
+      "MNQU5": 2354,
+      "MNQZ5": 34
+    },
+    "dominant_outright": "MNQH5",
+    "min_ts_event": "2025-02-02 23:00:00+00:00",
+    "max_ts_event": "2025-02-28 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 24,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-03.dbn.zst",
+    "year": 2025,
+    "month": 3,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 59664,
+    "distinct_symbols": 9,
+    "outright_rows": 56306,
+    "spread_rows": 3358,
+    "outright_symbols": [
+      "MNQH5",
+      "MNQH6",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQH5-MNQM5",
+      "MNQH5-MNQU5",
+      "MNQH5-MNQZ5",
+      "MNQM5-MNQU5"
+    ],
+    "outright_volume": {
+      "MNQH5": 27762047,
+      "MNQH6": 15,
+      "MNQM5": 17999997,
+      "MNQU5": 30689,
+      "MNQZ5": 282
+    },
+    "dominant_outright": "MNQH5",
+    "min_ts_event": "2025-03-02 23:00:00+00:00",
+    "max_ts_event": "2025-03-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 12,
+    "n_intraday_gaps_le_10min": 9,
+    "n_other_gaps_gt_10min": 2,
+    "distinct_utc_dates": 18,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-04.dbn.zst",
+    "year": 2025,
+    "month": 4,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 47677,
+    "distinct_symbols": 8,
+    "outright_rows": 47143,
+    "spread_rows": 534,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM5",
+      "MNQM6",
+      "MNQU5",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQM5-MNQU5",
+      "MNQM5-MNQZ5",
+      "MNQU5-MNQZ5"
+    ],
+    "outright_volume": {
+      "MNQH6": 28,
+      "MNQM5": 48372522,
+      "MNQM6": 13,
+      "MNQU5": 100475,
+      "MNQZ5": 1403
+    },
+    "dominant_outright": "MNQM5",
+    "min_ts_event": "2025-04-01 00:00:00+00:00",
+    "max_ts_event": "2025-04-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 1,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-05.dbn.zst",
+    "year": 2025,
+    "month": 5,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 48797,
+    "distinct_symbols": 7,
+    "outright_rows": 48368,
+    "spread_rows": 429,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM5",
+      "MNQU5",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQM5-MNQU5",
+      "MNQM5-MNQZ5",
+      "MNQU5-MNQZ5"
+    ],
+    "outright_volume": {
+      "MNQH6": 6,
+      "MNQM5": 31855686,
+      "MNQU5": 85981,
+      "MNQZ5": 3259
+    },
+    "dominant_outright": "MNQM5",
+    "min_ts_event": "2025-05-01 00:00:00+00:00",
+    "max_ts_event": "2025-05-30 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-06.dbn.zst",
+    "year": 2025,
+    "month": 6,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 54695,
+    "distinct_symbols": 10,
+    "outright_rows": 51599,
+    "spread_rows": 3096,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM5",
+      "MNQM6",
+      "MNQU5",
+      "MNQU6",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQM5-MNQU5",
+      "MNQM5-MNQZ5",
+      "MNQU5-MNQH6",
+      "MNQU5-MNQZ5"
+    ],
+    "outright_volume": {
+      "MNQH6": 159,
+      "MNQM5": 13948659,
+      "MNQM6": 6,
+      "MNQU5": 12658380,
+      "MNQU6": 2,
+      "MNQZ5": 17723
+    },
+    "dominant_outright": "MNQM5",
+    "min_ts_event": "2025-06-01 22:00:00+00:00",
+    "max_ts_event": "2025-06-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 11,
+    "n_intraday_gaps_le_10min": 21,
+    "n_other_gaps_gt_10min": 3,
+    "distinct_utc_dates": 18,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-07.dbn.zst",
+    "year": 2025,
+    "month": 7,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 44002,
+    "distinct_symbols": 8,
+    "outright_rows": 43573,
+    "spread_rows": 429,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM6",
+      "MNQU5",
+      "MNQU6",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQU5-MNQH6",
+      "MNQU5-MNQZ5",
+      "MNQZ5-MNQH6"
+    ],
+    "outright_volume": {
+      "MNQH6": 586,
+      "MNQM6": 7,
+      "MNQU5": 25226680,
+      "MNQU6": 1,
+      "MNQZ5": 49361
+    },
+    "dominant_outright": "MNQU5",
+    "min_ts_event": "2025-07-01 00:00:00+00:00",
+    "max_ts_event": "2025-07-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-08.dbn.zst",
+    "year": 2025,
+    "month": 8,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 45156,
+    "distinct_symbols": 9,
+    "outright_rows": 44681,
+    "spread_rows": 475,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM6",
+      "MNQU5",
+      "MNQU6",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQU5-MNQH6",
+      "MNQU5-MNQZ5",
+      "MNQZ5-MNQH6",
+      "MNQZ5-MNQM6"
+    ],
+    "outright_volume": {
+      "MNQH6": 1277,
+      "MNQM6": 3,
+      "MNQU5": 28034143,
+      "MNQU6": 1,
+      "MNQZ5": 82240
+    },
+    "dominant_outright": "MNQU5",
+    "min_ts_event": "2025-08-01 00:00:00+00:00",
+    "max_ts_event": "2025-08-31 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 16,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 5,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-09.dbn.zst",
+    "year": 2025,
+    "month": 9,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 54868,
+    "distinct_symbols": 8,
+    "outright_rows": 52326,
+    "spread_rows": 2542,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM6",
+      "MNQU5",
+      "MNQZ5"
+    ],
+    "spread_symbols": [
+      "MNQU5-MNQH6",
+      "MNQU5-MNQZ5",
+      "MNQZ5-MNQH6",
+      "MNQZ5-MNQM6"
+    ],
+    "outright_volume": {
+      "MNQH6": 18045,
+      "MNQM6": 203,
+      "MNQU5": 13782076,
+      "MNQZ5": 14774143
+    },
+    "dominant_outright": "MNQZ5",
+    "min_ts_event": "2025-09-01 00:00:00+00:00",
+    "max_ts_event": "2025-09-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 17,
+    "n_intraday_gaps_le_10min": 1680,
+    "n_other_gaps_gt_10min": 13,
+    "distinct_utc_dates": 26,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-10.dbn.zst",
+    "year": 2025,
+    "month": 10,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 48078,
+    "distinct_symbols": 8,
+    "outright_rows": 47694,
+    "spread_rows": 384,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM6",
+      "MNQU6",
+      "MNQZ5",
+      "MNQZ6"
+    ],
+    "spread_symbols": [
+      "MNQH6-MNQM6",
+      "MNQZ5-MNQH6",
+      "MNQZ5-MNQM6"
+    ],
+    "outright_volume": {
+      "MNQH6": 80022,
+      "MNQM6": 1377,
+      "MNQU6": 5,
+      "MNQZ5": 38400578,
+      "MNQZ6": 2
+    },
+    "dominant_outright": "MNQZ5",
+    "min_ts_event": "2025-10-01 00:00:00+00:00",
+    "max_ts_event": "2025-10-31 20:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 18,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 4,
+    "distinct_utc_dates": 27,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-11.dbn.zst",
+    "year": 2025,
+    "month": 11,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 45597,
+    "distinct_symbols": 8,
+    "outright_rows": 45020,
+    "spread_rows": 577,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM6",
+      "MNQU6",
+      "MNQZ5",
+      "MNQZ6"
+    ],
+    "spread_symbols": [
+      "MNQH6-MNQM6",
+      "MNQZ5-MNQH6",
+      "MNQZ5-MNQM6"
+    ],
+    "outright_volume": {
+      "MNQH6": 125960,
+      "MNQM6": 2849,
+      "MNQU6": 12,
+      "MNQZ5": 41506433,
+      "MNQZ6": 6
+    },
+    "dominant_outright": "MNQZ5",
+    "min_ts_event": "2025-11-02 23:00:00+00:00",
+    "max_ts_event": "2025-11-30 23:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 15,
+    "n_intraday_gaps_le_10min": 0,
+    "n_other_gaps_gt_10min": 6,
+    "distinct_utc_dates": 25,
+    "missing_weekday_dates": [],
+    "error": null
+  },
+  {
+    "file": "glbx-mdp3-mnq-ohlcv-1m-2025-12.dbn.zst",
+    "year": 2025,
+    "month": 12,
+    "stype_in": "parent",
+    "symbols_requested": [
+      "MNQ.FUT"
+    ],
+    "total_rows": 56391,
+    "distinct_symbols": 9,
+    "outright_rows": 52948,
+    "spread_rows": 3443,
+    "outright_symbols": [
+      "MNQH6",
+      "MNQM6",
+      "MNQU6",
+      "MNQZ5",
+      "MNQZ6"
+    ],
+    "spread_symbols": [
+      "MNQH6-MNQM6",
+      "MNQZ5-MNQH6",
+      "MNQZ5-MNQM6",
+      "MNQZ5-MNQU6"
+    ],
+    "outright_volume": {
+      "MNQH6": 13883447,
+      "MNQM6": 15404,
+      "MNQU6": 133,
+      "MNQZ5": 18769166,
+      "MNQZ6": 11
+    },
+    "dominant_outright": "MNQZ5",
+    "min_ts_event": "2025-12-01 00:00:00+00:00",
+    "max_ts_event": "2025-12-31 21:59:00+00:00",
+    "min_volume_any_bar": 1,
+    "n_daily_maintenance_gaps": 12,
+    "n_intraday_gaps_le_10min": 9,
+    "n_other_gaps_gt_10min": 2,
+    "distinct_utc_dates": 17,
+    "missing_weekday_dates": [],
+    "error": null
+  }
+]

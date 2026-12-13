@@ -1,0 +1,377 @@
+<style>
+  .o1 { max-width: 76rem; margin-inline: auto; font-family: var(--font-sans); display: grid; gap: var(--cds-gap-lg); }
+  .o1 h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .o1 h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .o1 p { margin: 0; line-height: 1.5; }
+  .o1-take { color: var(--color-fg-muted); max-width: 62rem; }
+  .o1 .o1-take b, .o1 .o1-kpi b { font-weight: 500; color: var(--color-fg); }
+  .o1-section { display: grid; gap: var(--cds-gap-md); }
+  .o1-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .o1-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+  .o1-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+  .o1-kpis { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr)); }
+  .o1-kpi { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-xs); }
+  .o1-kpi .lab { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+  .o1-kpi .val { font-family: var(--font-serif); font-size: var(--cds-font-size-title); font-weight: 400; font-variant-numeric: tabular-nums; }
+  .o1-kpi .sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+  .o1-chart { position: relative; min-height: 18.75rem; }
+  .o1-chart.short { min-height: 15rem; }
+  .o1-tablewrap { overflow-x: auto; }
+  .o1 table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .o1 th, .o1 td { padding: var(--cds-pad-xs) var(--cds-pad-sm); text-align: right; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .o1 th:first-child, .o1 td:first-child, .o1 th.l, .o1 td.l { text-align: left; }
+  .o1 th { color: var(--color-fg-muted); font-weight: 500; }
+  .o1 tr.hl td { font-weight: 500; }
+  .o1-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); border-radius: var(--cds-radius); box-shadow: var(--cds-shadow-popover); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 2; }
+  .o1-tip .d { color: var(--cds-text-secondary); }
+  .o1-tip .sw { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; margin-right: .35rem; }
+  .o1-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .o1-legend span::before { content: ""; display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; margin-right: .35rem; background: var(--sw); vertical-align: -1px; }
+  .o1 svg text { fill: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
+  .o1-rules { display: grid; gap: var(--cds-gap-sm); padding-left: 1.1rem; margin: 0; line-height: 1.5; }
+  [data-dash-source-state=empty] { color: transparent; }
+  [data-dash-source-state=refreshing] { opacity: .5; transition: opacity var(--cds-dur-slow); }
+</style>
+
+<div class="o1">
+  <header class="o1-section" id="top">
+    <h1>ODM1-T Results</h1>
+    <p class="o1-take">ODM1-T is the ODM1 opening-momentum trade on MNQ with a trailing stop. In 2020-25 the trailing stop cut the worst trade from
+      <b data-source="summary" data-field="worst_bp" data-where="variant=ODM1&amp;period=2020-25 MNQ" class="dash-skeleton">—</b> bp to
+      <b data-source="summary" data-field="worst_bp" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ" class="dash-skeleton">—</b> bp and raised the return per unit of risk from
+      <b data-source="summary" data-field="sharpe" data-where="variant=ODM1&amp;period=2020-25 MNQ" class="dash-skeleton">—</b> to
+      <b data-source="summary" data-field="sharpe" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ" class="dash-skeleton">—</b>, while the average trade earned less:
+      <b data-source="summary" data-field="mean_bp" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ" class="dash-skeleton">—</b> bp against
+      <b data-source="summary" data-field="mean_bp" data-where="variant=ODM1&amp;period=2020-25 MNQ" class="dash-skeleton">—</b> bp.
+      All results are backtests after costs; the trailing rule was chosen after seeing results and still needs a forward test.</p>
+  </header>
+
+  <section class="o1-section" id="headline">
+    <h2>ODM1-T (1R trail) on MNQ, 2020-2025, one micro contract</h2>
+    <div class="o1-kpis">
+      <div class="o1-kpi"><span class="lab">Average per trade</span><span class="val dash-skeleton" data-source="summary" data-field="per_trade_usd" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span><span class="sub">ODM1 without stop: <span data-source="summary" data-field="per_trade_usd" data-where="variant=ODM1&amp;period=2020-25 MNQ">—</span></span></div>
+      <div class="o1-kpi"><span class="lab">Win rate</span><span class="val dash-skeleton" data-source="summary" data-field="win" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span><span class="sub">ODM1: <span data-source="summary" data-field="win" data-where="variant=ODM1&amp;period=2020-25 MNQ">—</span></span></div>
+      <div class="o1-kpi"><span class="lab">Average win / average loss</span><span class="val dash-skeleton"><span data-source="summary" data-field="avg_win_R" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span> / <span data-source="summary" data-field="avg_loss_R" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span></span><span class="sub">in R, the stop distance</span></div>
+      <div class="o1-kpi"><span class="lab">Worst single trade</span><span class="val dash-skeleton" data-source="summary" data-field="worst_trade_usd" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span><span class="sub">ODM1: <span data-source="summary" data-field="worst_trade_usd" data-where="variant=ODM1&amp;period=2020-25 MNQ">—</span></span></div>
+      <div class="o1-kpi"><span class="lab">Largest drawdown</span><span class="val dash-skeleton" data-source="summary" data-field="max_drawdown_usd" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span><span class="sub">ODM1: <span data-source="summary" data-field="max_drawdown_usd" data-where="variant=ODM1&amp;period=2020-25 MNQ">—</span></span></div>
+      <div class="o1-kpi"><span class="lab">Profitable months</span><span class="val dash-skeleton" data-source="summary" data-field="pos_months" data-where="variant=ODM1-T 1R&amp;period=2020-25 MNQ">—</span><span class="sub">of months with trades</span></div>
+    </div>
+  </section>
+
+  <section class="o1-section" id="compare">
+    <div class="o1-card">
+      <h2>Three versions side by side</h2>
+      <p class="o1-note">bp = basis points of price (1 bp = 0.01%). R = the stop distance. Return per unit of risk = average trade divided by its spread (per-trade Sharpe). 2012-19 uses a Nasdaq-100 CFD, 2020-26 uses MNQ futures.</p>
+      <div class="o1-tablewrap">
+        <table id="cmp" data-source="summary" data-row-key="variant,period">
+          <thead><tr>
+            <th data-field="variant">Version</th><th data-field="period" class="l">Period</th><th data-field="trades">Trades</th>
+            <th data-field="mean_bp">Average (bp)</th><th data-field="win">Win rate</th><th data-field="avg_win_R">Avg win (R)</th>
+            <th data-field="avg_loss_R">Avg loss (R)</th><th data-field="sharpe">Return per risk</th><th data-field="worst_bp">Worst (bp)</th>
+            <th data-field="losing_streak">Losing streak</th><th data-field="stop_exit_share">Exit by stop</th><th data-field="minutes_held_median">Minutes held</th>
+          </tr></thead>
+          <tbody class="dash-skeleton"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="o1-section" id="equity">
+    <div class="o1-grid">
+      <div class="o1-card">
+        <h2>Account growth on MNQ, 2020 to May 2026</h2>
+        <p class="o1-note">Cumulative profit in dollars, one micro contract, after 1.5 points of cost per trade. The dashed line marks the start of 2026, data the strategy was never tuned on.</p>
+        <div class="o1-chart dash-skeleton" id="eqB" data-source="equity"></div>
+      </div>
+      <div class="o1-card">
+        <h2>Earlier era, 2012-2019</h2>
+        <p class="o1-note">Cumulative result in basis points on a Nasdaq-100 CFD, the period used to choose the trailing rule.</p>
+        <div class="o1-chart dash-skeleton" id="eqA" data-source="equity"></div>
+      </div>
+    </div>
+    <div class="o1-legend" id="legend"></div>
+  </section>
+
+  <section class="o1-section" id="months">
+    <div class="o1-card">
+      <h2>Month by month, ODM1-T 1R on MNQ</h2>
+      <p class="o1-note">Profit or loss per calendar month in dollars, one micro contract. Months without a trade are left out.</p>
+      <div class="o1-chart short dash-skeleton" id="mo" data-source="monthly"></div>
+    </div>
+  </section>
+
+  <section class="o1-section" id="years">
+    <div class="o1-grid">
+      <div class="o1-card">
+        <h2>Average trade by year</h2>
+        <p class="o1-note">Basis points per trade after costs, every year 2012 to 2026 (2026 is January to May).</p>
+        <div class="o1-chart short dash-skeleton" id="yrc" data-source="yearly"></div>
+      </div>
+      <div class="o1-card">
+        <h2>Dollars per year on MNQ</h2>
+        <p class="o1-note">One micro contract, after costs.</p>
+        <div class="o1-tablewrap">
+          <table id="yrt" data-source="yearly_wide" data-row-key="year">
+            <thead><tr><th data-field="year">Year</th><th data-field="t1_usd">ODM1-T 1R</th><th data-field="t15_usd">ODM1-T 1.5R</th><th data-field="odm1_usd">ODM1</th><th data-field="t1_trades">Trades</th></tr></thead>
+            <tbody class="dash-skeleton"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="o1-section" id="shape">
+    <div class="o1-grid">
+      <div class="o1-card">
+        <h2>How trades end, in R</h2>
+        <p class="o1-note">Number of trades by result in multiples of the stop distance, 2012-2025. With the trail, losses bunch near −1R and the winners stretch to the right.</p>
+        <div class="o1-chart short dash-skeleton" id="rd" data-source="rdist"></div>
+      </div>
+      <div class="o1-card">
+        <h2>How long trades last</h2>
+        <p class="o1-note">2012-2025. Best and worst point reached during the trade, in R.</p>
+        <div class="o1-tablewrap">
+          <table id="ex" data-source="exits" data-row-key="variant">
+            <thead><tr><th data-field="variant">Version</th><th data-field="stop_share">Exit by stop</th><th data-field="mins_p25">Minutes, 25%</th><th data-field="mins_median">Median</th><th data-field="mins_p75">75%</th><th data-field="mfe_R_median">Best point</th><th data-field="mae_R_median">Worst point</th></tr></thead>
+            <tbody class="dash-skeleton"></tbody>
+          </table>
+        </div>
+        <h2>Long or short, and by weekday</h2>
+        <p class="o1-note">Average trade in bp, 2012-2025.</p>
+        <div class="o1-tablewrap">
+          <table id="bd" data-source="breakdown_wide" data-row-key="group,key">
+            <thead><tr><th data-field="group">Group</th><th data-field="key" class="l">Slice</th><th data-field="n">Trades</th><th data-field="t1">ODM1-T 1R</th><th data-field="t15">ODM1-T 1.5R</th><th data-field="odm1">ODM1</th></tr></thead>
+            <tbody class="dash-skeleton"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="o1-section" id="money">
+    <div class="o1-card">
+      <h2>What a year could look like, and the capital it needs</h2>
+      <p class="o1-note">10,000 simulated years of 74 trades drawn from the 2020-25 MNQ trades, one micro contract. Capital = the account size at which the bad-case (1 in 100) drawdown stays under 20%. The CFD columns assume a Nasdaq-100 CFD sized at $0.10 per point.</p>
+      <div class="o1-tablewrap">
+        <table id="mc" data-source="montecarlo" data-row-key="variant">
+          <thead><tr><th data-field="variant">Version</th><th data-field="median">Typical year</th><th data-field="p5">Bad year (5%)</th><th data-field="p95">Good year (95%)</th><th data-field="p_loss">Chance of losing year</th><th data-field="dd_p99">Bad-case drawdown</th><th data-field="capital_dd20">Capital needed</th><th data-field="risk_usd_median">Risk per trade (MNQ)</th><th data-field="risk_cfd10_median">Risk per trade (CFD)</th><th data-field="cfd10_per_trade">Average trade (CFD)</th></tr></thead>
+          <tbody class="dash-skeleton"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="o1-section" id="rules">
+    <div class="o1-grid">
+      <div class="o1-card">
+        <h2>The rules of ODM1-T</h2>
+        <ol class="o1-rules">
+          <li>At 09:35 New York (15:35 Kigali), measure the move from the 09:30 open to the 09:34 close.</li>
+          <li>Trade only if that move is in the top third of the last 250 days' opening moves. Follow its direction at the 09:35 open.</li>
+          <li>R = a quarter of the median daily range of the last 20 days. Place the stop 1R (or 1.5R) from entry.</li>
+          <li>After each 1-minute close, move the stop to 1R (or 1.5R) behind the best close so far. Never move it back.</li>
+          <li>Exit when the stop is hit, or at 15:59 New York (21:59 Kigali).</li>
+        </ol>
+      </div>
+      <div class="o1-card">
+        <h2>Read this before trading it</h2>
+        <ul class="o1-rules">
+          <li>These are backtests. ODM1 itself passed tests on two separate eras; the trailing-stop rule was picked after seeing the exit results, so it is not yet confirmed.</li>
+          <li>The 2026 months are fresh data, but the ODM1 family had touched 2026 before, so they count as a check, not proof.</li>
+          <li>Costs assume 1.5 points per MNQ round trip. Fast markets can fill a stop worse than its price.</li>
+          <li>The next step is a demo-account forward test with the kill switches already set.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const ORDER = ['ODM1-T 1R', 'ODM1-T 1.5R', 'ODM1'];
+  const col = (v) => v === 'ODM1' ? 'var(--cds-chart-muted)' : (v === 'ODM1-T 1R' ? dash.colors[0] : dash.colors[1]);
+  const num = (x) => (x === '' || x === null || x === undefined) ? null : Number(x);
+  const fBp = (x) => x === null ? '—' : d3.format('+.1f')(x);
+  const fUsd = (x) => x === null ? '—' : (x < 0 ? '−$' : '$') + d3.format(',.0f')(Math.abs(x));
+  const fUsd2 = (x) => x === null ? '—' : (x < 0 ? '−$' : '$') + d3.format(',.2f')(Math.abs(x));
+  const fPct = (x) => x === null ? '—' : d3.format('.0%')(x);
+  const fR = (x) => x === null ? '—' : d3.format('.2f')(x) + 'R';
+  const f3 = (x) => x === null ? '—' : d3.format('.3f')(x);
+  const fInt = (x) => x === null ? '—' : d3.format(',')(Math.round(x));
+  const enc = (s) => encodeURIComponent(s);
+
+  dash.calc('yearly_wide', {
+    title: 'Yearly results, one row per year', description: 'The yearly dataset turned so each version is a column.',
+    inputs: ['yearly'],
+    fn: (yearly) => {
+      const by = {};
+      yearly.forEach(r => { const y = Number(r.year); by[y] = by[y] || { year: y };
+        const k = r.variant === 'ODM1' ? 'odm1' : (r.variant === 'ODM1-T 1R' ? 't1' : 't15');
+        by[y][k + '_usd'] = r.usd === '' ? null : Number(r.usd); by[y][k + '_bp'] = Number(r.mean_bp); by[y][k + '_trades'] = Number(r.trades); });
+      return Object.values(by).filter(r => r.t1_usd !== null && r.t1_usd !== undefined).sort((a, b) => a.year - b.year);
+    }
+  });
+  dash.calc('breakdown_wide', {
+    title: 'Direction and weekday slices', description: 'The breakdown dataset turned so each version is a column.',
+    inputs: ['breakdown'],
+    fn: (breakdown) => {
+      const by = {};
+      breakdown.forEach(r => { const id = r.group + '|' + r.key; by[id] = by[id] || { group: r.group, key: r.key, n: Number(r.trades) };
+        const k = r.variant === 'ODM1' ? 'odm1' : (r.variant === 'ODM1-T 1R' ? 't1' : 't15'); by[id][k] = Number(r.mean_bp); });
+      return Object.values(by);
+    }
+  });
+
+  function tipBox(el) { let t = el.querySelector('.o1-tip'); if (!t) { t = document.createElement('div'); t.className = 'o1-tip'; t.hidden = true; el.appendChild(t); } return t; }
+  function placeTip(el, tip, px, py) {
+    const w = el.clientWidth, tw = tip.offsetWidth, th = tip.offsetHeight;
+    let left = px + 12; if (left + tw > w) left = px - tw - 12; if (left < 0) left = 0;
+    let top = py - th - 8; if (top < 0) top = py + 12;
+    tip.style.left = left + 'px'; tip.style.top = top + 'px';
+  }
+  function measure(svg, labels, cls) {
+    const g = svg.append('g'); let m = 0;
+    labels.forEach(s => { const t = g.append('text').text(s); m = Math.max(m, t.node().getComputedTextLength()); }); g.remove(); return m;
+  }
+
+  function lineChart(el, series, fmtY, marker) {
+    el.querySelectorAll('svg').forEach(n => n.remove());
+    const W = Math.max(280, el.clientWidth), H = 300, narrow = W < 560;
+    const all = series.flatMap(s => s.pts);
+    if (!all.length) return;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const y = d3.scaleLinear(d3.extent(all.map(p => p.y).concat([0])), [H - 26, 12]).nice();
+    const yt = y.ticks(5);
+    const ml = measure(svg, yt.map(fmtY)) + 10;
+    const endLab = (s) => s.name + ' ' + fmtY(s.pts[s.pts.length - 1].y);
+    const mr = narrow ? 10 : measure(svg, series.map(endLab)) + 14;
+    const x = d3.scaleUtc(d3.extent(all, p => p.d), [ml, W - mr]);
+    svg.append('g').selectAll('line').data(yt).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', ml - 8).attr('y', d => y(d) + 4).attr('text-anchor', 'end').text(fmtY);
+    const xa = svg.append('g').attr('transform', `translate(0,${H - 26})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - ml - mr) / 90))).tickSizeOuter(0));
+    xa.attr('font-size', null).attr('font-family', null); xa.select('.domain').attr('stroke', 'var(--cds-chart-axis)'); xa.selectAll('line').attr('stroke', 'var(--cds-chart-axis)');
+    if (marker && marker >= x.domain()[0] && marker <= x.domain()[1]) {
+      svg.append('line').attr('x1', x(marker)).attr('x2', x(marker)).attr('y1', 12).attr('y2', H - 26).attr('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '4 4');
+    }
+    const line = d3.line().x(p => x(p.d)).y(p => y(p.y));
+    series.slice().reverse().forEach(s => svg.append('path').datum(s.pts).attr('d', line).attr('fill', 'none').attr('stroke', s.color).attr('stroke-width', s.main ? 2 : 1.5).attr('stroke-linecap', 'round').attr('stroke-linejoin', 'round'));
+    if (!narrow) {
+      const ends = series.map(s => ({ s, y: y(s.pts[s.pts.length - 1].y) })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+      ends.forEach(e => svg.append('text').attr('x', W - mr + 6).attr('y', e.y + 4).style('fill', e.s.color === 'var(--cds-chart-muted)' ? 'var(--color-fg-muted)' : e.s.color).text(endLab(e.s)));
+    }
+    const tip = tipBox(el); const dots = svg.append('g');
+    const bis = d3.bisector(p => p.d).center;
+    svg.append('rect').attr('x', ml).attr('y', 0).attr('width', W - ml - mr).attr('height', H).attr('fill', 'transparent')
+      .on('mousemove', (ev) => {
+        const [mx, my] = d3.pointer(ev); const dt = x.invert(mx); dots.selectAll('*').remove();
+        const parts = series.map(s => { const p = s.pts[bis(s.pts, dt)]; dots.append('circle').attr('cx', x(p.d)).attr('cy', y(p.y)).attr('r', 3.5).attr('fill', s.color); return { s, p }; });
+        tip.replaceChildren();
+        const d = document.createElement('div'); d.className = 'd'; d.textContent = d3.utcFormat('%b %-d, %Y')(parts[0].p.d); tip.appendChild(d);
+        parts.forEach(({ s, p }) => { const r = document.createElement('div'); const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = s.color; r.appendChild(sw); r.appendChild(document.createTextNode(s.name + '  ' + fmtY(p.y))); tip.appendChild(r); });
+        tip.hidden = false; placeTip(el, tip, mx * el.clientWidth / W, my * el.clientWidth / W);
+      })
+      .on('mouseleave', () => { tip.hidden = true; dots.selectAll('*').remove(); });
+  }
+
+  function barChart(el, cats, series, fmtY, fmtCat, everyNth) {
+    el.querySelectorAll('svg').forEach(n => n.remove());
+    const W = Math.max(280, el.clientWidth), H = 240;
+    const vals = series.flatMap(s => s.values.filter(v => v !== null));
+    if (!vals.length) return;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`);
+    const y = d3.scaleLinear(d3.extent(vals.concat([0])), [H - 26, 10]).nice();
+    const yt = y.ticks(5); const ml = measure(svg, yt.map(fmtY)) + 10;
+    const x = d3.scaleBand(cats, [ml, W - 8]).padding(0.2);
+    const xi = d3.scaleBand(series.map(s => s.name), [0, x.bandwidth()]).padding(0.08);
+    svg.append('g').selectAll('line').data(yt).join('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y).attr('y2', y).attr('stroke', 'var(--cds-chart-grid)');
+    svg.append('line').attr('x1', ml).attr('x2', W - 8).attr('y1', y(0)).attr('y2', y(0)).attr('stroke', 'var(--cds-chart-axis)');
+    svg.append('g').selectAll('text').data(yt).join('text').attr('x', ml - 8).attr('y', d => y(d) + 4).attr('text-anchor', 'end').text(fmtY);
+    const step = everyNth || Math.max(1, Math.ceil(cats.length / Math.floor((W - ml) / 46)));
+    svg.append('g').selectAll('text').data(cats.filter((c, i) => i % step === 0)).join('text').attr('x', c => x(c) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text(fmtCat);
+    const tip = tipBox(el);
+    cats.forEach((c, i) => series.forEach(s => {
+      const v = s.values[i]; if (v === null) return;
+      svg.append('rect').attr('x', x(c) + xi(s.name)).attr('width', Math.max(1, xi.bandwidth())).attr('y', Math.min(y(v), y(0))).attr('height', Math.max(1, Math.abs(y(v) - y(0))))
+        .attr('rx', Math.min(4, xi.bandwidth() / 2)).attr('fill', s.colorFn ? s.colorFn(v) : s.color)
+        .on('mousemove', (ev) => { const [mx, my] = d3.pointer(ev, svg.node()); tip.replaceChildren();
+          const d = document.createElement('div'); d.className = 'd'; d.textContent = fmtCat(c); tip.appendChild(d);
+          series.forEach(t => { if (t.values[i] === null) return; const r = document.createElement('div'); r.textContent = (series.length > 1 ? t.name + '  ' : '') + fmtY(t.values[i]); tip.appendChild(r); });
+          tip.hidden = false; placeTip(el, tip, mx * el.clientWidth / W, my * el.clientWidth / W); })
+        .on('mouseleave', () => { tip.hidden = true; });
+    }));
+  }
+
+  function fillTable(id, rows, cols, keyFn, hl) {
+    const tb = document.querySelector('#' + id + ' tbody'); tb.classList.remove('dash-skeleton'); tb.replaceChildren();
+    rows.forEach(r => { const tr = document.createElement('tr'); if (keyFn) tr.dataset.key = keyFn(r); if (hl && hl(r)) tr.className = 'hl';
+      cols.forEach(([f, fmt, cls]) => { const td = document.createElement('td'); td.textContent = fmt ? fmt(r[f]) : r[f]; if (cls) td.className = cls; tr.appendChild(td); }); tb.appendChild(tr); });
+  }
+  function setText(sel, fmt) { document.querySelectorAll(sel).forEach(n => { n.dataset._fmt = fmt; }); }
+
+  const fmts = { worst_bp: fBp, sharpe: f3, mean_bp: fBp, per_trade_usd: fUsd2, win: fPct, avg_win_R: fR, avg_loss_R: fR, worst_trade_usd: fUsd, max_drawdown_usd: fUsd, pos_months: fPct };
+  const legend = document.getElementById('legend');
+  legend.replaceChildren(...ORDER.map(v => { const s = document.createElement('span'); s.style.setProperty('--sw', col(v)); s.textContent = v === 'ODM1' ? 'ODM1 (no stop)' : v + ' trail'; return s; }));
+
+  dash.onData(() => {
+    const S = dash.data('summary');
+    document.querySelectorAll('[data-source="summary"][data-field][data-where]').forEach(n => {
+      if (S.status !== 'ok') { n.textContent = '—'; return; }
+      const w = new URLSearchParams(n.dataset.where.replace(/&amp;/g, '&')); const r = S.data.find(x => x.variant === w.get('variant') && x.period === w.get('period'));
+      const f = n.dataset.field; const v = r ? num(r[f]) : null; n.textContent = v === null ? '—' : (fmts[f] || fBp)(v);
+      n.classList.remove('dash-skeleton'); n.closest('.val') && n.closest('.val').classList.remove('dash-skeleton');
+    });
+    if (S.status === 'ok') {
+      const rows = S.data.map(r => ({ ...r })).sort((a, b) => ORDER.indexOf(a.variant) - ORDER.indexOf(b.variant));
+      fillTable('cmp', rows, [['variant'], ['period', null, 'l'], ['trades', v => fInt(num(v))], ['mean_bp', v => fBp(num(v))], ['win', v => fPct(num(v))],
+        ['avg_win_R', v => fR(num(v))], ['avg_loss_R', v => fR(num(v))], ['sharpe', v => f3(num(v))], ['worst_bp', v => fBp(num(v))],
+        ['losing_streak', v => fInt(num(v))], ['stop_exit_share', v => fPct(num(v))], ['minutes_held_median', v => fInt(num(v))]],
+        r => enc(r.variant) + ',' + enc(r.period), r => r.variant === 'ODM1-T 1R');
+    }
+
+    const E = dash.data('equity');
+    ['eqA', 'eqB'].forEach(id => { const el = document.getElementById(id); if (E.status === 'ok') el.classList.remove('dash-skeleton'); });
+    if (E.status === 'ok') {
+      const mk = (name) => ORDER.map(v => ({ name: v, color: col(v), main: v === 'ODM1-T 1R',
+        pts: E.data.filter(r => r.variant === v && r.series === name).map(r => ({ d: new Date(r.date), y: Number(r.value) })) }));
+      lineChart(document.getElementById('eqB'), mk('2020-26 MNQ ($ per micro)'), fUsd, new Date('2026-01-01'));
+      lineChart(document.getElementById('eqA'), mk('2012-19 CFD (bp)'), (v) => d3.format(',.0f')(v) + ' bp');
+    }
+
+    const M = dash.data('monthly'); const mo = document.getElementById('mo');
+    if (M.status === 'ok') { mo.classList.remove('dash-skeleton');
+      const rows = M.data.filter(r => r.variant === 'ODM1-T 1R'); const cats = rows.map(r => r.month);
+      barChart(mo, cats, [{ name: 'ODM1-T 1R', values: rows.map(r => Number(r.usd)), colorFn: v => v >= 0 ? dash.colors[0] : 'var(--cds-chart-status-critical)' }], fUsd,
+        (c) => c.endsWith('-01') ? c.slice(0, 4) : d3.utcFormat('%b %Y')(new Date(c + '-01')), 1);
+      mo.querySelectorAll('svg > g:nth-of-type(3) text').forEach(t => { if (!t.textContent.match(/^\d{4}$/)) t.remove(); });
+    }
+
+    const Y = dash.data('yearly'); const yc = document.getElementById('yrc');
+    if (Y.status === 'ok') { yc.classList.remove('dash-skeleton');
+      const years = [...new Set(Y.data.map(r => Number(r.year)))].sort((a, b) => a - b);
+      barChart(yc, years, ORDER.map(v => ({ name: v, color: col(v), values: years.map(y => { const r = Y.data.find(q => q.variant === v && Number(q.year) === y); return r ? Number(r.mean_bp) : null; }) })),
+        (v) => d3.format('+.0f')(v), (c) => "'" + String(c).slice(2));
+    }
+    const YW = dash.data('yearly_wide');
+    if (YW.status === 'ok') fillTable('yrt', YW.data, [['year'], ['t1_usd', fUsd], ['t15_usd', fUsd], ['odm1_usd', fUsd], ['t1_trades', fInt]], r => String(r.year));
+
+    const R = dash.data('rdist'); const rd = document.getElementById('rd');
+    if (R.status === 'ok') { rd.classList.remove('dash-skeleton');
+      const bins = [...new Set(R.data.map(r => Number(r.r_from)))].sort((a, b) => a - b);
+      barChart(rd, bins, ['ODM1-T 1R', 'ODM1'].map(v => ({ name: v, color: col(v), values: bins.map(b => { const r = R.data.find(q => q.variant === v && Number(q.r_from) === b); return r ? Number(r.trades) : null; }) })),
+        (v) => d3.format(',')(v), (b) => (b === -3 ? '≤' : '') + d3.format('+.1f')(b) + 'R', 2);
+    }
+    const X = dash.data('exits');
+    if (X.status === 'ok') fillTable('ex', X.data.slice().sort((a, b) => ORDER.indexOf(a.variant) - ORDER.indexOf(b.variant)),
+      [['variant'], ['stop_share', v => fPct(num(v))], ['mins_p25', v => fInt(num(v))], ['mins_median', v => fInt(num(v))], ['mins_p75', v => fInt(num(v))], ['mfe_R_median', v => fR(num(v))], ['mae_R_median', v => fR(num(v))]],
+      r => enc(r.variant), r => r.variant === 'ODM1-T 1R');
+    const B = dash.data('breakdown_wide');
+    if (B.status === 'ok') fillTable('bd', B.data, [['group'], ['key', null, 'l'], ['n', fInt], ['t1', fBp], ['t15', fBp], ['odm1', fBp]], r => enc(r.group) + ',' + enc(r.key));
+    const C = dash.data('montecarlo');
+    if (C.status === 'ok') fillTable('mc', C.data.slice().sort((a, b) => ORDER.indexOf(a.variant) - ORDER.indexOf(b.variant)),
+      [['variant'], ['median', v => fUsd(num(v))], ['p5', v => fUsd(num(v))], ['p95', v => fUsd(num(v))], ['p_loss', v => fPct(num(v))], ['dd_p99', v => fUsd(num(v))],
+       ['capital_dd20', v => fUsd(num(v))], ['risk_usd_median', v => fUsd(num(v))], ['risk_cfd10_median', v => fUsd2(num(v))], ['cfd10_per_trade', v => fUsd2(num(v))]],
+      r => enc(r.variant), r => r.variant === 'ODM1-T 1R');
+  });
+})();
+</script>

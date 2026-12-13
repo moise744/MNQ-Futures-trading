@@ -1,0 +1,22 @@
+variant,group,key,trades,mean_bp
+ODM1,Direction,Long,571,7.41
+ODM1,Direction,Short,535,10.17
+ODM1-T 1R,Direction,Long,571,5.07
+ODM1-T 1R,Direction,Short,535,4.03
+ODM1-T 1.5R,Direction,Long,571,4.53
+ODM1-T 1.5R,Direction,Short,535,6.86
+ODM1,Weekday,Monday,230,4.05
+ODM1,Weekday,Tuesday,203,7.92
+ODM1,Weekday,Wednesday,221,22.37
+ODM1,Weekday,Thursday,220,11.87
+ODM1,Weekday,Friday,232,-1.81
+ODM1-T 1R,Weekday,Monday,230,6.88
+ODM1-T 1R,Weekday,Tuesday,203,4.73
+ODM1-T 1R,Weekday,Wednesday,221,1.48
+ODM1-T 1R,Weekday,Thursday,220,6.38
+ODM1-T 1R,Weekday,Friday,232,3.35
+ODM1-T 1.5R,Weekday,Monday,230,9.94
+ODM1-T 1.5R,Weekday,Tuesday,203,3.22
+ODM1-T 1.5R,Weekday,Wednesday,221,2.87
+ODM1-T 1.5R,Weekday,Thursday,220,6.48
+ODM1-T 1.5R,Weekday,Friday,232,5.41

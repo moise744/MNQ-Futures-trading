@@ -1,0 +1,4 @@
+variant,stop_share,mins_median,mins_p25,mins_p75,mfe_R_median,mae_R_median
+ODM1,0.0,385.0,385.0,385.0,1.97,-1.66
+ODM1-T 1R,0.973,23.0,10.0,51.25,0.87,-0.52
+ODM1-T 1.5R,0.872,55.0,22.75,172.25,0.84,-0.51

@@ -1,0 +1,11 @@
+# Dependencies actually imported across engine/, scripts/, and tests/ (verified 2026-08-02
+# by grepping every import statement in the codebase, not assumed from memory).
+# Versions pinned to what this project has been developed and validated against.
+databento==0.82.0
+databento_dbn==0.63.0
+pandas==2.1.3
+numpy==1.26.2
+scipy==1.14.1
+statsmodels==0.14.5
+scikit-learn==1.6.1
+pytest==9.1.1

@@ -1,0 +1,6 @@
+C2 2020: signals 44 | ideal (enter at signal close, no cost) +3.64 pt | market net by delay: 1s +2.24, 2s +2.59, 5s +3.37, 10s +3.14, 20s +2.44, 30s +1.04, 60s -0.16 | limit 1 tick better: fill 91%, net per fill +1.11, per signal +1.01
+C2 2026: signals 30 | ideal (enter at signal close, no cost) +4.94 pt | market net by delay: 1s +0.75, 2s -0.33, 5s -1.67, 10s -2.87, 20s -4.12, 30s -5.44, 60s -3.85 | limit 1 tick better: fill 73%, net per fill -3.60, per signal -2.64
+C2 reading: Δ=1 s net {2020: 2.2386363636363638, 2026: 0.75} | edge-carrying latency (≥ 50% of the 1 s value in both years): 1 s
+
+C3 discovery 2020 (unfiltered events n 168): rho(F, 15-min gross) -0.130, two-sided p 0.0940 | tercile means {'low': 12.27, 'mid': 4.37, 'high': 1.66} | high-minus-low by half {'H1': -7.45, 'H2': -12.36} -> PASS False
+  tercile cut-offs (frozen for 2026 if PASS): [-0.023, 0.1095]

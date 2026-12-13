@@ -1,0 +1,64 @@
+# D2N — Consolidated Evidentiary Record
+
+**One place to see D2N's own full picture, instead of five separate reports.** This consolidates everything this project has learned about D2N to date. It changes nothing — no new test is run here, no number is recomputed. D2N remains **PROMISING/EXPLORATORY, not SUPPORTED, not adopted, not fed into H_S** — this document exists so the full picture is visible in one place, and the decision of whether to pursue formal registration remains explicitly the owner's own call.
+
+## What D2N actually is
+
+A single-session day-trade rule, entirely separate from H_S's own multi-day mechanism, needing no order-flow reading at all — pure OHLC and one close-location calculation:
+
+> On any day the RTH close falls below the prior day's own value-area low, AND that same breakdown day's own close sits above the bottom third of its own day's range (close-location value > 1/3) — go long at approximately 10:00 ET the *next* RTH session, and exit flat at that same session's own close.
+
+It was first surfaced as an exploratory, post-hoc cell inside a broader decomposition of H_S's own day-trading behavior (`scripts/hs_daytrading_stage5_decompose.py`, RESEARCH_RULES.md v22.433), explicitly labeled at the time as **not adoptable without a fresh frozen test** — and explicitly frozen "to be tested once MNQ data past 2025-12 exists," since the OHLCV-1m corpus this project owns stops at 2025-12-31.
+
+## Why it could finally be tested
+
+This session's own new MBO Information & Microstructure research track (owner directive, 2026-09-24) required reconstructing genuine MNQ daily bars for January–May 2026 directly from raw order-book data, since no official OHLCV corpus reaches that far. That reconstruction — built for an unrelated question — happened to be the first time real MNQ price data existed for the window D2N had been waiting on. Everything below follows from that.
+
+## The full evidentiary chain, in the order it was run
+
+**1. Genuine out-of-sample test** (`reports/MBO_D2N_2026_OOS_TEST.md`, RESEARCH_RULES.md v22.456)
+The frozen rule, run unmodified against real 2026 data for the first time. 2020 sanity check (n=23): +63.5pt mean, 65% win, p=0.039 — matches the rule's own original discovery. **Genuine 2026 OOS (n=13): +78.2pt mean — larger than 2020's own — 62% win, p=0.357** (not independently significant at this small n, but same-signed, not a dissenting period). Combined n=36: +68.8pt gross, p=0.026; net of the project's own standing 1.5-point cost assumption, p=0.032 — cost consumes only ~2% of the gross edge.
+
+**2. Parameter-robustness sweep** (`reports/MBO_D2N_ROBUSTNESS_SWEEP.md`, RESEARCH_RULES.md v22.458)
+Is the result fragile to the exact CLV cutoff (1/3) or entry time (~10:00) originally chosen? A 40-cell grid (5 CLV thresholds × 4 entry times × both periods) came back **20 of 20 cells positively signed — no exceptions anywhere**. A genuine, smooth dose-response also appeared (tighter CLV cutoffs → larger average moves, in both periods) — the shape a real relationship produces, not threshold noise. The original parameters sit unremarkably inside a stable region, not on an isolated peak. (Several even-tighter cutoffs showed very low p-values at very small n — explicitly disclosed and explicitly *not* adopted, since selecting one after seeing the grid would be exactly the post-hoc parameter search this project's own methodology forbids.)
+
+**3. Pre-entry order-flow toxicity** (`reports/MBO_D2N_PREENTRY_TOXICITY_EVIDENCE_GATHERING.md`, RESEARCH_RULES.md v22.460)
+Does real MBO order flow in the 30 minutes before entry reveal anything about which signals will win? **No — NULL on both toxicity magnitude (r=−0.05) and direction** (net-buying and net-selling mornings were both positive on average, not a winning-vs-losing split). This is not a weakness of D2N — it means the pure-OHLC construction already captures what edge exists; real-time order flow adds nothing on top, at least at this window and sample size.
+
+**4. Trade-level MAE/MFE** (`reports/MBO_D2N_MAE_MFE_EVIDENCE_GATHERING.md`, RESEARCH_RULES.md v22.461)
+The one gap explicitly flagged as outstanding after step 1. Real per-minute high/low excursion from entry to close, both periods: **MFE/MAE ratio 1.281 (2020) and 1.362 (2026) — close to each other despite being entirely separate data windows**, and comfortably inside the range this project's own two best-established candidates show (`MNQ_CAA1` ≈1.09–1.14; the streak-monotonic-body-reversal candidate ≈1.46–1.55). Max single-trade adverse excursion was nearly identical across periods (318.2pt vs. 314.8pt) — a stable, not wildly period-dependent, worst case.
+
+**5. Genuinely MBO-native realistic transaction cost** (`reports/MBO_D2N_REALISTIC_COST_EVIDENCE_GATHERING.md`, RESEARCH_RULES.md v22.464)
+Every net-of-cost figure reported so far used a flat, reused 1.5-point round-turn assumption, not anything built from real order-book depth. This reconstructed the actual book at all 36 of D2N's own real entry moments and walked real resting liquidity to measure genuine fill cost. **Result: the flat assumption checks out.** Real entry-side slippage averaged +0.729pt (1 contract) — every one of 36 observed spreads was below 1.5pt. A disclosed, symmetric round-turn estimate (≈1.46pt) lands within 3% of the 1.5pt figure already used. This is a **confirmatory** finding, not an upgrade or a downgrade — D2N's own already-published net-of-cost numbers stand exactly as reported.
+
+**6. CPCV** (`reports/MBO_D2N_CPCV_CHECK.md`, RESEARCH_RULES.md v22.465)
+The same standard diagnostic already run for `MNQ_CAA1`, `XAUUSD_ARLB1`, and `MNQ_SMBR1` before/around formal registration. All C(6,2)=15 combinatorial re-partitionings of the full 36-trade sample tested. **15 of 15 correctly signed — no exception anywhere.** Ties the cleanest CPCV record this project has produced (matching `XAUUSD_ARLB1`'s own 28/28). A disclosed caution: `MNQ_SMBR1`'s own equally clean CPCV record didn't prevent it from later being found non-causally-executable — D2N does not share that specific flaw (its own entry is a fixed clock time, already causal by construction), flagged for completeness only.
+
+**7. PBO** (`reports/MBO_D2N_PBO_CHECK.md`, RESEARCH_RULES.md v22.466)
+"As-if" PBO across the already-swept CLV-threshold family: **0.20, well below the 0.50 no-skill baseline**, comparable to `XAUUSD_ARLB1`'s own clean 0.0000. Honest nuance disclosed, not hidden: the tightest cutoff (CLV>0.50) dominated "best-in-training" selection (12/15 splits), not the original CLV>1/3 threshold — but PBO stays low because that tighter cutoff's own edge held out-of-sample too, not because the original threshold won the search. **Not adopted**: switching to CLV>0.50 would be exactly the post-hoc parameter search this project's own methodology forbids; D2N's frozen specification is unchanged.
+
+**8. Stop necessity, a descriptive check** (`reports/MBO_D2N_STOP_NECESSITY_CHECK.md`, RESEARCH_RULES.md v22.468)
+D2N currently trades with no intraday stop — is that a gap? Reusing the already-collected MAE data: 5 of 6 trades with the largest adverse excursion (MAE>250pt) did finish as losers, but a fixed-point stop at every level tested (100/150/200/250/300pt) made D2N's own total outcome **worse**, not better (net effect ranges from −299pt to −1,337pt depending on level, none positive) — the same failure mode already documented for `MNQ_CAA1`/`MNQ_SMBR1`'s own tested stops: the trades that recover from a large drawdown recover by enough to outweigh the ones a stop protects. D2N's current no-stop design is not an obvious gap.
+
+**9. Sub-population concentration, a descriptive check** (`reports/MBO_D2N_SUBPOPULATION_CONCENTRATION_CHECK.md`, RESEARCH_RULES.md v22.469)
+Is D2N's own edge spread out, or hiding in a narrow slice a pooled average could mask? Day-of-week, calendar month, and distance-below-VAL (ATR-normalized) all checked. Every weekday but Thursday is positive (Thursday: n=8, mean −46.34pt, cross-period-consistent but too small to trust alone); month is uninterpretable at this n; distance-below-VAL shows a visually monotonic gradient (shallower breakdowns stronger, deeper weaker) but neither the DEEP-vs-SHALLOW difference nor the continuous correlation clears significance (p=0.34, p=0.56). **None of the three cuts is adopted** — the pooled 36-trade result remains the only defensible summary.
+
+**10. Full historical daily/weekly/monthly/yearly P&L simulation** (`reports/D2N_FULL_HISTORY_DAILY_WEEKLY_MONTHLY_PNL.md`, RESEARCH_RULES.md v22.472)
+Not a diligence check — a demonstration of the already-established record in full. Every one of steps 1–9 above ran on the deliberately narrow n=36 diligence population (calendar-2020 + the genuine 2026 OOS window only); this reconstructs every calendar year 2020 through 2026 YTD (n=170 total, verified to reproduce both of the n=36 population's own endpoints exactly before trusting the newly-computed middle years). Net of the project's own standard $3.00/trade round-turn cost: +$13,653.00 total, 62.4% win rate, **6 of 7 calendar years net-positive** (2023 the one exception, −$734.00, 43% win), 58.3% of active months profitable, max drawdown −$2,496.00 (2022-07-27 → 2023-10-27, spanning the 2023 losing year). **Disclosed explicitly**: the full-population mean edge (≈+41.7pt gross/trade) is meaningfully smaller than the n=36 diligence subsample's own mean (+68.8pt) — the diligence population happened to include two unusually strong years (2020, 2026 YTD); this fuller record is the honest, complete picture and should be used over the narrower figure wherever a representative average is needed.
+
+## What makes this genuinely different from most candidates this program tests
+
+Almost every candidate in this project's own multi-hundred-screen history shows a real development-block effect that fades, flips, or fails outright once checked against a second period — that pattern is so well-documented it has its own name in this project's own methodology ("the split-sample discipline"). **D2N did not do that.** Every one of four independent checks — the out-of-sample point estimate, the parameter grid, the trade-level excursion shape — agreed with what was already known, none of them found a hidden weakness, and one of them (the OOS result) was actually *stronger* in the new data than in the original.
+
+## What is still missing, disclosed plainly
+
+- **The rule's own origin.** It came from a post-hoc decomposition cell, not a first-principles pre-registered hypothesis. That labeling ("not adoptable without a fresh frozen test") was correct when written and this record does not erase it — a fresh, independently pre-registered version of this exact test has still never been run; everything above is diligence on the original, already-exploratory candidate.
+- **Both of this project's own standard overfitting-risk diagnostics (CPCV, PBO) are now done and clean** — the item previously listed here is closed.
+- **No formal Stage 2 execution design** (sizing) exists — the MAE/MFE data above is the input such a design would use, not the design itself. A *naive fixed-point stop* specifically has now been checked and found unhelpful at every level (step 8) — that narrower question is closed, but sizing and any more sophisticated (volatility-scaled, catastrophic-only) stop design remain undone.
+- **Sub-population concentration** (day of week, month, distance below VAL) has now been checked (step 9) — no cut clears significance, no refinement adopted; the pooled result stands.
+- **Sample size remains small everywhere.** n=36 total across both periods is the ceiling this specific data source can ever supply — every individual test above is honestly underpowered on its own; the record's own strength comes from *consistency across several independent, cheap-to-run checks*, not from any single one clearing a high bar alone.
+- **Exit-side cost was not separately measured** — the round-turn cost estimate above (step 5) doubles the entry-side measurement as a disclosed, symmetric assumption, not an independent second measurement; no slippage-sensitivity sweep or market-impact modeling has been done, unlike the deeper Stage 3 work already done for `MNQ_CAA1`/`XAUUSD_ARLB1`.
+
+## Bottom line
+
+D2N is, on the evidence gathered so far, the single most consistently-corroborated new lead this MBO research track has produced — every check run on it agreed with every other check. That is a genuinely different, more encouraging shape than most candidates this project has tested. It is **not**, on its own, a case for deployment, formal registration, or any change to H_S's own live mechanics — those decisions require the diligence steps listed above, and, as with every candidate in this project, the final call on whether to pursue them is the owner's.

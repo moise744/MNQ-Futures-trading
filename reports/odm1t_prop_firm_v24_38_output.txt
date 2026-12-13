@@ -1,0 +1,32 @@
+trades 483 (2020-07 -> 2026-05); 1R per micro at today's price: median $218, p90 $360
+  var  micros      edge  P_pass  months_to_pass  payout_if_pass    EV_A   EV_C
+ODM1T       1  backtest    0.52            7.14         1020.32   53.32 377.25
+ODM1T       1 realistic    0.34            6.67          658.47 -192.09  73.88
+ODM1T       2  backtest    0.32            2.38         1528.56  298.63 336.46
+ODM1T       2 realistic    0.24            2.24          836.59   35.42  53.29
+ODM1T       3  backtest    0.22            1.48         1126.84  124.55  98.75
+ODM1T       3 realistic    0.17            1.52          693.60    4.10 -35.04
+ODM1T       4  backtest    0.18            1.29         1112.18   99.97  51.31
+ODM1T       4 realistic    0.13            1.24          755.93    9.14 -49.84
+ODM1T       5  backtest    0.13            1.14          730.73    7.97 -58.11
+ODM1T       5 realistic    0.10            1.14          578.08  -19.73 -91.18
+ TADD       1  backtest    0.46            4.62         1626.07  409.20 595.96
+ TADD       1 realistic    0.29            4.33         1067.85   24.42 162.88
+ TADD       2  backtest    0.26            2.33         1581.04  248.25 265.02
+ TADD       2 realistic    0.18            2.24         1033.48   45.07  40.94
+ TADD       3  backtest    0.19            1.95         1271.83  114.14  86.88
+ TADD       3 realistic    0.12            1.83         1001.41   18.71 -24.82
+ TADD       4  backtest    0.15            1.67          893.79   31.00 -17.27
+ TADD       4 realistic    0.09            1.74          553.17  -37.84 -98.00
+ TADD       5  backtest    0.10            1.90          932.77   10.03 -52.99
+ TADD       5 realistic    0.07            1.62          984.66   -5.13 -77.38
+ K015       1  backtest    0.45            5.24         1409.34  260.62 487.02
+ K015       1 realistic    0.37            4.86         1149.57   69.37 274.77
+ K015       2  backtest    0.28            2.33         1681.10  284.91 322.81
+ K015       2 realistic    0.24            2.19         1480.23  186.44 212.66
+ K015       3  backtest    0.21            1.81         1351.08  149.85 135.75
+ K015       3 realistic    0.19            1.57         1315.88  120.79 100.02
+ K015       4  backtest    0.17            1.57         1355.78  116.18  78.11
+ K015       4 realistic    0.15            1.48         1163.62   62.75  21.92
+ K015       5  backtest    0.15            1.48         1479.87  114.40  65.69
+ K015       5 realistic    0.13            1.29         1537.49   98.91  43.34

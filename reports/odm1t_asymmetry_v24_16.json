@@ -1,0 +1,34 @@
+{
+ "TS30": {
+  "diff": -0.0018908961155588986,
+  "p": 0.5147,
+  "b1": false,
+  "b3": true,
+  "holm": 1.0,
+  "PASS": false
+ },
+ "TS60": {
+  "diff": 0.005825398891504949,
+  "p": 0.0024,
+  "b1": true,
+  "b3": true,
+  "holm": 0.0096,
+  "PASS": true
+ },
+ "WIDEN": {
+  "diff": -0.013487568737965486,
+  "p": 0.8511,
+  "b1": false,
+  "b3": false,
+  "holm": 1.0,
+  "PASS": false
+ },
+ "TS30+WIDEN": {
+  "diff": -0.015378464853524386,
+  "p": 0.8126,
+  "b1": false,
+  "b3": false,
+  "holm": 1.0,
+  "PASS": false
+ }
+}
